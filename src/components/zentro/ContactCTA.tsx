@@ -24,7 +24,7 @@ export const ContactCTA = () => (
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Button size="xl" variant="secondary" asChild>
-              <a href="#"><Calendar /> Schedule Demo</a>
+              <a href="#enquiry"><Calendar /> Schedule Demo</a>
             </Button>
             <Button size="xl" variant="outline-brand" asChild className="bg-white/10 border-white/30 text-white hover:bg-white/20 hover:text-white">
               <a href="https://wa.me/" target="_blank" rel="noreferrer"><MessageCircle /> WhatsApp Us</a>
