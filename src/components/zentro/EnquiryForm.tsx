@@ -59,7 +59,7 @@ export const EnquiryForm = () => {
   return (
     <section id="enquiry" className="py-24 md:py-32 bg-gradient-mesh">
       <div className="container">
-        <div className="grid lg:grid-cols-2 gap-12 items-start max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-10 md:gap-12 items-start max-w-6xl mx-auto">
           <div>
             <div className="text-xs uppercase tracking-widest text-primary font-bold mb-3">Get in touch</div>
             <h2 className="text-3xl md:text-5xl font-extrabold mb-4">

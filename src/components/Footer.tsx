@@ -20,8 +20,8 @@ export const Footer = () => {
   return (
     <footer className="bg-secondary text-secondary-foreground pt-16 pb-8">
       <div className="container">
-        <div className="grid lg:grid-cols-12 gap-10 mb-12">
-          <div className="lg:col-span-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 mb-12">
+          <div className="sm:col-span-2 lg:col-span-4">
             <div className="flex items-center gap-2.5 mb-5">
               <img src={logo} alt="Zentroverse" className="h-10 w-10 rounded-lg" />
               <span className="font-extrabold text-xl">Zentroverse</span>
