@@ -9,6 +9,7 @@ import { WhyZentroverse } from "@/components/zentro/WhyZentroverse";
 import { ClientJourney } from "@/components/zentro/ClientJourney";
 import { SuccessStories } from "@/components/zentro/SuccessStories";
 import { ContactCTA } from "@/components/zentro/ContactCTA";
+import { EnquiryForm } from "@/components/zentro/EnquiryForm";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
@@ -26,6 +27,7 @@ const Index = () => {
       <ClientJourney />
       <SuccessStories />
       <ContactCTA />
+      <EnquiryForm />
       <Footer />
       <WhatsAppButton />
     </main>

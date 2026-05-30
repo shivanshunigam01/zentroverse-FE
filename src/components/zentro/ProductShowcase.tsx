@@ -40,7 +40,7 @@ export const ProductShowcase = () => (
                   </li>
                 ))}
               </ul>
-              <a href="#contact" className={`inline-flex items-center gap-1.5 text-sm font-bold ${p.color} group-hover:gap-2.5 transition-all`}>
+              <a href="#enquiry" className={`inline-flex items-center gap-1.5 text-sm font-bold ${p.color} group-hover:gap-2.5 transition-all`}>
                 Explore {p.name} <ArrowRight className="h-4 w-4" />
               </a>
             </motion.div>

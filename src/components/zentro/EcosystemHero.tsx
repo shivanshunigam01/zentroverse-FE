@@ -45,13 +45,13 @@ export const EcosystemHero = () => {
           className="flex flex-col sm:flex-row gap-3 justify-center mb-12"
         >
           <Button variant="hero" size="xl" asChild>
-            <a href="#contact">Book Demo <ArrowRight /></a>
+            <a href="#enquiry">Book Demo <ArrowRight /></a>
           </Button>
           <Button variant="outline-brand" size="xl" asChild>
             <a href="#products"><PlayCircle /> Explore Products</a>
           </Button>
           <Button variant="outline" size="xl" asChild>
-            <a href="#contact"><MessageCircle /> Talk To Expert</a>
+            <a href="#enquiry"><MessageCircle /> Talk To Expert</a>
           </Button>
         </motion.div>
 
