@@ -1,5 +1,18 @@
 {
+<<<<<<< HEAD
   "compilerOptions": {
+=======
+  "files": [],
+  "references": [{ "path": "./tsconfig.app.json" }, { "path": "./tsconfig.node.json" }],
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "noImplicitAny": false,
+    "noUnusedParameters": false,
+    "skipLibCheck": true,
+>>>>>>> e437684258cb2e123950aebd7b44717888d3f8ad
     "allowJs": true,
     "noImplicitAny": false,
     "noUnusedLocals": false,
@@ -11,6 +24,7 @@
     },
     "skipLibCheck": true,
     "strictNullChecks": false
+<<<<<<< HEAD
   },
   "files": [],
   "references": [
@@ -22,3 +36,7 @@
     }
   ]
 }
+=======
+  }
+}
+>>>>>>> e437684258cb2e123950aebd7b44717888d3f8ad
