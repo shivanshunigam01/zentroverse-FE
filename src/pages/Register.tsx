@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 import { pricingPlans, type PricingPlanId } from "@/data/pricingPlans";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { rememberAisensyBusinessId } from "@/lib/aisensyStore";
 import {
   COUNTRIES,
   COMPANY_SIZES,
