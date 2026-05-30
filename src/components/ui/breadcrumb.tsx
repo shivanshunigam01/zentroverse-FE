@@ -41,17 +41,7 @@ const BreadcrumbLink = React.forwardRef<
 >(({ asChild, className, ...props }, ref) => {
   const Comp = asChild ? Slot : "a";
 
-<<<<<<< HEAD
-  return (
-    <Comp
-      ref={ref}
-      className={cn("transition-colors hover:text-foreground", className)}
-      {...props}
-    />
-  );
-=======
   return <Comp ref={ref} className={cn("transition-colors hover:text-foreground", className)} {...props} />;
->>>>>>> aec0f38 (template: vite_react_shadcn_ts_2026-03-20)
 });
 BreadcrumbLink.displayName = "BreadcrumbLink";
 
@@ -70,16 +60,7 @@ const BreadcrumbPage = React.forwardRef<HTMLSpanElement, React.ComponentPropsWit
 BreadcrumbPage.displayName = "BreadcrumbPage";
 
 const BreadcrumbSeparator = ({ children, className, ...props }: React.ComponentProps<"li">) => (
-<<<<<<< HEAD
-  <li
-    role="presentation"
-    aria-hidden="true"
-    className={cn("[&>svg]:w-3.5 [&>svg]:h-3.5", className)}
-    {...props}
-  >
-=======
   <li role="presentation" aria-hidden="true" className={cn("[&>svg]:size-3.5", className)} {...props}>
->>>>>>> aec0f38 (template: vite_react_shadcn_ts_2026-03-20)
     {children ?? <ChevronRight />}
   </li>
 );

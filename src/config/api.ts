@@ -1,0 +1,49 @@
+/**
+ * Backend HTTP API base. Set `VITE_API_BASE_URL` when the UI and API are on different origins
+ * (e.g. production). Leave empty in dev: Vite proxies `/api` → backend (see vite.config.ts).
+ */
+const raw = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() ?? "";
+
+export const API_BASE_URL = raw.replace(/\/$/, "");
+
+/**
+ * Paths match the Node app in `/backend` (`server.js` + `src/app.js`).
+ * Payment routes are under `/api`; `HEALTH` is at server root.
+ */
+export const API_ROUTES = {
+  HEALTH: "/health",
+  AUTH_EXISTS: "/api/auth/exists",
+  AUTH_PROFILE: "/api/auth/profile",
+  AUTH_REGISTER: "/api/auth/register",
+  AUTH_LOGIN: "/api/auth/login",
+  RAZORPAY_CREATE_ORDER: "/api/razorpay/create-order",
+  RAZORPAY_VERIFY_PAYMENT: "/api/razorpay/verify-payment",
+} as const;
+
+/**
+ * Absolute or same-origin URL for the backend.
+ * - `VITE_API_BASE_URL` empty → `/api/...` (dev proxy or same host).
+ * - `VITE_API_BASE_URL=https://api.example.com` → `https://api.example.com/api/...`
+ */
+export function apiUrl(path: string): string {
+  const p = path.startsWith("/") ? path : `/${path}`;
+  if (!API_BASE_URL) return p;
+  return `${API_BASE_URL}${p}`;
+}
+
+/** Response shape from `GET /health` on the Node app (`backend/src/app.js`). */
+export type HealthResponse = {
+  ok: boolean;
+  service: string;
+  mongo: {
+    configured: boolean;
+    readyState: number | null;
+  };
+};
+
+/** `GET /health` — Mongo status and service name. Uses `apiUrl(API_ROUTES.HEALTH)`. */
+export async function fetchHealth(): Promise<HealthResponse> {
+  const r = await fetch(apiUrl(API_ROUTES.HEALTH));
+  const data = (await r.json()) as HealthResponse;
+  return data;
+}
