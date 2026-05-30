@@ -13,6 +13,7 @@ export type ZentroProduct = {
   color: string; // tailwind text color class
   bg: string;   // tailwind bg tint class
   ring: string; // tailwind ring class
+  scope?: string; // build / integration scope summary
 };
 
 export const ZENTRO_PRODUCTS: ZentroProduct[] = [
