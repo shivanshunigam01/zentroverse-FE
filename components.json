@@ -1,22 +1,38 @@
 {
   "$schema": "https://ui.shadcn.com/schema.json",
+<<<<<<< HEAD
   "style": "new-york",
   "rsc": false,
   "tsx": true,
   "tailwind": {
     "css": "src/styles.css",
+=======
+  "style": "default",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "tailwind.config.ts",
+    "css": "src/index.css",
+>>>>>>> aec0f38 (template: vite_react_shadcn_ts_2026-03-20)
     "baseColor": "slate",
     "cssVariables": true,
     "prefix": ""
   },
+<<<<<<< HEAD
   "iconLibrary": "lucide",
   "rtl": false,
+=======
+>>>>>>> aec0f38 (template: vite_react_shadcn_ts_2026-03-20)
   "aliases": {
     "components": "@/components",
     "utils": "@/lib/utils",
     "ui": "@/components/ui",
     "lib": "@/lib",
     "hooks": "@/hooks"
+<<<<<<< HEAD
   },
   "registries": {}
+=======
+  }
+>>>>>>> aec0f38 (template: vite_react_shadcn_ts_2026-03-20)
 }

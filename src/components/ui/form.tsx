@@ -1,6 +1,7 @@
 import * as React from "react";
 import * as LabelPrimitive from "@radix-ui/react-label";
 import { Slot } from "@radix-ui/react-slot";
+<<<<<<< HEAD
 import {
   Controller,
   FormProvider,
@@ -9,6 +10,9 @@ import {
   type FieldPath,
   type FieldValues,
 } from "react-hook-form";
+=======
+import { Controller, ControllerProps, FieldPath, FieldValues, FormProvider, useFormContext } from "react-hook-form";
+>>>>>>> aec0f38 (template: vite_react_shadcn_ts_2026-03-20)
 
 import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
@@ -22,7 +26,11 @@ type FormFieldContextValue<
   name: TName;
 };
 
+<<<<<<< HEAD
 const FormFieldContext = React.createContext<FormFieldContextValue | null>(null);
+=======
+const FormFieldContext = React.createContext<FormFieldContextValue>({} as FormFieldContextValue);
+>>>>>>> aec0f38 (template: vite_react_shadcn_ts_2026-03-20)
 
 const FormField = <
   TFieldValues extends FieldValues = FieldValues,
@@ -42,16 +50,24 @@ const useFormField = () => {
   const itemContext = React.useContext(FormItemContext);
   const { getFieldState, formState } = useFormContext();
 
+<<<<<<< HEAD
+=======
+  const fieldState = getFieldState(fieldContext.name, formState);
+
+>>>>>>> aec0f38 (template: vite_react_shadcn_ts_2026-03-20)
   if (!fieldContext) {
     throw new Error("useFormField should be used within <FormField>");
   }
 
+<<<<<<< HEAD
   if (!itemContext) {
     throw new Error("useFormField should be used within <FormItem>");
   }
 
   const fieldState = getFieldState(fieldContext.name, formState);
 
+=======
+>>>>>>> aec0f38 (template: vite_react_shadcn_ts_2026-03-20)
   const { id } = itemContext;
 
   return {
@@ -68,7 +84,11 @@ type FormItemContextValue = {
   id: string;
 };
 
+<<<<<<< HEAD
 const FormItemContext = React.createContext<FormItemContextValue | null>(null);
+=======
+const FormItemContext = React.createContext<FormItemContextValue>({} as FormItemContextValue);
+>>>>>>> aec0f38 (template: vite_react_shadcn_ts_2026-03-20)
 
 const FormItem = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => {
@@ -89,6 +109,7 @@ const FormLabel = React.forwardRef<
 >(({ className, ...props }, ref) => {
   const { error, formItemId } = useFormField();
 
+<<<<<<< HEAD
   return (
     <Label
       ref={ref}
@@ -169,3 +190,54 @@ export {
   FormMessage,
   FormField,
 };
+=======
+  return <Label ref={ref} className={cn(error && "text-destructive", className)} htmlFor={formItemId} {...props} />;
+});
+FormLabel.displayName = "FormLabel";
+
+const FormControl = React.forwardRef<React.ElementRef<typeof Slot>, React.ComponentPropsWithoutRef<typeof Slot>>(
+  ({ ...props }, ref) => {
+    const { error, formItemId, formDescriptionId, formMessageId } = useFormField();
+
+    return (
+      <Slot
+        ref={ref}
+        id={formItemId}
+        aria-describedby={!error ? `${formDescriptionId}` : `${formDescriptionId} ${formMessageId}`}
+        aria-invalid={!!error}
+        {...props}
+      />
+    );
+  },
+);
+FormControl.displayName = "FormControl";
+
+const FormDescription = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(
+  ({ className, ...props }, ref) => {
+    const { formDescriptionId } = useFormField();
+
+    return <p ref={ref} id={formDescriptionId} className={cn("text-sm text-muted-foreground", className)} {...props} />;
+  },
+);
+FormDescription.displayName = "FormDescription";
+
+const FormMessage = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(
+  ({ className, children, ...props }, ref) => {
+    const { error, formMessageId } = useFormField();
+    const body = error ? String(error?.message) : children;
+
+    if (!body) {
+      return null;
+    }
+
+    return (
+      <p ref={ref} id={formMessageId} className={cn("text-sm font-medium text-destructive", className)} {...props}>
+        {body}
+      </p>
+    );
+  },
+);
+FormMessage.displayName = "FormMessage";
+
+export { useFormField, Form, FormItem, FormLabel, FormControl, FormDescription, FormMessage, FormField };
+>>>>>>> aec0f38 (template: vite_react_shadcn_ts_2026-03-20)

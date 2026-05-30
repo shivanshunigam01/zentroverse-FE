@@ -11,12 +11,20 @@ const Checkbox = React.forwardRef<
   <CheckboxPrimitive.Root
     ref={ref}
     className={cn(
+<<<<<<< HEAD
       "grid place-content-center peer h-4 w-4 shrink-0 rounded-sm border border-primary shadow cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground",
+=======
+      "peer h-4 w-4 shrink-0 rounded-sm border border-primary ring-offset-background data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+>>>>>>> aec0f38 (template: vite_react_shadcn_ts_2026-03-20)
       className,
     )}
     {...props}
   >
+<<<<<<< HEAD
     <CheckboxPrimitive.Indicator className={cn("grid place-content-center text-current")}>
+=======
+    <CheckboxPrimitive.Indicator className={cn("flex items-center justify-center text-current")}>
+>>>>>>> aec0f38 (template: vite_react_shadcn_ts_2026-03-20)
       <Check className="h-4 w-4" />
     </CheckboxPrimitive.Indicator>
   </CheckboxPrimitive.Root>

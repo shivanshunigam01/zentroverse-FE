@@ -10,6 +10,7 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+<<<<<<< HEAD
 .output
 .vinxi
 .tanstack/**
@@ -20,6 +21,10 @@ dist-ssr
 .wrangler/
 .dev.vars
 
+=======
+*.local
+
+>>>>>>> aec0f38 (template: vite_react_shadcn_ts_2026-03-20)
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
