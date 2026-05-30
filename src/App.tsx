@@ -12,6 +12,8 @@ import AutomationTopicPage from "./pages/automation/AutomationTopicPage.tsx";
 import Login from "./pages/Login.tsx";
 import Register from "./pages/Register.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import AdminLogin from "./pages/admin/AdminLogin.tsx";
+import AdminLeads from "./pages/admin/AdminLeads.tsx";
 
 const queryClient = new QueryClient();
 
@@ -34,6 +36,8 @@ const AppRoutes = () => {
           <Route index element={<AutomationHome />} />
           <Route path=":category/:slug" element={<AutomationTopicPage />} />
         </Route>
+        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route path="/admin" element={<AdminLeads />} />
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />
       </Routes>
