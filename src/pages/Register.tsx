@@ -352,8 +352,8 @@ const Register = ({ isPopup = false }: RegisterProps) => {
                       </SelectTrigger>
                       <SelectContent align="start" className="min-w-[11rem]">
                         {PHONE_DIAL_OPTIONS.map((o) => (
-                          <SelectItem key={o.code} value={o.code} title={o.label} className="font-semibold tabular-nums">
-                            {o.code}
+                          <SelectItem key={o.label} value={o.label} title={o.label} className="font-semibold tabular-nums">
+                            {o.label}
                           </SelectItem>
                         ))}
                       </SelectContent>
