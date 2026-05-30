@@ -13,7 +13,7 @@ const groups = [
 ];
 
 export const ProblemsWeSolve = () => (
-  <section className="py-24 md:py-32 bg-background">
+  <section className="py-16 md:py-24 lg:py-32 bg-background">
     <div className="container">
       <div className="text-center max-w-2xl mx-auto mb-14">
         <div className="text-xs uppercase tracking-widest text-primary font-bold mb-3">Problems We Solve</div>

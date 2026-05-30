@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 
 export const ContactCTA = () => (
-  <section id="contact" className="py-24 md:py-32 bg-background">
+  <section id="contact" className="py-16 md:py-24 lg:py-32 bg-background">
     <div className="container">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
