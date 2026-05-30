@@ -1,6 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { EcosystemHero } from "@/components/zentro/EcosystemHero";
-import { EcosystemOrbit } from "@/components/zentro/EcosystemOrbit";
+import EcosystemOrbit from "@/components/zentro/EcosystemOrbit";
 import { ProblemsWeSolve } from "@/components/zentro/ProblemsWeSolve";
 import { ProductShowcase } from "@/components/zentro/ProductShowcase";
 import EcosystemFlow from "@/components/zentro/EcosystemFlow";
