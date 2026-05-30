@@ -1,23 +1,14 @@
-<<<<<<< HEAD
-import { Toaster as Sonner } from "sonner";
-=======
 import { useTheme } from "next-themes";
 import { Toaster as Sonner, toast } from "sonner";
->>>>>>> aec0f38 (template: vite_react_shadcn_ts_2026-03-20)
 
 type ToasterProps = React.ComponentProps<typeof Sonner>;
 
 const Toaster = ({ ...props }: ToasterProps) => {
-<<<<<<< HEAD
-  return (
-    <Sonner
-=======
   const { theme = "system" } = useTheme();
 
   return (
     <Sonner
       theme={theme as ToasterProps["theme"]}
->>>>>>> aec0f38 (template: vite_react_shadcn_ts_2026-03-20)
       className="toaster group"
       toastOptions={{
         classNames: {
@@ -33,8 +24,4 @@ const Toaster = ({ ...props }: ToasterProps) => {
   );
 };
 
-<<<<<<< HEAD
-export { Toaster };
-=======
 export { Toaster, toast };
->>>>>>> aec0f38 (template: vite_react_shadcn_ts_2026-03-20)
