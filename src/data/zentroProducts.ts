@@ -13,6 +13,7 @@ export type ZentroProduct = {
   color: string; // tailwind text color class
   bg: string;   // tailwind bg tint class
   ring: string; // tailwind ring class
+  scope?: string; // build / integration scope summary
 };
 
 export const ZENTRO_PRODUCTS: ZentroProduct[] = [
@@ -22,6 +23,7 @@ export const ZENTRO_PRODUCTS: ZentroProduct[] = [
     tagline: "AI Powered Lead Engagement Engine",
     description: "Lead Engagement & Conversion Engine",
     features: ["Lead Capture", "Lead Scoring", "Lead Nurturing", "Action Engine", "Lifecycle Automation"],
+    scope: "Flow design as per the shared Google file, plus deep integration of BOT, Dialer, IVR and Campaign modules with a unified Dashboard & reporting layer.",
     icon: Workflow,
     color: "text-orange-500",
     bg: "bg-orange-500/10",
@@ -33,6 +35,7 @@ export const ZENTRO_PRODUCTS: ZentroProduct[] = [
     tagline: "WhatsApp Automation Platform",
     description: "AI Chatbot & Customer Engagement",
     features: ["AI Chatbot", "Campaign Automation", "Customer Support", "FAQ Engine"],
+    scope: "Full integration with AiSensy — all APIs, login, subscription purchase flow and end-to-end automation.",
     icon: MessageCircle,
     color: "text-emerald-500",
     bg: "bg-emerald-500/10",
@@ -44,6 +47,7 @@ export const ZENTRO_PRODUCTS: ZentroProduct[] = [
     tagline: "AI Calling & Autodialer",
     description: "Voice Automation Platform",
     features: ["AI Calling", "Bulk Calling", "IVR", "Missed Call Campaigns"],
+    scope: "Integration with Tata Teleservices with automation across subscription purchase and calling workflows.",
     icon: PhoneCall,
     color: "text-sky-500",
     bg: "bg-sky-500/10",
@@ -66,6 +70,7 @@ export const ZENTRO_PRODUCTS: ZentroProduct[] = [
     tagline: "Inspection & Certification Platform",
     description: "Trust-Grade Vehicle Inspection",
     features: ["New Vehicle PDI", "Used Vehicle Evaluation", "Insurance Inspection", "Fleet Certification"],
+    scope: "Remaining inspection models to be built per the shared Google file (resending) — covering full PDI, used vehicle, insurance and fleet workflows.",
     icon: ShieldCheck,
     color: "text-amber-500",
     bg: "bg-amber-500/10",

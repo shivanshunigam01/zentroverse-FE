@@ -32,7 +32,7 @@ export const ProductShowcase = () => (
               </div>
               <h3 className="text-xl font-extrabold">{p.name}</h3>
               <p className="text-sm text-muted-foreground mb-4">{p.tagline}</p>
-              <ul className="space-y-1.5 mb-5">
+              <ul className="space-y-1.5 mb-4">
                 {p.features.map((f) => (
                   <li key={f} className="flex items-center gap-2 text-sm">
                     <Check className={`h-4 w-4 ${p.color}`} />
@@ -40,6 +40,12 @@ export const ProductShowcase = () => (
                   </li>
                 ))}
               </ul>
+              {p.scope && (
+                <div className={`mb-5 rounded-lg ${p.bg} ring-1 ${p.ring} p-3`}>
+                  <div className={`text-[10px] uppercase tracking-widest font-bold ${p.color} mb-1`}>Build Scope</div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{p.scope}</p>
+                </div>
+              )}
               <a href="#enquiry" className={`inline-flex items-center gap-1.5 text-sm font-bold ${p.color} group-hover:gap-2.5 transition-all`}>
                 Explore {p.name} <ArrowRight className="h-4 w-4" />
               </a>
