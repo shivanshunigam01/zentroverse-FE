@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 
 export const EcosystemHero = () => {
   return (
-    <section className="relative pt-20 md:pt-24 pb-24 overflow-hidden hero-bg">
+    <section className="relative pt-20 md:pt-24 pb-8 overflow-hidden hero-bg">
       <div className="absolute -top-20 -left-20 w-[28rem] h-[28rem] bg-brand-purple/20 rounded-full blur-3xl animate-float" />
       <div className="absolute top-20 -right-20 w-[28rem] h-[28rem] bg-primary/20 rounded-full blur-3xl animate-float-delayed" />
       <div className="absolute inset-0 grid-pattern opacity-40" />
