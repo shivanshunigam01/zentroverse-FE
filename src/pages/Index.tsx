@@ -3,7 +3,7 @@ import { EcosystemHero } from "@/components/zentro/EcosystemHero";
 import { EcosystemOrbit } from "@/components/zentro/EcosystemOrbit";
 import { ProblemsWeSolve } from "@/components/zentro/ProblemsWeSolve";
 import { ProductShowcase } from "@/components/zentro/ProductShowcase";
-import { EcosystemFlow } from "@/components/zentro/EcosystemFlow";
+import EcosystemFlow from "@/components/zentro/EcosystemFlow";
 import { Industries } from "@/components/zentro/Industries";
 import { WhyZentroverse } from "@/components/zentro/WhyZentroverse";
 import { ClientJourney } from "@/components/zentro/ClientJourney";
