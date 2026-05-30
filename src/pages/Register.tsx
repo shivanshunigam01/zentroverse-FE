@@ -151,7 +151,7 @@ const Register = ({ isPopup = false }: RegisterProps) => {
     const profile = {
       fullName: fullName.trim(),
       email: email.trim(),
-      phoneDialCode: phoneDial ?? "",
+      phoneDialCode: PHONE_DIAL_OPTIONS.find((o) => o.label === phoneDial)?.code ?? "",
       phoneNational: phoneNational.trim(),
       companyName: companyName.trim(),
       companyDescription: companyDescription.trim(),
@@ -234,7 +234,7 @@ const Register = ({ isPopup = false }: RegisterProps) => {
       planName,
       email: email.trim(),
       name: fullName.trim(),
-      contact: `${phoneDial ?? ""}${phoneNational}`,
+      contact: `${PHONE_DIAL_OPTIONS.find((o) => o.label === phoneDial)?.code ?? ""}${phoneNational}`,
       onPaid: (paymentId) => {
         saveSelectedPlanForSession(planId, paymentId);
         setPhase("done");
@@ -342,18 +342,20 @@ const Register = ({ isPopup = false }: RegisterProps) => {
                       <SelectTrigger
                         className={cn(
                           selectTriggerClass,
-                          "h-11 w-[4.75rem] max-w-[5rem] shrink-0 px-2 text-sm font-semibold tabular-nums",
+                          "h-11 w-[6rem] max-w-[6.5rem] shrink-0 px-2 text-sm font-semibold tabular-nums",
                           "justify-center",
                         )}
                         aria-label="Country code"
-                        title={PHONE_DIAL_OPTIONS.find((o) => o.code === phoneDial)?.label ?? "Select country code"}
+                        title={phoneDial ?? "Select country code"}
                       >
-                        <SelectValue placeholder="Code" />
+                        <SelectValue placeholder="Code">
+                          {PHONE_DIAL_OPTIONS.find((o) => o.label === phoneDial)?.code ?? "Code"}
+                        </SelectValue>
                       </SelectTrigger>
-                      <SelectContent align="start" className="min-w-[11rem]">
+                      <SelectContent align="start" className="max-h-72 min-w-[16rem]">
                         {PHONE_DIAL_OPTIONS.map((o) => (
-                          <SelectItem key={o.code} value={o.code} title={o.label} className="font-semibold tabular-nums">
-                            {o.code}
+                          <SelectItem key={o.label} value={o.label} title={o.label} className="font-semibold tabular-nums">
+                            {o.label}
                           </SelectItem>
                         ))}
                       </SelectContent>
