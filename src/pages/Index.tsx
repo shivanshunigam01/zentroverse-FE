@@ -1,13 +1,14 @@
 import { Navbar } from "@/components/Navbar";
-import { Hero } from "@/components/Hero";
-import { TrustBar } from "@/components/TrustBar";
-import { Services } from "@/components/Services";
-import { Platform } from "@/components/Platform";
-import { WhyUs } from "@/components/WhyUs";
-import { Portfolio } from "@/components/Portfolio";
-import { Testimonials } from "@/components/Testimonials";
-import { About } from "@/components/About";
-import { CTA } from "@/components/CTA";
+import { EcosystemHero } from "@/components/zentro/EcosystemHero";
+import { EcosystemOrbit } from "@/components/zentro/EcosystemOrbit";
+import { ProblemsWeSolve } from "@/components/zentro/ProblemsWeSolve";
+import { ProductShowcase } from "@/components/zentro/ProductShowcase";
+import { EcosystemFlow } from "@/components/zentro/EcosystemFlow";
+import { Industries } from "@/components/zentro/Industries";
+import { WhyZentroverse } from "@/components/zentro/WhyZentroverse";
+import { ClientJourney } from "@/components/zentro/ClientJourney";
+import { SuccessStories } from "@/components/zentro/SuccessStories";
+import { ContactCTA } from "@/components/zentro/ContactCTA";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
@@ -15,15 +16,16 @@ const Index = () => {
   return (
     <main className="min-h-screen bg-background">
       <Navbar />
-      <Hero />
-      <TrustBar />
-      <Services />
-      <Platform />
-      <WhyUs />
-      <Portfolio />
-      <Testimonials />
-      <About />
-      <CTA />
+      <EcosystemHero />
+      <EcosystemOrbit />
+      <ProblemsWeSolve />
+      <ProductShowcase />
+      <EcosystemFlow />
+      <Industries />
+      <WhyZentroverse />
+      <ClientJourney />
+      <SuccessStories />
+      <ContactCTA />
       <Footer />
       <WhatsAppButton />
     </main>
