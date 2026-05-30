@@ -3,221 +3,269 @@ import { useState } from "react";
 import { Sparkles } from "lucide-react";
 import { ZENTRO_PRODUCTS } from "@/data/zentroProducts";
 
+const RADIUS_DESKTOP = 280;
+
 export const EcosystemOrbit = () => {
   const [active, setActive] = useState<number | null>(null);
+  const products = ZENTRO_PRODUCTS.slice(0, 9);
 
   return (
-    <section className="py-24 md:py-32 relative overflow-hidden bg-gradient-mesh">
-      {/* Ambient backdrop */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[700px] w-[700px] rounded-full bg-primary/10 blur-[120px]" />
-        <div className="absolute top-1/3 right-1/4 h-[300px] w-[300px] rounded-full bg-brand-purple/15 blur-[100px]" />
+    <section className="relative overflow-hidden py-24 md:py-32 bg-white">
+      {/* === Background layers === */}
+      {/* mesh gradient */}
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute -top-40 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(99,102,241,0.18),transparent_70%)]" />
+        <div className="absolute top-1/3 -left-40 h-[500px] w-[500px] rounded-full bg-[radial-gradient(closest-side,rgba(59,130,246,0.18),transparent_70%)]" />
+        <div className="absolute bottom-0 right-0 h-[500px] w-[500px] rounded-full bg-[radial-gradient(closest-side,rgba(168,85,247,0.16),transparent_70%)]" />
       </div>
 
-      {/* Grid texture */}
+      {/* grid texture */}
       <div
-        className="absolute inset-0 opacity-[0.04] pointer-events-none"
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.5]"
         style={{
           backgroundImage:
-            "linear-gradient(hsl(var(--foreground)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--foreground)) 1px, transparent 1px)",
-          backgroundSize: "40px 40px",
+            "linear-gradient(rgba(15,23,42,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,0.05) 1px, transparent 1px)",
+          backgroundSize: "56px 56px",
+          maskImage:
+            "radial-gradient(ellipse at center, black 30%, transparent 80%)",
         }}
       />
 
+      {/* floating particles */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        {Array.from({ length: 18 }).map((_, i) => (
+          <motion.span
+            key={i}
+            className="absolute h-1 w-1 rounded-full bg-blue-400/60"
+            style={{
+              left: `${(i * 53) % 100}%`,
+              top: `${(i * 37) % 100}%`,
+            }}
+            animate={{
+              y: [0, -20, 0],
+              opacity: [0.2, 0.8, 0.2],
+            }}
+            transition={{
+              duration: 4 + (i % 5),
+              repeat: Infinity,
+              delay: i * 0.2,
+              ease: "easeInOut",
+            }}
+          />
+        ))}
+      </div>
+
       <div className="container relative">
+        {/* === Header === */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-2xl mx-auto mb-20"
+          transition={{ duration: 0.6 }}
+          className="text-center max-w-3xl mx-auto"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 mb-5">
-            <Sparkles className="h-3.5 w-3.5 text-primary" />
-            <span className="text-xs uppercase tracking-widest text-primary font-bold">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-100 mb-6">
+            <Sparkles className="h-3.5 w-3.5 text-blue-600" />
+            <span className="text-[11px] tracking-[0.3em] font-bold text-blue-700 uppercase">
               The Ecosystem
             </span>
           </div>
-          <h2 className="text-4xl md:text-6xl font-extrabold mb-5 tracking-tight">
-            One Universe.{" "}
-            <span className="gradient-brand-text">Nine Products.</span>
+
+          <h2 className="text-4xl md:text-6xl font-bold tracking-tight leading-[1.05]">
+            <span className="text-slate-900">One Universe. </span>
+            <span className="bg-clip-text text-transparent bg-[linear-gradient(120deg,#3b82f6,#6366f1_45%,#a855f7)]">
+              Nine Products.
+            </span>
           </h2>
-          <p className="text-muted-foreground text-lg">
-            Hover or tap any product to explore how it powers the Zentroverse stack.
+
+          <p className="mt-5 text-base md:text-lg text-slate-500">
+            Hover or tap any product to explore how it powers the Zentroverse ecosystem.
           </p>
         </motion.div>
 
-        <div
-          className="relative mx-auto"
-          style={{ width: "min(100%, 720px)", aspectRatio: "1/1" }}
-        >
-          {/* Rotating outer orbit */}
+        {/* === Orbit (desktop / tablet) === */}
+        <div className="hidden md:block relative mx-auto mt-20 h-[720px] w-[720px] max-w-full">
+          {/* glow halo */}
+          <div className="absolute inset-0 rounded-full bg-[radial-gradient(closest-side,rgba(99,102,241,0.18),transparent_70%)]" />
+
+          {/* orbit rings */}
           <motion.div
+            className="absolute inset-12 rounded-full border border-blue-200/60"
             animate={{ rotate: 360 }}
             transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-            className="absolute inset-[4%] rounded-full border border-primary/20"
             style={{
-              background:
-                "conic-gradient(from 0deg, transparent, hsl(var(--primary)/0.25), transparent 30%)",
-              WebkitMask:
-                "radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1px))",
-              mask: "radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1px))",
+              borderStyle: "dashed",
             }}
           />
           <motion.div
+            className="absolute inset-28 rounded-full border border-indigo-200/40"
             animate={{ rotate: -360 }}
-            transition={{ duration: 90, repeat: Infinity, ease: "linear" }}
-            className="absolute inset-[4%] rounded-full border border-dashed border-primary/15"
-          />
-          <div className="absolute inset-[22%] rounded-full border border-brand-purple/15" />
-          <motion.div
-            animate={{ scale: [1, 1.15, 1], opacity: [0.4, 0.1, 0.4] }}
-            transition={{ duration: 4, repeat: Infinity }}
-            className="absolute inset-[30%] rounded-full bg-gradient-brand blur-2xl"
+            transition={{ duration: 80, repeat: Infinity, ease: "linear" }}
           />
 
-          {/* Connecting SVG lines */}
+          {/* connecting lines */}
           <svg
             className="absolute inset-0 w-full h-full pointer-events-none"
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
+            viewBox="-360 -360 720 720"
           >
             <defs>
-              <radialGradient id="lineFade" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.5" />
-                <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0" />
-              </radialGradient>
+              <linearGradient id="orbitLine" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.6" />
+                <stop offset="100%" stopColor="#a855f7" stopOpacity="0.15" />
+              </linearGradient>
             </defs>
-            {ZENTRO_PRODUCTS.map((_, i) => {
-              const angle =
-                (i / ZENTRO_PRODUCTS.length) * 2 * Math.PI - Math.PI / 2;
-              const r = 44;
-              const x = 50 + r * Math.cos(angle);
-              const y = 50 + r * Math.sin(angle);
+            {products.map((_, i) => {
+              const angle = (i / products.length) * Math.PI * 2 - Math.PI / 2;
+              const x = Math.cos(angle) * RADIUS_DESKTOP;
+              const y = Math.sin(angle) * RADIUS_DESKTOP;
               const isActive = active === i;
               return (
-                <motion.line
+                <line
                   key={i}
-                  x1="50"
-                  y1="50"
+                  x1={0}
+                  y1={0}
                   x2={x}
                   y2={y}
-                  stroke={isActive ? "hsl(var(--primary))" : "url(#lineFade)"}
-                  strokeWidth={isActive ? "0.3" : "0.15"}
-                  strokeDasharray="0.6 0.6"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  whileInView={{ pathLength: 1, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.3 + i * 0.05, duration: 0.8 }}
+                  stroke="url(#orbitLine)"
+                  strokeWidth={isActive ? 1.5 : 0.8}
+                  opacity={isActive ? 0.9 : 0.35}
+                  strokeDasharray="4 6"
+                  style={{ transition: "all 0.3s ease" }}
                 />
               );
             })}
           </svg>
 
-          {/* Center node */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <motion.div
-              animate={{ scale: [1, 1.05, 1] }}
-              transition={{ duration: 4, repeat: Infinity }}
-              className="relative"
-            >
-              <div className="absolute inset-0 rounded-full bg-gradient-brand blur-2xl opacity-60" />
-              <div className="relative h-36 w-36 md:h-44 md:w-44 rounded-full bg-gradient-brand text-white flex flex-col items-center justify-center font-extrabold shadow-elegant border border-white/20">
-                <Sparkles className="h-5 w-5 mb-1 opacity-90" />
-                <span className="text-lg md:text-xl tracking-tight">Zentroverse</span>
-                <span className="text-[10px] font-medium opacity-80 mt-0.5 tracking-widest uppercase">
-                  Core
-                </span>
+          {/* === Core === */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+            <div className="relative">
+              {/* outer glow */}
+              <motion.div
+                className="absolute -inset-12 rounded-full bg-[radial-gradient(closest-side,rgba(99,102,241,0.6),transparent_70%)] blur-2xl"
+                animate={{ scale: [1, 1.15, 1], opacity: [0.6, 0.9, 0.6] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              />
+              {/* pulse rings */}
+              {[0, 1, 2].map((i) => (
+                <motion.div
+                  key={i}
+                  className="absolute inset-0 rounded-full border border-indigo-400/40"
+                  animate={{ scale: [1, 1.8], opacity: [0.5, 0] }}
+                  transition={{
+                    duration: 3,
+                    repeat: Infinity,
+                    delay: i * 1,
+                    ease: "easeOut",
+                  }}
+                />
+              ))}
+              {/* core disk */}
+              <div className="relative h-40 w-40 rounded-full bg-[conic-gradient(from_0deg,#3b82f6,#6366f1,#a855f7,#3b82f6)] p-[2px] shadow-[0_0_60px_-10px_rgba(99,102,241,0.7)]">
+                <div className="h-full w-full rounded-full bg-[linear-gradient(135deg,#1e3a8a,#312e81_45%,#581c87)] backdrop-blur-xl flex flex-col items-center justify-center text-white">
+                  <span className="text-base font-bold tracking-tight">
+                    Zentroverse
+                  </span>
+                  <span className="mt-0.5 text-[10px] tracking-[0.4em] text-blue-200/90 font-semibold">
+                    CORE
+                  </span>
+                </div>
               </div>
-            </motion.div>
+            </div>
           </div>
 
-          {/* Orbiting products */}
-          {ZENTRO_PRODUCTS.map((p, i) => {
-            const angle =
-              (i / ZENTRO_PRODUCTS.length) * 2 * Math.PI - Math.PI / 2;
-            const r = 44;
-            const x = 50 + r * Math.cos(angle);
-            const y = 50 + r * Math.sin(angle);
+          {/* === Product nodes === */}
+          {products.map((p, i) => {
+            const angle = (i / products.length) * Math.PI * 2 - Math.PI / 2;
+            const x = Math.cos(angle) * RADIUS_DESKTOP;
+            const y = Math.sin(angle) * RADIUS_DESKTOP;
             const Icon = p.icon;
             const isActive = active === i;
+
             return (
-              <motion.button
+              <motion.div
                 key={p.key}
-                onMouseEnter={() => setActive(i)}
-                onMouseLeave={() => setActive(null)}
-                onClick={() => setActive(isActive ? null : i)}
-                initial={{ opacity: 0, scale: 0 }}
+                className="absolute top-1/2 left-1/2"
+                style={{
+                  transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`,
+                }}
+                initial={{ opacity: 0, scale: 0.6 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{
-                  delay: i * 0.07,
-                  type: "spring",
-                  stiffness: 200,
-                  damping: 15,
-                }}
-                className={`absolute -translate-x-1/2 -translate-y-1/2 group flex flex-col items-center gap-2 ${
-                  isActive ? "z-20" : "z-10"
-                }`}
-                style={{ left: `${x}%`, top: `${y}%` }}
+                transition={{ delay: 0.4 + i * 0.06, duration: 0.5 }}
+                onHoverStart={() => setActive(i)}
+                onHoverEnd={() => setActive(null)}
+                onClick={() => setActive(active === i ? null : i)}
               >
                 <motion.div
-                  animate={
-                    isActive
-                      ? { y: [0, -4, 0] }
-                      : { y: [0, -2, 0] }
-                  }
+                  animate={{ y: [0, -6, 0] }}
                   transition={{
-                    duration: isActive ? 1.5 : 3 + i * 0.2,
+                    duration: 4 + (i % 3),
                     repeat: Infinity,
                     ease: "easeInOut",
+                    delay: i * 0.2,
                   }}
-                  className="relative"
+                  whileHover={{ scale: 1.06, y: -10 }}
+                  className="relative w-[170px] cursor-pointer"
                 >
-                  {/* Glow ring */}
+                  {/* animated gradient border */}
                   <div
-                    className={`absolute -inset-2 rounded-2xl ${p.bg} blur-xl transition-opacity duration-300 ${
-                      isActive ? "opacity-80" : "opacity-0 group-hover:opacity-60"
+                    className={`absolute -inset-[1.5px] rounded-2xl bg-[conic-gradient(from_0deg,#3b82f6,#a855f7,#6366f1,#3b82f6)] opacity-60 blur-[1px] transition-opacity ${
+                      isActive ? "opacity-100" : "group-hover:opacity-80"
                     }`}
                   />
-                  <div
-                    className={`relative h-16 w-16 md:h-[72px] md:w-[72px] rounded-2xl bg-card ring-2 ${p.ring} flex items-center justify-center shadow-card transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6 ${
-                      isActive ? "scale-110 -rotate-6 shadow-elegant" : ""
-                    }`}
-                  >
-                    <Icon className={`h-7 w-7 md:h-8 md:w-8 ${p.color}`} />
-                    {/* Pulse dot */}
-                    <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-                      <span
-                        className={`absolute inline-flex h-full w-full rounded-full ${p.bg} opacity-75 animate-ping`}
-                      />
-                      <span
-                        className={`relative inline-flex rounded-full h-2.5 w-2.5 ${p.bg} ring-2 ring-background`}
-                      />
-                    </span>
+                  {/* card */}
+                  <div className="relative rounded-2xl bg-white/80 backdrop-blur-xl border border-white/60 px-4 py-3.5 shadow-[0_10px_40px_-15px_rgba(99,102,241,0.5)]">
+                    <div className="flex items-center gap-2.5">
+                      <div className="h-9 w-9 shrink-0 rounded-xl bg-[linear-gradient(135deg,#3b82f6,#6366f1,#a855f7)] flex items-center justify-center shadow-[0_6px_20px_-6px_rgba(99,102,241,0.7)]">
+                        <Icon className="h-4 w-4 text-white" strokeWidth={2.25} />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-[13px] font-bold text-slate-900 leading-tight truncate">
+                          {p.name}
+                        </div>
+                        <div className="text-[10.5px] text-slate-500 leading-tight mt-0.5 line-clamp-2">
+                          {p.description}
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </motion.div>
-                <div
-                  className={`text-[11px] md:text-xs font-bold whitespace-nowrap px-2 py-0.5 rounded-md transition-colors ${
-                    isActive
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-background/60 backdrop-blur"
-                  }`}
-                >
-                  {p.name}
-                </div>
-                {isActive && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -4, scale: 0.95 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    className="absolute top-full mt-2 w-48 rounded-xl bg-card border border-border shadow-elegant p-3 text-xs text-left"
-                  >
-                    <div className="font-bold mb-0.5">{p.name}</div>
-                    <div className="text-muted-foreground leading-relaxed">
-                      {p.description}
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* === Mobile stacked cards === */}
+        <div className="md:hidden mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {products.map((p, i) => {
+            const Icon = p.icon;
+            return (
+              <motion.div
+                key={p.key}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.05, duration: 0.4 }}
+                className="relative rounded-2xl"
+              >
+                <div className="absolute -inset-[1.5px] rounded-2xl bg-[conic-gradient(from_0deg,#3b82f6,#a855f7,#6366f1,#3b82f6)] opacity-50 blur-[1px]" />
+                <div className="relative rounded-2xl bg-white/85 backdrop-blur-xl border border-white/60 p-4 shadow-[0_10px_40px_-15px_rgba(99,102,241,0.4)]">
+                  <div className="flex items-start gap-3">
+                    <div className="h-10 w-10 shrink-0 rounded-xl bg-[linear-gradient(135deg,#3b82f6,#6366f1,#a855f7)] flex items-center justify-center">
+                      <Icon className="h-5 w-5 text-white" strokeWidth={2.25} />
                     </div>
-                  </motion.div>
-                )}
-              </motion.button>
+                    <div>
+                      <div className="text-sm font-bold text-slate-900">
+                        {p.name}
+                      </div>
+                      <div className="text-xs text-slate-500 mt-0.5">
+                        {p.description}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
             );
           })}
         </div>
@@ -225,3 +273,5 @@ export const EcosystemOrbit = () => {
     </section>
   );
 };
+
+export default EcosystemOrbit;
