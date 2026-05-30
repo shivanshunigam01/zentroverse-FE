@@ -13,7 +13,7 @@ import {
 } from "@/lib/demoAuth";
 import { loginPasswordApi, fetchAuthProfile } from "@/lib/authApi";
 import { parseGoogleJwtPayload } from "@/lib/googleJwt";
-import { supabase } from "@/integrations/supabase/client";
+import { getAisensyBusiness } from "@/lib/aisensyApi";
 import { getAisensyBusinessId } from "@/lib/aisensyStore";
 import { toast } from "sonner";
 
@@ -65,23 +65,16 @@ const Login = ({ isPopup = false }: LoginProps) => {
       const businessId = getAisensyBusinessId(apiUser.email);
       if (businessId) {
         try {
-          const { data, error: bizErr } = await supabase.functions.invoke(
-            "aisensy-get-business",
-            { body: { business_id: businessId } },
-          );
-          if (bizErr) {
-            console.warn("AiSensy get-business failed", bizErr);
-          } else {
-            const biz = data?.business;
-            console.info("AiSensy business profile", biz);
-            if (biz?.company) {
-              toast.success(`Welcome back — ${biz.company}`, {
-                description: biz.active ? "WhatsApp workspace is active." : "WhatsApp workspace is inactive.",
-              });
-            }
+          const data = await getAisensyBusiness(businessId);
+          const biz = data?.business ?? data;
+          console.info("AiSensy business profile", biz);
+          if (biz?.company) {
+            toast.success(`Welcome back — ${biz.company}`, {
+              description: biz.active ? "WhatsApp workspace is active." : "WhatsApp workspace is inactive.",
+            });
           }
         } catch (bizEx) {
-          console.warn("AiSensy get-business invoke threw", bizEx);
+          console.warn("AiSensy get-business failed", bizEx);
         }
       }
     } catch (err) {
