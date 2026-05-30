@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 import { pricingPlans, type PricingPlanId } from "@/data/pricingPlans";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { rememberAisensyBusinessId } from "@/lib/aisensyStore";
 import {
   COUNTRIES,
   COMPANY_SIZES,
@@ -190,6 +191,13 @@ const Register = ({ isPopup = false }: RegisterProps) => {
           console.warn("AiSensy provisioning failed", aisensyErr);
           toast.warning("Account created. WhatsApp (AiSensy) provisioning will be retried later.");
         } else {
+          const businessId: string | undefined =
+            aisensyRes?.aisensy?.id ??
+            aisensyRes?.aisensy?.business_id ??
+            aisensyRes?.aisensy?._id;
+          if (businessId) {
+            rememberAisensyBusinessId(email.trim(), businessId);
+          }
           if (aisensyRes?.generatedPassword) {
             toast.success("WhatsApp workspace created on AiSensy.", {
               description: `Temporary password: ${aisensyRes.generatedPassword}`,
