@@ -79,3 +79,32 @@ export async function getAisensyBusiness(businessId: string): Promise<any> {
   }
   return data;
 }
+
+export type UpdateBusinessInput = {
+  display_name?: string;
+  company?: string;
+  contact?: string;
+};
+
+export async function updateAisensyBusiness(
+  businessId: string,
+  patch: UpdateBusinessInput,
+): Promise<any> {
+  ensureCreds();
+  const url = `${AISENSY_BASE_URL}/partner-apis/v1/partner/${AISENSY_PARTNER_ID}/business/${businessId}`;
+  const res = await fetch(url, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      "X-AiSensy-Partner-API-Key": AISENSY_PARTNER_API_KEY,
+    },
+    body: JSON.stringify(patch),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(
+      data?.message || data?.error || `AiSensy update business failed (${res.status})`,
+    );
+  }
+  return data;
+}
