@@ -151,7 +151,7 @@ const Register = ({ isPopup = false }: RegisterProps) => {
     const profile = {
       fullName: fullName.trim(),
       email: email.trim(),
-      phoneDialCode: phoneDial ?? "",
+      phoneDialCode: PHONE_DIAL_OPTIONS.find((o) => o.label === phoneDial)?.code ?? "",
       phoneNational: phoneNational.trim(),
       companyName: companyName.trim(),
       companyDescription: companyDescription.trim(),
