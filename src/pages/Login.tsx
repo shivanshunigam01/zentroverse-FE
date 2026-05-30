@@ -13,6 +13,9 @@ import {
 } from "@/lib/demoAuth";
 import { loginPasswordApi, fetchAuthProfile } from "@/lib/authApi";
 import { parseGoogleJwtPayload } from "@/lib/googleJwt";
+import { supabase } from "@/integrations/supabase/client";
+import { getAisensyBusinessId } from "@/lib/aisensyStore";
+import { toast } from "sonner";
 
 type GoogleUser = {
   name?: string;
@@ -57,6 +60,30 @@ const Login = ({ isPopup = false }: LoginProps) => {
         email: apiUser.email,
         picture: apiUser.picture,
       });
+
+      // Fetch AiSensy business profile if we have a business_id mapped to this email
+      const businessId = getAisensyBusinessId(apiUser.email);
+      if (businessId) {
+        try {
+          const { data, error: bizErr } = await supabase.functions.invoke(
+            "aisensy-get-business",
+            { body: { business_id: businessId } },
+          );
+          if (bizErr) {
+            console.warn("AiSensy get-business failed", bizErr);
+          } else {
+            const biz = data?.business;
+            console.info("AiSensy business profile", biz);
+            if (biz?.company) {
+              toast.success(`Welcome back — ${biz.company}`, {
+                description: biz.active ? "WhatsApp workspace is active." : "WhatsApp workspace is inactive.",
+              });
+            }
+          }
+        } catch (bizEx) {
+          console.warn("AiSensy get-business invoke threw", bizEx);
+        }
+      }
     } catch (err) {
       setUser(null);
       setError(err instanceof Error ? err.message : "Sign in failed.");
