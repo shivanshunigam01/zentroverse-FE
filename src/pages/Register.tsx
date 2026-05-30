@@ -234,7 +234,7 @@ const Register = ({ isPopup = false }: RegisterProps) => {
       planName,
       email: email.trim(),
       name: fullName.trim(),
-      contact: `${phoneDial ?? ""}${phoneNational}`,
+      contact: `${PHONE_DIAL_OPTIONS.find((o) => o.label === phoneDial)?.code ?? ""}${phoneNational}`,
       onPaid: (paymentId) => {
         saveSelectedPlanForSession(planId, paymentId);
         setPhase("done");
