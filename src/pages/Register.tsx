@@ -15,6 +15,7 @@ import { openRazorpayCheckoutForPlan } from "@/lib/razorpayCheckout";
 import { cn } from "@/lib/utils";
 import { pricingPlans, type PricingPlanId } from "@/data/pricingPlans";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
 import {
   COUNTRIES,
   COMPANY_SIZES,
@@ -167,6 +168,41 @@ const Register = ({ isPopup = false }: RegisterProps) => {
         authMethod: isGoogleSignup ? "google" : "pending",
       });
       upsertDemoUserFromApi(demoUserFromApiPublic(apiUser));
+
+      // Provision AiSensy WhatsApp business (ZentroBOT)
+      try {
+        const contact = `${(phoneDial ?? "").replace(/[^\d]/g, "")}${phoneNational.replace(/[^\d]/g, "")}`;
+        const { data: aisensyRes, error: aisensyErr } = await supabase.functions.invoke(
+          "aisensy-create-business",
+          {
+            body: {
+              display_name: fullName.trim(),
+              email: email.trim(),
+              company: companyName.trim() || fullName.trim(),
+              contact,
+              timezone: "Asia/Calcutta GMT+05:30",
+              currency: "INR",
+              companySize: companySize ?? "10 - 20",
+            },
+          },
+        );
+        if (aisensyErr) {
+          console.warn("AiSensy provisioning failed", aisensyErr);
+          toast.warning("Account created. WhatsApp (AiSensy) provisioning will be retried later.");
+        } else {
+          if (aisensyRes?.generatedPassword) {
+            toast.success("WhatsApp workspace created on AiSensy.", {
+              description: `Temporary password: ${aisensyRes.generatedPassword}`,
+              duration: 15000,
+            });
+          } else {
+            toast.success("WhatsApp workspace created on AiSensy.");
+          }
+        }
+      } catch (aisensyEx) {
+        console.warn("AiSensy invoke threw", aisensyEx);
+      }
+
       setPhase("plan");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Registration failed. Is the API running?");
