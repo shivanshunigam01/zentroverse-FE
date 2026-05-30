@@ -10,7 +10,7 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
 import { toast } from "@/hooks/use-toast";
-import { supabase } from "@/integrations/supabase/client";
+// Backend disabled — enquiries are logged to the console for now.
 import { ZENTRO_PRODUCTS } from "@/data/zentroProducts";
 
 const schema = z.object({
@@ -49,20 +49,9 @@ export const EnquiryForm = () => {
       return;
     }
     setLoading(true);
-    const { error } = await supabase.from("leads").insert({
-      name: parsed.data.name,
-      phone: parsed.data.phone,
-      email: parsed.data.email,
-      city: parsed.data.city || null,
-      business_type: parsed.data.business_type || null,
-      product_interest: parsed.data.product_interest || null,
-      message: parsed.data.message || null,
-    });
+    console.info("[enquiry] submitted", parsed.data);
+    await new Promise((r) => setTimeout(r, 400));
     setLoading(false);
-    if (error) {
-      toast({ title: "Could not submit", description: error.message, variant: "destructive" });
-      return;
-    }
     setDone(true);
     setForm({ name: "", phone: "", email: "", city: "", business_type: "", product_interest: "", message: "" });
   };

@@ -15,7 +15,7 @@ import { openRazorpayCheckoutForPlan } from "@/lib/razorpayCheckout";
 import { cn } from "@/lib/utils";
 import { pricingPlans, type PricingPlanId } from "@/data/pricingPlans";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { createAisensyBusiness } from "@/lib/aisensyApi";
 import { rememberAisensyBusinessId } from "@/lib/aisensyStore";
 import {
   COUNTRIES,
@@ -170,45 +170,40 @@ const Register = ({ isPopup = false }: RegisterProps) => {
       });
       upsertDemoUserFromApi(demoUserFromApiPublic(apiUser));
 
-      // Provision AiSensy WhatsApp business (ZentroBOT)
+      // Provision AiSensy WhatsApp business (ZentroBOT) — direct API call
       try {
         const contact = `${(phoneDial ?? "").replace(/[^\d]/g, "")}${phoneNational.replace(/[^\d]/g, "")}`;
-        const { data: aisensyRes, error: aisensyErr } = await supabase.functions.invoke(
-          "aisensy-create-business",
-          {
-            body: {
-              display_name: fullName.trim(),
-              email: email.trim(),
-              company: companyName.trim() || fullName.trim(),
-              contact,
-              timezone: "Asia/Calcutta GMT+05:30",
-              currency: "INR",
-              companySize: companySize ?? "10 - 20",
-            },
-          },
-        );
-        if (aisensyErr) {
-          console.warn("AiSensy provisioning failed", aisensyErr);
-          toast.warning("Account created. WhatsApp (AiSensy) provisioning will be retried later.");
+        const aisensyRes = await createAisensyBusiness({
+          display_name: fullName.trim(),
+          email: email.trim(),
+          company: companyName.trim() || fullName.trim(),
+          contact,
+          timezone: "Asia/Calcutta GMT+05:30",
+          currency: "INR",
+          companySize: companySize ?? "10 - 20",
+        });
+        const businessId: string | undefined =
+          aisensyRes?.aisensy?.id ??
+          aisensyRes?.aisensy?.business_id ??
+          aisensyRes?.aisensy?._id;
+        if (businessId) {
+          rememberAisensyBusinessId(email.trim(), businessId);
+        }
+        if (aisensyRes?.generatedPassword) {
+          toast.success("WhatsApp workspace created on AiSensy.", {
+            description: `Temporary password: ${aisensyRes.generatedPassword}`,
+            duration: 15000,
+          });
         } else {
-          const businessId: string | undefined =
-            aisensyRes?.aisensy?.id ??
-            aisensyRes?.aisensy?.business_id ??
-            aisensyRes?.aisensy?._id;
-          if (businessId) {
-            rememberAisensyBusinessId(email.trim(), businessId);
-          }
-          if (aisensyRes?.generatedPassword) {
-            toast.success("WhatsApp workspace created on AiSensy.", {
-              description: `Temporary password: ${aisensyRes.generatedPassword}`,
-              duration: 15000,
-            });
-          } else {
-            toast.success("WhatsApp workspace created on AiSensy.");
-          }
+          toast.success("WhatsApp workspace created on AiSensy.");
         }
       } catch (aisensyEx) {
-        console.warn("AiSensy invoke threw", aisensyEx);
+        console.warn("AiSensy provisioning failed", aisensyEx);
+        toast.warning(
+          aisensyEx instanceof Error
+            ? `AiSensy: ${aisensyEx.message}`
+            : "Account created. AiSensy provisioning will be retried later.",
+        );
       }
 
       setPhase("plan");
