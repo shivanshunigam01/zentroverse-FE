@@ -1,0 +1,65 @@
+import { GoogleOAuthProvider } from "@react-oauth/google";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Route, Routes, useLocation, type Location } from "react-router-dom";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { GOOGLE_CLIENT_ID } from "@/config/google";
+import Index from "./pages/Index.tsx";
+import AutomationLayout from "./layouts/AutomationLayout.tsx";
+import AutomationHome from "./pages/Automation.tsx";
+import AutomationTopicPage from "./pages/automation/AutomationTopicPage.tsx";
+import Login from "./pages/Login.tsx";
+import Register from "./pages/Register.tsx";
+import NotFound from "./pages/NotFound.tsx";
+
+const queryClient = new QueryClient();
+
+type LocationState = {
+  backgroundLocation?: Location;
+};
+
+const AppRoutes = () => {
+  const location = useLocation();
+  const state = location.state as LocationState | null;
+  const backgroundLocation = state?.backgroundLocation;
+
+  return (
+    <>
+      <Routes location={backgroundLocation || location}>
+        <Route path="/" element={<Index />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/automation" element={<AutomationLayout />}>
+          <Route index element={<AutomationHome />} />
+          <Route path=":category/:slug" element={<AutomationTopicPage />} />
+        </Route>
+        {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+
+      {backgroundLocation ? (
+        <Routes>
+          <Route path="/login" element={<Login isPopup />} />
+          <Route path="/register" element={<Register isPopup />} />
+        </Routes>
+      ) : null}
+    </>
+  );
+};
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
+        <BrowserRouter>
+          <AppRoutes />
+        </BrowserRouter>
+      </GoogleOAuthProvider>
+    </TooltipProvider>
+  </QueryClientProvider>
+);
+
+export default App;

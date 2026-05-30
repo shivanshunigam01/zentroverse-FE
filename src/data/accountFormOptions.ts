@@ -1,0 +1,96 @@
+export const PHONE_DIAL_OPTIONS = [
+  { code: "+91", label: "IN +91" },
+  { code: "+1", label: "US +1" },
+  { code: "+44", label: "UK +44" },
+  { code: "+971", label: "AE +971" },
+  { code: "+65", label: "SG +65" },
+  { code: "+61", label: "AU +61" },
+] as const;
+
+export const COUNTRIES = [
+  "India",
+  "United States",
+  "United Kingdom",
+  "United Arab Emirates",
+  "Singapore",
+  "Australia",
+  "Other",
+] as const;
+
+export const STATES_BY_COUNTRY: Record<string, string[]> = {
+  India: [
+    "Andaman and Nicobar Islands",
+    "Andhra Pradesh",
+    "Arunachal Pradesh",
+    "Assam",
+    "Bihar",
+    "Chandigarh",
+    "Chhattisgarh",
+    "Dadra and Nagar Haveli and Daman and Diu",
+    "Delhi",
+    "Goa",
+    "Gujarat",
+    "Haryana",
+    "Himachal Pradesh",
+    "Jammu and Kashmir",
+    "Jharkhand",
+    "Karnataka",
+    "Kerala",
+    "Ladakh",
+    "Lakshadweep",
+    "Madhya Pradesh",
+    "Maharashtra",
+    "Manipur",
+    "Meghalaya",
+    "Mizoram",
+    "Nagaland",
+    "Odisha",
+    "Puducherry",
+    "Punjab",
+    "Rajasthan",
+    "Sikkim",
+    "Tamil Nadu",
+    "Telangana",
+    "Tripura",
+    "Uttar Pradesh",
+    "Uttarakhand",
+    "West Bengal",
+    "Other",
+  ],
+  "United States": ["California", "Texas", "New York", "Florida", "Illinois", "Washington", "Other"],
+  "United Kingdom": ["England", "Scotland", "Wales", "Northern Ireland", "Other"],
+  "United Arab Emirates": ["Dubai", "Abu Dhabi", "Sharjah", "Other"],
+  Singapore: ["Singapore"],
+  Australia: ["New South Wales", "Victoria", "Queensland", "Western Australia", "Other"],
+  Other: ["Other"],
+};
+
+export const COMPANY_SIZES = [
+  "1–10",
+  "11–50",
+  "51–200",
+  "201–1000",
+  "1000+",
+] as const;
+
+export const INDUSTRIES = [
+  "Technology",
+  "Finance",
+  "Healthcare",
+  "Manufacturing",
+  "Retail",
+  "Education",
+  "Logistics",
+  "Other",
+] as const;
+
+export const TIMEZONE_OPTIONS = [
+  { value: "Asia/Kolkata", label: "Asia/Kolkata (+05:30)" },
+  { value: "Asia/Dubai", label: "Asia/Dubai (+04:00)" },
+  { value: "UTC", label: "UTC (+00:00)" },
+  { value: "Europe/London", label: "Europe/London (+00:00 / +01:00)" },
+  { value: "America/New_York", label: "America/New_York (ET)" },
+  { value: "America/Los_Angeles", label: "America/Los_Angeles (PT)" },
+  { value: "Asia/Singapore", label: "Asia/Singapore (+08:00)" },
+  { value: "Australia/Sydney", label: "Australia/Sydney (+10:00 / +11:00)" },
+] as const;
