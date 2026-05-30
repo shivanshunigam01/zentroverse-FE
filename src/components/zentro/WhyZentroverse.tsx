@@ -9,7 +9,7 @@ const stats = [
 ];
 
 export const WhyZentroverse = () => (
-  <section id="why" className="py-24 md:py-32 bg-secondary text-secondary-foreground relative overflow-hidden">
+  <section id="why" className="py-16 md:py-24 lg:py-32 bg-secondary text-secondary-foreground relative overflow-hidden">
     <div className="absolute inset-0 grid-pattern opacity-10" />
     <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[40rem] h-[40rem] bg-brand-purple/30 rounded-full blur-3xl" />
     <div className="container relative">

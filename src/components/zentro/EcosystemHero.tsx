@@ -21,7 +21,7 @@ export const EcosystemHero = () => {
 
         <motion.h1
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-          className="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-[1.05] mb-6"
+          className="text-[2rem] sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.05] mb-6"
         >
           India's First{" "}
           <span className="gradient-brand-text">Automotive Intelligence</span>{" "}
@@ -30,7 +30,7 @@ export const EcosystemHero = () => {
 
         <motion.p
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-          className="text-lg md:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto"
+          className="text-base sm:text-lg md:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto"
         >
           AI Powered Lead Management, Inspection, CRM, Automation, Marketplace,
           Tracking, Marketing & Dealer Growth Platform — all in one connected stack.
