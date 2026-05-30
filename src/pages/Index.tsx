@@ -18,10 +18,10 @@ const Index = () => {
     <main className="min-h-screen bg-background">
       <Navbar />
       <EcosystemHero />
+      <EcosystemFlow />
       <EcosystemOrbit />
       <ProblemsWeSolve />
       <ProductShowcase />
-      <EcosystemFlow />
       <Industries />
       <WhyZentroverse />
       <ClientJourney />
