@@ -1,10 +1,20 @@
 import { motion } from "framer-motion";
-import { ArrowRight, PlayCircle, MessageCircle } from "lucide-react";
+import {
+  ArrowRight, PlayCircle, MessageCircle,
+  Sparkles, Bot, ClipboardCheck, Database,
+  Store, Users, Wrench, TrendingUp,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const flow = [
-  "Lead", "AI Engagement", "Inspection", "CRM",
-  "Dealer", "Customer", "Service", "Upgrade",
+  { label: "Lead", Icon: Sparkles },
+  { label: "AI Engagement", Icon: Bot },
+  { label: "Inspection", Icon: ClipboardCheck },
+  { label: "CRM", Icon: Database },
+  { label: "Dealer", Icon: Store },
+  { label: "Customer", Icon: Users },
+  { label: "Service", Icon: Wrench },
+  { label: "Upgrade", Icon: TrendingUp },
 ];
 
 export const EcosystemHero = () => {
