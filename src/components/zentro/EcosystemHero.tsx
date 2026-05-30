@@ -1,10 +1,20 @@
 import { motion } from "framer-motion";
-import { ArrowRight, PlayCircle, MessageCircle } from "lucide-react";
+import {
+  ArrowRight, PlayCircle, MessageCircle,
+  Sparkles, Bot, ClipboardCheck, Database,
+  Store, Users, Wrench, TrendingUp,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const flow = [
-  "Lead", "AI Engagement", "Inspection", "CRM",
-  "Dealer", "Customer", "Service", "Upgrade",
+  { label: "Lead", Icon: Sparkles },
+  { label: "AI Engagement", Icon: Bot },
+  { label: "Inspection", Icon: ClipboardCheck },
+  { label: "CRM", Icon: Database },
+  { label: "Dealer", Icon: Store },
+  { label: "Customer", Icon: Users },
+  { label: "Service", Icon: Wrench },
+  { label: "Upgrade", Icon: TrendingUp },
 ];
 
 export const EcosystemHero = () => {
@@ -57,24 +67,50 @@ export const EcosystemHero = () => {
 
         {/* Flow visual */}
         <motion.div
-          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}
-          className="glass-card rounded-2xl p-5 md:p-6"
+          initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
+          className="glass-card relative rounded-3xl p-6 md:p-8 overflow-hidden"
         >
-          <div className="text-xs uppercase tracking-widest text-muted-foreground mb-4">
-            The Zentroverse Flow
+          {/* ambient glow */}
+          <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[36rem] h-[36rem] rounded-full bg-primary/10 blur-3xl" />
+          <div className="pointer-events-none absolute inset-x-8 top-1/2 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+
+          <div className="relative flex items-center justify-center gap-2 mb-6">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+            <div className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground font-semibold">
+              The Zentroverse Flow
+            </div>
+            <span className="h-1.5 w-1.5 rounded-full bg-brand-purple animate-pulse" />
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3">
-            {flow.map((step, i) => (
-              <div key={step} className="flex items-center gap-2 md:gap-3">
+
+          <div className="relative flex flex-wrap items-center justify-center gap-y-4 gap-x-1 md:gap-x-2">
+            {flow.map(({ label, Icon }, i) => (
+              <div key={label} className="flex items-center gap-1 md:gap-2">
                 <motion.div
-                  animate={{ y: [0, -4, 0] }}
-                  transition={{ duration: 3, repeat: Infinity, delay: i * 0.2 }}
-                  className="px-3 md:px-4 py-1.5 md:py-2 rounded-full bg-gradient-primary text-primary-foreground text-xs md:text-sm font-semibold shadow-brand"
+                  initial={{ opacity: 0, scale: 0.8, y: 10 }}
+                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.6 + i * 0.07, type: "spring", stiffness: 200, damping: 18 }}
+                  whileHover={{ y: -3, scale: 1.05 }}
+                  className="group relative"
                 >
-                  {step}
+                  {/* glow ring */}
+                  <div className="absolute -inset-1 rounded-full bg-gradient-primary opacity-40 blur-md group-hover:opacity-80 transition-opacity" />
+                  <div className="relative flex items-center gap-1.5 md:gap-2 px-3 md:px-4 py-1.5 md:py-2 rounded-full bg-gradient-primary text-primary-foreground text-xs md:text-sm font-semibold shadow-brand ring-1 ring-white/20">
+                    <Icon className="h-3.5 w-3.5 md:h-4 md:w-4 opacity-90" strokeWidth={2.5} />
+                    <span>{label}</span>
+                  </div>
                 </motion.div>
                 {i < flow.length - 1 && (
-                  <ArrowRight className="h-3.5 w-3.5 md:h-4 md:w-4 text-muted-foreground" />
+                  <motion.div
+                    initial={{ opacity: 0, x: -6 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.65 + i * 0.07 }}
+                    className="flex items-center"
+                  >
+                    <span className="hidden md:block h-px w-4 bg-gradient-to-r from-primary/60 to-brand-purple/60" />
+                    <ArrowRight className="h-3.5 w-3.5 md:h-4 md:w-4 text-primary/70" />
+                  </motion.div>
                 )}
               </div>
             ))}
