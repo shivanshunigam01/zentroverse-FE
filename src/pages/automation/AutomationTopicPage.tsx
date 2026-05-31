@@ -54,7 +54,7 @@ const AutomationTopicPage = () => {
             <Link to="/automation#pricing">View pricing</Link>
           </Button>
           <Button variant="ghost" asChild>
-            <Link to="/automation">← Automation hub</Link>
+            <Link to="/automation">← Zentrobot hub</Link>
           </Button>
         </div>
       </div>

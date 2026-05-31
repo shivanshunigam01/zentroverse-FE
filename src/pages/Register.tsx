@@ -259,7 +259,7 @@ const Register = ({ isPopup = false }: RegisterProps) => {
 
   const onPlanSkip = () => {
     setPhase("done");
-    setMessage("Account created. You can pick a plan anytime from the Automation pricing page.");
+    setMessage("Account created. You can pick a plan anytime from the Zentrobot pricing page.");
   };
 
   const formCard = (
@@ -270,7 +270,7 @@ const Register = ({ isPopup = false }: RegisterProps) => {
           <p className="mt-3 text-sm font-medium text-primary md:text-base">{message}</p>
           <Button variant="hero" size="lg" className="mt-6 w-full rounded-xl font-semibold sm:w-auto" asChild>
             <Link to="/automation" state={backgroundLocation ? { backgroundLocation } : undefined}>
-              Go to Automation
+              Go to Zentrobot
             </Link>
           </Button>
         </>

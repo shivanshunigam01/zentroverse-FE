@@ -23,7 +23,7 @@ export const PostRegisterPlanPicker = ({
       <div className="mx-auto mb-8 max-w-2xl text-center">
         <h2 className="text-xl font-bold tracking-tight text-foreground md:text-2xl">Choose your plan</h2>
         <p className="mt-2 text-sm text-muted-foreground md:text-base">
-          Pick the Zentroverse Automation tier that fits your team. You can change this later with sales.
+          Pick the Zentrobot tier that fits your team. You can change this later with sales.
         </p>
       </div>
 

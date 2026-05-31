@@ -110,7 +110,7 @@ export async function openRazorpayCheckoutForPlan({
     amount: String(order.amount),
     currency: order.currency,
     order_id: order.orderId,
-    name: "Zentroverse Automation",
+    name: "Zentrobot",
     description: `${planName} — monthly platform fee`,
     prefill: {
       email: email || undefined,

@@ -136,10 +136,8 @@ export const AutomationNavbar = () => {
     >
       <div className="container flex h-14 items-center justify-between gap-4 md:h-16">
         <Link to="/automation" className="flex min-w-0 items-center gap-2">
-          <img src={logo} alt="" className="h-8 w-8 shrink-0 rounded-lg object-cover md:h-9 md:w-9" />
-          <span className="truncate font-extrabold tracking-tight text-foreground">
-            Zentroverse <span className="font-semibold text-muted-foreground">Automation</span>
-          </span>
+          <img src={logo} alt="Zentrobot" className="h-8 w-8 shrink-0 rounded-lg object-cover md:h-9 md:w-9" />
+          <span className="truncate font-extrabold tracking-tight text-foreground">Zentrobot</span>
         </Link>
 
         <nav className="hidden items-center gap-0.5 lg:flex">
@@ -179,7 +177,7 @@ export const AutomationNavbar = () => {
             </SheetTrigger>
             <SheetContent side="right" className="w-full border-border bg-background p-0 sm:max-w-md">
               <SheetHeader className="border-b border-border px-4 py-4 text-left">
-                <SheetTitle className="text-foreground">Automation menu</SheetTitle>
+                <SheetTitle className="text-foreground">Zentrobot menu</SheetTitle>
               </SheetHeader>
               <ScrollArea className="h-[calc(100vh-5rem)] px-2">
                 <div className="pb-6 pt-2">

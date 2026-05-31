@@ -54,7 +54,7 @@ export const Navbar = () => {
             </Button>
           ) : (
             <Button variant="hero" size="sm" asChild>
-              <Link to="/automation">Explore Automation</Link>
+              <Link to="/automation">Explore Zentrobot</Link>
             </Button>
           )}
         </div>
@@ -85,7 +85,7 @@ export const Navbar = () => {
             ) : (
               <Button variant="hero" className="mt-2" asChild>
                 <Link to="/automation" onClick={() => setOpen(false)}>
-                  Explore Automation
+                  Explore Zentrobot
                 </Link>
               </Button>
             )}

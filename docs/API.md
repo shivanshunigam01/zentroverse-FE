@@ -19,7 +19,7 @@ The production API lives under the **`backend/`** package (`server.js` loads `sr
 | API process direct | `http://localhost:8787` | Default listen port; override with your process manager if needed. |
 | Production | Deploy the Express app and set **`VITE_API_BASE_URL`** at build time to that origin (no trailing slash). | |
 
-**Google OAuth (GIS):** Web Client ID is **`src/config/google.ts`** — default is the Zentroverse Automation client; override with **`VITE_GOOGLE_CLIENT_ID`** in `.env`.
+**Google OAuth (GIS):** Web Client ID is **`src/config/google.ts`** — default is the Zentrobot OAuth client; override with **`VITE_GOOGLE_CLIENT_ID`** in `.env`.
 
 **CORS:** `cors({ origin: true })` — reflects request origin.
 

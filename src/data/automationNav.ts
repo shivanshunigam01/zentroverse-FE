@@ -149,14 +149,14 @@ const topicBodies: Record<string, string[]> = {
     "Sandbox keys, OpenAPI specs and Postman collections ship with every Enterprise workspace.",
   ],
   "resources/case-studies": [
-    "Before/after metrics from dealerships, NBFCs and distributor networks that consolidated onto Zentroverse automation.",
+    "Before/after metrics from dealerships, NBFCs and distributor networks that consolidated onto Zentrobot.",
     "Ask for an industry-matched study during discovery — we’ll pair you with a reference CFO or RevOps lead.",
   ],
 };
 
 function defaultParagraphs(category: AutomationNavCategory, title: string): string[] {
   return [
-    `${title} is part of the Zentroverse Generation 2 stack — designed to sit beside your existing CRM and ERP without another “rip and replace” project.`,
+    `${title} is part of the Zentrobot stack — designed to sit beside your existing CRM and ERP without another “rip and replace” project.`,
     "Tell us your volumes, regions and compliance needs — we’ll map the right tier, channel pass-throughs and rollout gates in one working session.",
   ];
 }

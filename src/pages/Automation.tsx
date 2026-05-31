@@ -178,7 +178,7 @@ const terminologies = [
 
 const faqs = [
   {
-    q: "Is WhatsApp pricing separate from Zentroverse?",
+    q: "Is WhatsApp pricing separate from Zentrobot?",
     a: "Yes — Meta bills conversations directly. We quote platform fees here; your WhatsApp BSP / cloud charges appear on Meta’s invoice.",
   },
   {
@@ -195,7 +195,7 @@ const faqs = [
   },
   {
     q: "Can we bring our own telephony carrier?",
-    a: "Yes on Enterprise — we integrate with approved SBCs and mirror dispositions back into Zentroverse for reporting parity.",
+    a: "Yes on Enterprise — we integrate with approved SBCs and mirror dispositions back into Zentrobot for reporting parity.",
   },
   {
     q: "What about custom scoring models?",
@@ -348,7 +348,7 @@ const AutomationHome = () => {
             <div className="mx-auto mb-12 max-w-2xl text-center">
               <h2 className="text-2xl font-bold md:text-3xl">Transparent platform fees</h2>
               <p className="mt-3 text-sm text-muted-foreground md:text-base">
-                Channel costs (Meta, telecom, credit bureaus) pass through at cost. Figures below are Zentroverse software
+                Channel costs (Meta, telecom, credit bureaus) pass through at cost. Figures below are Zentrobot software
                 fees — final numbers follow discovery.
               </p>
             </div>
