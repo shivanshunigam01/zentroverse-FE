@@ -13,7 +13,14 @@ import Login from "./pages/Login.tsx";
 import Register from "./pages/Register.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import AdminLogin from "./pages/admin/AdminLogin.tsx";
+import AdminLayout from "./components/admin/AdminLayout.tsx";
+import AdminDashboard from "./pages/admin/AdminDashboard.tsx";
 import AdminLeads from "./pages/admin/AdminLeads.tsx";
+import AdminCustomers from "./pages/admin/AdminCustomers.tsx";
+import AdminQuotations from "./pages/admin/AdminQuotations.tsx";
+import AdminInvoices from "./pages/admin/AdminInvoices.tsx";
+import AdminReceipts from "./pages/admin/AdminReceipts.tsx";
+import AdminSettings from "./pages/admin/AdminSettings.tsx";
 import BusinessSettings from "./pages/BusinessSettings.tsx";
 import ProductDetail from "./pages/ProductDetail.tsx";
 
@@ -39,7 +46,15 @@ const AppRoutes = () => {
           <Route path=":category/:slug" element={<AutomationTopicPage />} />
         </Route>
         <Route path="/admin/login" element={<AdminLogin />} />
-        <Route path="/admin" element={<AdminLeads />} />
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<AdminDashboard />} />
+          <Route path="leads" element={<AdminLeads />} />
+          <Route path="customers" element={<AdminCustomers />} />
+          <Route path="quotations" element={<AdminQuotations />} />
+          <Route path="invoices" element={<AdminInvoices />} />
+          <Route path="receipts" element={<AdminReceipts />} />
+          <Route path="settings" element={<AdminSettings />} />
+        </Route>
         <Route path="/business" element={<BusinessSettings />} />
         <Route path="/products/:slug" element={<ProductDetail />} />
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

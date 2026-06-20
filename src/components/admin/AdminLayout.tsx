@@ -1,0 +1,105 @@
+import { useEffect, useState } from "react";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { LayoutDashboard, Users, FileText, ReceiptText, ClipboardList, Inbox, Settings, LogOut, Menu, X } from "lucide-react";
+import { adminLogout, isAdminAuthed } from "@/lib/admin/auth";
+import { Button } from "@/components/ui/button";
+import logo from "@/assets/zentroverse-logo.jpg";
+import { cn } from "@/lib/utils";
+
+const nav = [
+  { to: "/admin", label: "Dashboard", icon: LayoutDashboard, end: true },
+  { to: "/admin/leads", label: "Leads", icon: Inbox },
+  { to: "/admin/customers", label: "Customers", icon: Users },
+  { to: "/admin/quotations", label: "Quotations", icon: ClipboardList },
+  { to: "/admin/invoices", label: "Invoices", icon: FileText },
+  { to: "/admin/receipts", label: "Receipts", icon: ReceiptText },
+  { to: "/admin/settings", label: "Settings", icon: Settings },
+];
+
+const AdminLayout = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isAdminAuthed()) navigate("/admin/login", { replace: true });
+  }, [navigate]);
+
+  useEffect(() => setMobileOpen(false), [location.pathname]);
+
+  const handleLogout = () => {
+    adminLogout();
+    navigate("/admin/login", { replace: true });
+  };
+
+  const SidebarInner = (
+    <div className="flex flex-col h-full bg-secondary text-secondary-foreground">
+      <Link to="/admin" className="flex items-center gap-2 px-5 h-16 border-b border-white/10">
+        <img src={logo} alt="Zentroverse" className="h-8 w-8 rounded object-cover bg-white" />
+        <div>
+          <div className="text-sm font-extrabold leading-none">Zentroverse</div>
+          <div className="text-[10px] uppercase tracking-widest text-white/60">Admin</div>
+        </div>
+      </Link>
+      <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
+        {nav.map((n) => (
+          <NavLink
+            key={n.to}
+            to={n.to}
+            end={n.end}
+            className={({ isActive }) =>
+              cn(
+                "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
+                isActive ? "bg-white/15 text-white" : "text-white/70 hover:bg-white/10 hover:text-white",
+              )
+            }
+          >
+            <n.icon className="h-4 w-4" />
+            {n.label}
+          </NavLink>
+        ))}
+      </nav>
+      <div className="p-3 border-t border-white/10">
+        <Button onClick={handleLogout} variant="outline" className="w-full bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white">
+          <LogOut className="h-4 w-4" /> Log out
+        </Button>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen flex bg-muted/30">
+      {/* Desktop sidebar */}
+      <aside className="hidden md:block w-64 shrink-0">{SidebarInner}</aside>
+
+      {/* Mobile sidebar */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 md:hidden">
+          <div className="absolute inset-0 bg-black/50" onClick={() => setMobileOpen(false)} />
+          <div className="absolute left-0 top-0 bottom-0 w-72 shadow-xl">{SidebarInner}</div>
+        </div>
+      )}
+
+      <div className="flex-1 flex flex-col min-w-0">
+        <header className="h-16 bg-background border-b flex items-center justify-between px-4 md:px-6 sticky top-0 z-40">
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => setMobileOpen((v) => !v)}
+              className="md:hidden p-2 -ml-2 rounded-lg hover:bg-muted"
+              aria-label="Menu"
+            >
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+            <div className="text-sm text-muted-foreground">Admin Panel</div>
+          </div>
+          <Link to="/" className="text-xs text-muted-foreground hover:text-foreground">← Back to site</Link>
+        </header>
+        <main className="flex-1 p-4 md:p-6 lg:p-8 max-w-full overflow-x-hidden">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+};
+
+export default AdminLayout;
