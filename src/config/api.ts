@@ -18,6 +18,9 @@ export const API_ROUTES = {
   AUTH_LOGIN: "/api/auth/login",
   RAZORPAY_CREATE_ORDER: "/api/razorpay/create-order",
   RAZORPAY_VERIFY_PAYMENT: "/api/razorpay/verify-payment",
+  LEADS: "/api/leads",
+  LEADS_UPDATE: "/api/leads/update",
+  LEADS_DELETE: "/api/leads/delete",
 } as const;
 
 /**

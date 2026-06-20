@@ -7,6 +7,16 @@ import express from "express";
 import cors from "cors";
 import crypto from "node:crypto";
 import Razorpay from "razorpay";
+import { createLead, readLeads, updateLead, deleteLead } from "./leadsStore.mjs";
+
+const ADMIN_TOKEN = process.env.ADMIN_PANEL_TOKEN ?? "ZV-ADMIN-2026-DEMO";
+
+const requireAdmin = (req, res, next) => {
+  if (req.headers["x-admin-token"] !== ADMIN_TOKEN) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+  next();
+};
 
 const PLAN_AMOUNTS_PAISE = {
   starter: 499900,
@@ -34,6 +44,68 @@ const rzp =
 const app = express();
 app.use(cors({ origin: true }));
 app.use(express.json());
+
+// --- Leads (website form → admin panel) ---
+app.post("/api/leads", async (req, res) => {
+  try {
+    const { name, phone, email, city, business_type, product_interest, message, source } = req.body ?? {};
+    if (!name?.trim() || !phone?.trim() || !email?.trim()) {
+      return res.status(400).json({ error: "Name, phone and email are required." });
+    }
+    const lead = await createLead({
+      name: String(name).trim(),
+      phone: String(phone).trim(),
+      email: String(email).trim(),
+      city: city ?? null,
+      business_type: business_type ?? null,
+      product_interest: product_interest ?? null,
+      message: message ?? null,
+      source: source ?? "website",
+    });
+    return res.status(201).json({ ok: true, lead });
+  } catch (e) {
+    console.error("[leads] create", e);
+    return res.status(500).json({ error: e?.message ?? "Failed to save lead." });
+  }
+});
+
+app.get("/api/leads", requireAdmin, async (_req, res) => {
+  try {
+    const leads = await readLeads();
+    return res.json({ leads });
+  } catch (e) {
+    console.error("[leads] list", e);
+    return res.status(500).json({ error: e?.message ?? "Failed to fetch leads." });
+  }
+});
+
+app.post("/api/leads/update", requireAdmin, async (req, res) => {
+  try {
+    const { id, status, admin_notes } = req.body ?? {};
+    if (!id) return res.status(400).json({ error: "id required" });
+    const lead = await updateLead(id, { status, admin_notes });
+    return res.json({ lead });
+  } catch (e) {
+    console.error("[leads] update", e);
+    return res.status(500).json({ error: e?.message ?? "Update failed." });
+  }
+});
+
+app.post("/api/leads/delete", requireAdmin, async (req, res) => {
+  try {
+    const { id } = req.body ?? {};
+    if (!id) return res.status(400).json({ error: "id required" });
+    await deleteLead(id);
+    return res.json({ ok: true });
+  } catch (e) {
+    console.error("[leads] delete", e);
+    return res.status(500).json({ error: e?.message ?? "Delete failed." });
+  }
+});
+
+app.get("/health", (_req, res) => {
+  res.json({ ok: true, service: "zentroverse-api", leads: true });
+});
 
 app.post("/api/razorpay/create-order", async (req, res) => {
   try {

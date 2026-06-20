@@ -1,3 +1,4 @@
+import { apiUrl } from "@/config/api";
 import { ADMIN_TOKEN } from "./auth";
 
 export type LeadStatus = "new" | "contacted" | "qualified" | "won" | "lost";
@@ -18,33 +19,38 @@ export interface Lead {
   updated_at: string;
 }
 
-const PROJECT_ID = import.meta.env.VITE_SUPABASE_PROJECT_ID;
-const BASE = `https://${PROJECT_ID}.functions.supabase.co/admin-leads`;
+const headers = () => ({
+  "Content-Type": "application/json",
+  "x-admin-token": ADMIN_TOKEN,
+});
 
 const call = async (path: string, init: RequestInit = {}) => {
-  const res = await fetch(`${BASE}${path}`, {
-    ...init,
-    headers: {
-      "Content-Type": "application/json",
-      "x-admin-token": ADMIN_TOKEN,
-      ...(init.headers ?? {}),
-    },
-  });
+  let res: Response;
+  try {
+    res = await fetch(apiUrl(path), {
+      ...init,
+      headers: { ...headers(), ...(init.headers ?? {}) },
+    });
+  } catch {
+    throw new Error(
+      "Cannot reach the leads API. Run npm run dev:all (Vite + Node on port 8787) or set VITE_API_BASE_URL to your deployed API.",
+    );
+  }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
   return data;
 };
 
 export const fetchLeads = async (): Promise<Lead[]> => {
-  const d = await call("?action=list");
+  const d = await call("/api/leads");
   return d.leads ?? [];
 };
 
 export const updateLead = async (id: string, patch: Partial<Pick<Lead, "status" | "admin_notes">>) => {
-  const d = await call("?action=update", { method: "POST", body: JSON.stringify({ id, ...patch }) });
+  const d = await call("/api/leads/update", { method: "POST", body: JSON.stringify({ id, ...patch }) });
   return d.lead as Lead;
 };
 
 export const deleteLead = async (id: string) => {
-  await call("?action=delete", { method: "POST", body: JSON.stringify({ id }) });
+  await call("/api/leads/delete", { method: "POST", body: JSON.stringify({ id }) });
 };

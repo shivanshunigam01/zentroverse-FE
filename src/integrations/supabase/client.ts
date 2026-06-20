@@ -34,24 +34,5 @@ export type LeadInsert = {
   source?: string;
 };
 
-export async function submitLead(payload: LeadInsert): Promise<{ ok: true } | { ok: false; message: string }> {
-  const supabase = getSupabase();
-  if (!supabase) {
-    console.info("[lead] Supabase not configured — logged locally:", payload);
-    return { ok: true };
-  }
-
-  const { error } = await supabase.from("leads").insert({
-    name: payload.name,
-    phone: payload.phone,
-    email: payload.email,
-    city: payload.city ?? null,
-    business_type: payload.business_type ?? null,
-    product_interest: payload.product_interest ?? null,
-    message: payload.message ?? null,
-    source: payload.source ?? "website",
-  });
-
-  if (error) return { ok: false, message: error.message };
-  return { ok: true };
-}
+// Re-export submitLead from shared module
+export { submitLead } from "@/lib/leadsApi";

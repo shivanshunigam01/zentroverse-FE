@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
-import { Download, FileSpreadsheet, FileText, RefreshCw, Search, Trash2 } from "lucide-react";
+import { FileSpreadsheet, FileText, RefreshCw, Save, Search, Trash2 } from "lucide-react";
 import { deleteLead, fetchLeads, updateLead, type Lead, type LeadStatus } from "@/lib/admin/leadsApi";
 import { exportListToPdf, exportToExcel } from "@/lib/admin/exporters";
 import { toast } from "@/hooks/use-toast";
@@ -45,7 +45,9 @@ const AdminLeads = () => {
       if (statusFilter !== "all" && l.status !== statusFilter) return false;
       if (bizFilter !== "all" && l.business_type !== bizFilter) return false;
       if (!s) return true;
-      return [l.name, l.email, l.phone, l.city, l.product_interest].some((v) => v?.toLowerCase().includes(s));
+      return [l.name, l.email, l.phone, l.city, l.product_interest, l.message, l.source].some((v) =>
+        v?.toLowerCase().includes(s),
+      );
     });
   }, [leads, q, statusFilter, bizFilter]);
 
@@ -135,7 +137,7 @@ const AdminLeads = () => {
             <table className="w-full text-sm hidden md:table">
               <thead className="bg-muted/50 text-left">
                 <tr>
-                  {["Name", "Contact", "City", "Business", "Interest", "Status", "Date", ""].map((h) => (
+                  {["Name", "Contact", "Enquiry", "City", "Business", "Status", "Date", ""].map((h) => (
                     <th key={h} className="px-4 py-3 font-semibold text-xs uppercase tracking-wide text-muted-foreground">{h}</th>
                   ))}
                 </tr>
@@ -145,9 +147,14 @@ const AdminLeads = () => {
                   <tr key={l.id} className="border-t hover:bg-muted/30">
                     <td className="px-4 py-3 font-medium">{l.name}</td>
                     <td className="px-4 py-3"><div className="text-xs">{l.email}</div><div className="text-xs text-muted-foreground">{l.phone}</div></td>
+                    <td className="px-4 py-3 text-xs max-w-[200px]">
+                      <div className="truncate text-muted-foreground" title={l.message ?? undefined}>
+                        {l.message?.split("\n")[0] ?? l.product_interest ?? "—"}
+                      </div>
+                      {l.source && <div className="text-[10px] uppercase tracking-wide text-muted-foreground/80 mt-0.5">{l.source}</div>}
+                    </td>
                     <td className="px-4 py-3 text-xs">{l.city ?? "—"}</td>
                     <td className="px-4 py-3 text-xs">{l.business_type ?? "—"}</td>
-                    <td className="px-4 py-3 text-xs">{l.product_interest ?? "—"}</td>
                     <td className="px-4 py-3"><span className={`text-[10px] font-bold px-2 py-1 rounded uppercase ${statusColor[l.status]}`}>{l.status}</span></td>
                     <td className="px-4 py-3 text-xs text-muted-foreground">{new Date(l.created_at).toLocaleDateString()}</td>
                     <td className="px-4 py-3"><Button size="sm" variant="outline" onClick={() => setOpen(l)}>Manage</Button></td>
@@ -166,7 +173,7 @@ const AdminLeads = () => {
                   <div className="min-w-0">
                     <div className="font-semibold truncate">{l.name}</div>
                     <div className="text-xs text-muted-foreground truncate">{l.email} • {l.phone}</div>
-                    <div className="text-xs text-muted-foreground truncate mt-1">{l.product_interest ?? "—"}</div>
+                    <div className="text-xs text-muted-foreground truncate mt-1">{l.message?.split("\n")[0] ?? l.product_interest ?? "—"}</div>
                   </div>
                   <span className={`text-[10px] font-bold px-2 py-1 rounded uppercase shrink-0 ${statusColor[l.status]}`}>{l.status}</span>
                 </div>
@@ -187,6 +194,7 @@ const AdminLeads = () => {
                 <Detail label="City" value={open.city ?? "—"} />
                 <Detail label="Business Type" value={open.business_type ?? "—"} />
                 <Detail label="Product Interest" value={open.product_interest ?? "—"} />
+                <Detail label="Source" value={open.source ?? "website"} />
                 <Detail label="Created" value={new Date(open.created_at).toLocaleString()} />
                 {open.message && (
                   <div>
@@ -240,7 +248,7 @@ const NotesEditor = ({ lead, onSave }: { lead: Lead; onSave: (lead: Lead, notes:
     <div className="space-y-1.5">
       <Label>Admin notes</Label>
       <Textarea rows={4} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Internal notes…" />
-      <Button size="sm" onClick={() => onSave(lead, notes)}><Download className="h-4 w-4" /> Save notes</Button>
+      <Button size="sm" onClick={() => onSave(lead, notes)}><Save className="h-4 w-4" /> Save notes</Button>
     </div>
   );
 };
