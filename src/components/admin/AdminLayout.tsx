@@ -5,6 +5,7 @@ import { adminLogout, isAdminAuthed } from "@/lib/admin/auth";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/zentroverse-logo.jpg";
 import { cn } from "@/lib/utils";
+import { SeoHead } from "@/components/seo/SeoHead";
 
 const nav = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, end: true },
@@ -68,7 +69,9 @@ const AdminLayout = () => {
   );
 
   return (
-    <div className="min-h-screen flex bg-muted/30">
+    <>
+      <SeoHead title="Admin | Zentroverse" description="Admin panel" path="/admin" noindex />
+      <div className="min-h-screen flex bg-muted/30">
       {/* Desktop sidebar */}
       <aside className="hidden md:block w-64 shrink-0">{SidebarInner}</aside>
 
@@ -99,6 +102,7 @@ const AdminLayout = () => {
         </main>
       </div>
     </div>
+    </>
   );
 };
 

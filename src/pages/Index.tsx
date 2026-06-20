@@ -1,36 +1,54 @@
 import { Navbar } from "@/components/Navbar";
-import { EcosystemHero } from "@/components/zentro/EcosystemHero";
-import EcosystemOrbit from "@/components/zentro/EcosystemOrbit";
-import { ProblemsWeSolve } from "@/components/zentro/ProblemsWeSolve";
-import { ProductShowcase } from "@/components/zentro/ProductShowcase";
-import EcosystemFlow from "@/components/zentro/EcosystemFlow";
-import { Industries } from "@/components/zentro/Industries";
-import { WhyZentroverse } from "@/components/zentro/WhyZentroverse";
-import { ClientJourney } from "@/components/zentro/ClientJourney";
-import { SuccessStories } from "@/components/zentro/SuccessStories";
-import { ContactCTA } from "@/components/zentro/ContactCTA";
-import { EnquiryForm } from "@/components/zentro/EnquiryForm";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { HomepageSchema } from "@/components/seo/HomepageSchema";
+import { HeroBanner } from "@/components/home/HeroBanner";
+import { WhoWeAre } from "@/components/home/WhoWeAre";
+import { SeoTopicClusters } from "@/components/home/SeoTopicClusters";
+import { WhyChooseUs } from "@/components/home/WhyChooseUs";
+import { OurImpact } from "@/components/home/OurImpact";
+import { SolutionEcosystem } from "@/components/home/SolutionEcosystem";
+import { IndustriesWeServe } from "@/components/home/IndustriesWeServe";
+import { BusinessConsultancy } from "@/components/home/BusinessConsultancy";
+import { NetworkExpansion } from "@/components/home/NetworkExpansion";
+import { OurWork } from "@/components/home/OurWork";
+import { ClientSuccessStories } from "@/components/home/ClientSuccessStories";
+import { Gallery } from "@/components/home/Gallery";
+import { OurProcess } from "@/components/home/OurProcess";
+import { BlogsInsights } from "@/components/home/BlogsInsights";
+import { ClientLogos } from "@/components/home/ClientLogos";
+import { LocalSeoStrip } from "@/components/home/LocalSeoStrip";
+import { FaqSection } from "@/components/home/FaqSection";
+import { ContactLeadCapture } from "@/components/home/ContactLeadCapture";
 
 const Index = () => {
   return (
-    <main className="min-h-screen bg-background">
-      <Navbar />
-      <EcosystemHero />
-      <EcosystemFlow />
-      <EcosystemOrbit />
-      <ProblemsWeSolve />
-      <ProductShowcase />
-      <Industries />
-      <WhyZentroverse />
-      <ClientJourney />
-      <SuccessStories />
-      <ContactCTA />
-      <EnquiryForm />
-      <Footer />
-      <WhatsAppButton />
-    </main>
+    <>
+      <HomepageSchema />
+      <main className="min-h-screen bg-background">
+        <Navbar />
+        <HeroBanner />
+        <WhoWeAre />
+        <SeoTopicClusters />
+        <WhyChooseUs />
+        <OurImpact />
+        <SolutionEcosystem />
+        <IndustriesWeServe />
+        <BusinessConsultancy />
+        <NetworkExpansion />
+        <OurWork />
+        <ClientSuccessStories />
+        <Gallery />
+        <OurProcess />
+        <BlogsInsights />
+        <ClientLogos />
+        <LocalSeoStrip />
+        <FaqSection />
+        <ContactLeadCapture />
+        <Footer />
+        <WhatsAppButton />
+      </main>
+    </>
   );
 };
 

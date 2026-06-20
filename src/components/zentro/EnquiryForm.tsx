@@ -10,7 +10,7 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
 import { toast } from "@/hooks/use-toast";
-import { supabase } from "@/integrations/supabase/client";
+import { submitLead } from "@/integrations/supabase/client";
 import { ZENTRO_PRODUCTS } from "@/data/zentroProducts";
 
 const schema = z.object({
@@ -49,7 +49,7 @@ export const EnquiryForm = () => {
       return;
     }
     setLoading(true);
-    const payload = {
+    const result = await submitLead({
       name: parsed.data.name,
       phone: parsed.data.phone,
       email: parsed.data.email,
@@ -58,11 +58,10 @@ export const EnquiryForm = () => {
       product_interest: parsed.data.product_interest || null,
       message: parsed.data.message || null,
       source: "website",
-    };
-    const { error } = await supabase.from("leads").insert(payload);
+    });
     setLoading(false);
-    if (error) {
-      toast({ title: "Could not submit", description: error.message, variant: "destructive" });
+    if (!result.ok) {
+      toast({ title: "Could not submit", description: result.message, variant: "destructive" });
       return;
     }
     setDone(true);

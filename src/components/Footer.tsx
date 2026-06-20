@@ -1,19 +1,28 @@
 import { Linkedin, Instagram, Twitter, Facebook, Youtube } from "lucide-react";
 import logo from "@/assets/zentroverse-logo.jpg";
+import { BRAND_TAGLINE } from "@/data/seoContent";
 
-const cols = [
-  {
-    title: "Services",
-    links: ["Website Development", "CRM Development", "ERP Development", "Performance Marketing", "Branding & Design", "Video Production"],
-  },
-  {
-    title: "Company",
-    links: ["About Us", "Our Work", "Careers", "Blog", "Contact"],
-  },
-  {
-    title: "Platform",
-    links: ["Lead Engine", "WhatsApp API", "Sales CRM", "Auto Follow-up", "Dialer", "Lifecycle"],
-  },
+const quickLinks = [
+  { label: "About Us", href: "/#about" },
+  { label: "Services", href: "/services" },
+  { label: "Products", href: "/products" },
+  { label: "Solutions", href: "/#solutions" },
+  { label: "Case Studies", href: "/#portfolio" },
+  { label: "Blogs", href: "/blogs" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Contact", href: "/#contact" },
+];
+
+const products = [
+  "ZentroADS™️",
+  "ZentroOS™️",
+  "ZentroBOT™️",
+  "ZentroDIAL™️",
+  "ZentroFLOW™️",
+  "ZentroSIGHT™️",
+  "ZentroTRACK™️",
+  "ZentroDEAL™️",
+  "ZentroSURE™️",
 ];
 
 export const Footer = () => {
@@ -27,10 +36,10 @@ export const Footer = () => {
               <span className="font-extrabold text-xl">Zentroverse</span>
             </div>
             <p className="text-sm text-secondary-foreground/70 leading-relaxed mb-5 max-w-sm">
-              AI-driven business automation & growth systems for Indian MSMEs and dealerships.
+              {BRAND_TAGLINE}
             </p>
             <div className="text-sm text-secondary-foreground/70 leading-relaxed">
-              <div className="font-semibold text-secondary-foreground mb-1">Zentroverse Global Pvt Ltd</div>
+              <div className="font-semibold text-secondary-foreground mb-1">Zentroverse Global Pvt. Ltd.</div>
               405, B-Block, Shyam Yash Enclave,<br />
               Sheikhpura, Phulwari,<br />
               Patna, Bihar 800014, India
@@ -44,24 +53,54 @@ export const Footer = () => {
             </div>
           </div>
 
-          {cols.map((col) => (
-            <div key={col.title} className="lg:col-span-2">
-              <div className="font-semibold mb-4 text-sm uppercase tracking-wider">{col.title}</div>
-              <ul className="space-y-2.5">
-                {col.links.map((l) => (
-                  <li key={l}>
-                    <a href="#" className="text-sm text-secondary-foreground/70 hover:text-primary transition-colors">{l}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-
           <div className="lg:col-span-2">
+            <div className="font-semibold mb-4 text-sm uppercase tracking-wider">Quick Links</div>
+            <ul className="space-y-2.5">
+              {quickLinks.map((l) => (
+                <li key={l.label}>
+                  <a href={l.href} className="text-sm text-secondary-foreground/70 hover:text-primary transition-colors">{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-3">
+            <div className="font-semibold mb-4 text-sm uppercase tracking-wider">Products</div>
+            <ul className="space-y-2.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-x-4">
+              {products.map((p) => {
+                const slugMap: Record<string, string> = {
+                  "ZentroADS™️": "zentroads", "ZentroOS™️": "zentroos", "ZentroBOT™️": "zentrobot",
+                  "ZentroDIAL™️": "zentrodial", "ZentroFLOW™️": "zentroflow", "ZentroSIGHT™️": "zentrosight",
+                  "ZentroTRACK™️": "zentrotrack", "ZentroDEAL™️": "zentrodeal", "ZentroSURE™️": "zentrosure",
+                };
+                return (
+                <li key={p}>
+                  <a href={`/products/${slugMap[p] ?? ""}`} className="text-sm text-secondary-foreground/70 hover:text-primary transition-colors">{p}</a>
+                </li>
+              );})}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-3">
             <div className="font-semibold mb-4 text-sm uppercase tracking-wider">Contact</div>
             <ul className="space-y-2.5 text-sm text-secondary-foreground/70">
-              <li><a href="mailto:hello@zentroverse.com" className="hover:text-primary transition-colors">hello@zentroverse.com</a></li>
-              <li><a href="tel:+919999999999" className="hover:text-primary transition-colors">+91 99999 99999</a></li>
+              <li className="font-medium text-secondary-foreground">Zentroverse Global Pvt. Ltd.</li>
+              <li>GSTIN: 10AACCZ7470L1Z3</li>
+              <li>
+                <a href="mailto:digital@zentroverse.com" className="hover:text-primary transition-colors">
+                  digital@zentroverse.com
+                </a>
+              </li>
+              <li>
+                <a href="https://zentroverse.com" className="hover:text-primary transition-colors">
+                  zentroverse.com
+                </a>
+              </li>
+              <li>
+                <a href="tel:+919999999999" className="hover:text-primary transition-colors">
+                  +91 99999 99999
+                </a>
+              </li>
               <li>Mon–Sat, 10am–7pm IST</li>
             </ul>
           </div>

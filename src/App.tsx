@@ -1,6 +1,6 @@
+import { BrowserRouter, Route, Routes, useLocation, type Location } from "react-router-dom";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes, useLocation, type Location } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -23,6 +23,13 @@ import AdminReceipts from "./pages/admin/AdminReceipts.tsx";
 import AdminSettings from "./pages/admin/AdminSettings.tsx";
 import BusinessSettings from "./pages/BusinessSettings.tsx";
 import ProductDetail from "./pages/ProductDetail.tsx";
+import ProductsIndex from "./pages/ProductsIndex.tsx";
+import ServicePage from "./pages/ServicePage.tsx";
+import ServicesIndex from "./pages/ServicesIndex.tsx";
+import LocationPage from "./pages/LocationPage.tsx";
+import LocationsIndex from "./pages/LocationsIndex.tsx";
+import BlogIndex from "./pages/BlogIndex.tsx";
+import BlogPostPage from "./pages/BlogPostPage.tsx";
 
 const queryClient = new QueryClient();
 
@@ -41,6 +48,14 @@ const AppRoutes = () => {
         <Route path="/" element={<Index />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/products" element={<ProductsIndex />} />
+        <Route path="/products/:slug" element={<ProductDetail />} />
+        <Route path="/services" element={<ServicesIndex />} />
+        <Route path="/services/:slug" element={<ServicePage />} />
+        <Route path="/locations" element={<LocationsIndex />} />
+        <Route path="/locations/:slug" element={<LocationPage />} />
+        <Route path="/blogs" element={<BlogIndex />} />
+        <Route path="/blogs/:slug" element={<BlogPostPage />} />
         <Route path="/automation" element={<AutomationLayout />}>
           <Route index element={<AutomationHome />} />
           <Route path=":category/:slug" element={<AutomationTopicPage />} />
@@ -56,8 +71,6 @@ const AppRoutes = () => {
           <Route path="settings" element={<AdminSettings />} />
         </Route>
         <Route path="/business" element={<BusinessSettings />} />
-        <Route path="/products/:slug" element={<ProductDetail />} />
-        {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />
       </Routes>
 

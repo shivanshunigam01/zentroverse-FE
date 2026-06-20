@@ -6,11 +6,14 @@ import { Button } from "@/components/ui/button";
 import logo from "@/assets/zentroverse-logo.jpg";
 
 const links = [
-  { label: "Services", href: "/#services" },
-  { label: "Platform", href: "/#platform" },
-  { label: "Why Us", href: "/#why" },
-  { label: "Work", href: "/#portfolio" },
   { label: "About", href: "/#about" },
+  { label: "Services", href: "/services" },
+  { label: "Products", href: "/products" },
+  { label: "Solutions", href: "/#solutions" },
+  { label: "Work", href: "/#portfolio" },
+  { label: "Blogs", href: "/blogs" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export const Navbar = () => {
@@ -39,7 +42,7 @@ export const Navbar = () => {
           <span className="font-extrabold text-lg tracking-tight">Zentroverse</span>
         </Link>
 
-        <div className="hidden lg:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-7">
           {links.map((l) => (
             <a key={l.href} href={l.href} className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
               {l.label}
@@ -53,9 +56,14 @@ export const Navbar = () => {
               <Link to="/">Back to home</Link>
             </Button>
           ) : (
-            <Button variant="hero" size="sm" asChild>
-              <Link to="/automation">Explore Zentrobot</Link>
-            </Button>
+            <>
+              <Button variant="outline" size="sm" asChild>
+                <a href="/#contact">Book Consultation</a>
+              </Button>
+              <Button variant="hero" size="sm" asChild>
+                <Link to="/automation">Explore ZentroBOT</Link>
+              </Button>
+            </>
           )}
         </div>
 
@@ -78,16 +86,17 @@ export const Navbar = () => {
             ))}
             {onAutomation ? (
               <Button variant="outline" className="mt-2" asChild>
-                <Link to="/" onClick={() => setOpen(false)}>
-                  Back to home
-                </Link>
+                <Link to="/" onClick={() => setOpen(false)}>Back to home</Link>
               </Button>
             ) : (
-              <Button variant="hero" className="mt-2" asChild>
-                <Link to="/automation" onClick={() => setOpen(false)}>
-                  Explore Zentrobot
-                </Link>
-              </Button>
+              <>
+                <Button variant="outline" className="mt-2" asChild>
+                  <a href="/#contact" onClick={() => setOpen(false)}>Book Consultation</a>
+                </Button>
+                <Button variant="hero" className="mt-2" asChild>
+                  <Link to="/automation" onClick={() => setOpen(false)}>Explore ZentroBOT</Link>
+                </Button>
+              </>
             )}
           </div>
         </motion.div>
