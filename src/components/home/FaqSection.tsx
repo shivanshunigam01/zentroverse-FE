@@ -5,11 +5,11 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { useCms } from "@/contexts/CmsContext";
+import { useFaqsSection } from "@/hooks/useCmsSections";
 import { SectionHeader } from "./SectionHeader";
 
 export const FaqSection = () => {
-  const { cms } = useCms();
+  const { items: faqs } = useFaqsSection();
 
   return (
     <section id="faq" className="py-16 md:py-24 lg:py-28 bg-background">
@@ -22,7 +22,7 @@ export const FaqSection = () => {
 
         <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
           <Accordion type="single" collapsible className="space-y-3">
-            {cms.faqs.map((item, i) => (
+            {faqs.map((item, i) => (
               <AccordionItem
                 key={item.question}
                 value={`faq-${i}`}

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { useCms } from "@/contexts/CmsContext";
+import { useCaseStudiesSection } from "@/hooks/useCmsSections";
 import { SectionHeader } from "./SectionHeader";
 
 const gradients = [
@@ -13,8 +13,7 @@ const gradients = [
 ];
 
 export const OurWork = () => {
-  const { cms } = useCms();
-  const caseStudies = cms.caseStudies;
+  const { items: caseStudies } = useCaseStudiesSection();
 
   return (
     <section id="portfolio" className="py-16 md:py-24 lg:py-28 bg-background">

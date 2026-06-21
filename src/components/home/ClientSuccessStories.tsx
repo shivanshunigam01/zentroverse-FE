@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
 import { PlayCircle, Quote, Star } from "lucide-react";
-import { useCms } from "@/contexts/CmsContext";
+import { useTestimonialsSection } from "@/hooks/useCmsSections";
 import { SectionHeader } from "./SectionHeader";
 
 export const ClientSuccessStories = () => {
-  const { cms } = useCms();
+  const { items: testimonials } = useTestimonialsSection();
 
   return (
     <section className="py-16 md:py-24 lg:py-28 bg-gradient-mesh">
@@ -12,7 +12,7 @@ export const ClientSuccessStories = () => {
         <SectionHeader eyebrow="Testimonials" title="Customer Success Stories" />
 
         <div className="grid md:grid-cols-3 gap-6">
-          {cms.testimonials.map((t, i) => {
+          {testimonials.map((t, i) => {
             const mediaUrl = t.videoUrl || t.thumbnailUrl;
             const isVideo = t.mediaType === "video" || mediaUrl?.includes("/video/");
 

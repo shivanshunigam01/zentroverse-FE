@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ImagePlus, Loader2, Upload, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,7 +11,7 @@ type Props = {
   folder?: string;
   resourceType?: "auto" | "image" | "video";
   accept?: string;
-  onChange: (url: string, publicId?: string) => void;
+  onChange: (url: string, publicId?: string, uploadedResourceType?: string) => void;
   previewClassName?: string;
 };
 
@@ -22,20 +22,25 @@ export const MediaUploadField = ({
   resourceType = "auto",
   accept = "image/*,video/*",
   onChange,
-  previewClassName = "h-24 w-full object-cover rounded-lg border",
+  previewClassName = "h-32 w-full object-cover rounded-lg border",
 }: Props) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [manualUrl, setManualUrl] = useState(value);
   const [error, setError] = useState("");
 
+  useEffect(() => {
+    setManualUrl(value);
+  }, [value]);
+
   const handleFile = async (file: File) => {
     setUploading(true);
     setError("");
     try {
       const dataUrl = await fileToDataUrl(file);
-      const result = await uploadMedia(dataUrl, folder, resourceType);
-      onChange(result.url, result.publicId);
+      const rt = file.type.startsWith("video/") ? "video" : file.type.startsWith("image/") ? "image" : resourceType;
+      const result = await uploadMedia(dataUrl, folder, rt === "video" ? "video" : rt === "image" ? "image" : "auto");
+      onChange(result.url, result.publicId, result.resourceType);
       setManualUrl(result.url);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Upload failed");
@@ -44,7 +49,8 @@ export const MediaUploadField = ({
     }
   };
 
-  const isVideo = value.includes("/video/") || value.endsWith(".mp4") || value.endsWith(".webm");
+  const isVideo =
+    value.includes("/video/upload/") || value.endsWith(".mp4") || value.endsWith(".webm") || value.endsWith(".mov");
 
   return (
     <div className="space-y-2">
@@ -56,9 +62,9 @@ export const MediaUploadField = ({
           <img src={value} alt="" className={previewClassName} />
         )
       ) : (
-        <div className="h-24 rounded-lg border border-dashed flex items-center justify-center text-muted-foreground text-xs">
-          {resourceType === "video" ? <Video className="h-5 w-5 mr-2" /> : <ImagePlus className="h-5 w-5 mr-2" />}
-          No media yet
+        <div className="h-32 rounded-lg border border-dashed flex flex-col items-center justify-center text-muted-foreground text-xs gap-1">
+          {resourceType === "video" ? <Video className="h-6 w-6" /> : <ImagePlus className="h-6 w-6" />}
+          Click Upload to add image or video
         </div>
       )}
       <div className="flex flex-wrap gap-2">
@@ -75,10 +81,18 @@ export const MediaUploadField = ({
         />
         <Button type="button" variant="outline" size="sm" disabled={uploading} onClick={() => inputRef.current?.click()}>
           {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
-          {uploading ? "Uploading…" : "Upload to Cloudinary"}
+          {uploading ? "Uploading…" : "Upload file"}
         </Button>
         {value && (
-          <Button type="button" variant="ghost" size="sm" onClick={() => { onChange(""); setManualUrl(""); }}>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              onChange("");
+              setManualUrl("");
+            }}
+          >
             Remove
           </Button>
         )}
@@ -95,14 +109,15 @@ export const MediaUploadField = ({
           variant="secondary"
           size="sm"
           onClick={() => {
-            onChange(manualUrl.trim());
+            const url = manualUrl.trim();
+            if (url) onChange(url);
           }}
         >
           Use URL
         </Button>
       </div>
       {error && <p className="text-xs text-destructive">{error}</p>}
-      <p className="text-[10px] text-muted-foreground">Requires Cloudinary env vars on the backend API server.</p>
+      <p className="text-[10px] text-muted-foreground">Uploads go to Cloudinary via the backend API (Admin → Content CMS).</p>
     </div>
   );
 };

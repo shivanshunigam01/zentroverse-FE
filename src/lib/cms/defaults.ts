@@ -144,12 +144,12 @@ export function mergeCms(partial?: Partial<CmsContent> | null): CmsContent {
     hero: { ...DEFAULT_CMS.hero, ...partial.hero },
     meta: { ...DEFAULT_CMS.meta, ...partial.meta },
     company: { ...DEFAULT_CMS.company, ...partial.company, social: partial.company?.social ?? DEFAULT_CMS.company.social },
-    caseStudies: partial.caseStudies?.length ? partial.caseStudies : DEFAULT_CMS.caseStudies,
-    testimonials: partial.testimonials?.length ? partial.testimonials : DEFAULT_CMS.testimonials,
-    gallery: partial.gallery ?? DEFAULT_CMS.gallery,
-    productDemos: partial.productDemos ?? DEFAULT_CMS.productDemos,
-    galleryCategories: partial.galleryCategories?.length ? partial.galleryCategories : DEFAULT_CMS.galleryCategories,
-    faqs: partial.faqs?.length ? partial.faqs : DEFAULT_CMS.faqs,
+    caseStudies: Array.isArray(partial.caseStudies) ? partial.caseStudies : DEFAULT_CMS.caseStudies,
+    testimonials: Array.isArray(partial.testimonials) ? partial.testimonials : DEFAULT_CMS.testimonials,
+    gallery: Array.isArray(partial.gallery) ? partial.gallery : DEFAULT_CMS.gallery,
+    productDemos: Array.isArray(partial.productDemos) ? partial.productDemos : DEFAULT_CMS.productDemos,
+    galleryCategories: Array.isArray(partial.galleryCategories) ? partial.galleryCategories : DEFAULT_CMS.galleryCategories,
+    faqs: Array.isArray(partial.faqs) ? partial.faqs : DEFAULT_CMS.faqs,
   };
 }
 

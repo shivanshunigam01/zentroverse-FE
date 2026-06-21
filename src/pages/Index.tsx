@@ -20,14 +20,14 @@ import { FaqSection } from "@/components/home/FaqSection";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { ContactLeadCapture } from "@/components/home/ContactLeadCapture";
 import { ProductDemosSection } from "@/components/home/ProductDemosSection";
-import { useCms } from "@/contexts/CmsContext";
+import { useHeroSeoSection } from "@/hooks/useCmsSections";
 
 const Index = () => {
-  const { cms } = useCms();
+  const { meta } = useHeroSeoSection();
 
   return (
     <>
-      <SeoHead title={cms.meta.title} description={cms.meta.description} path="/" keywords={[]} />
+      <SeoHead title={meta.title} description={meta.description} path="/" keywords={[]} />
       <HomepageSchema />
       <main className="min-h-screen bg-background">
         <Navbar />

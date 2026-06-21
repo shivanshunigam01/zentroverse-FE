@@ -1,6 +1,18 @@
 import { apiUrl } from "@/config/api";
 import { ADMIN_TOKEN } from "@/lib/admin/auth";
-import type { CmsContent, MediaUploadResult } from "./types";
+import type {
+  CaseStudy,
+  CmsContent,
+  CompanyProfile,
+  FaqItem,
+  GalleryItem,
+  MediaUploadResult,
+  ProductDemo,
+  Testimonial,
+} from "./types";
+import type { CmsArraySectionSlug, CmsScalarSectionSlug, CmsSectionSlug } from "./sections";
+
+export type { CmsSectionSlug, CmsArraySectionSlug, CmsScalarSectionSlug };
 
 const adminHeaders = () => ({
   "Content-Type": "application/json",
@@ -27,6 +39,87 @@ export async function saveCms(cms: CmsContent): Promise<{ ok: true; cms: CmsCont
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) return { ok: false, error: data.error ?? "Failed to save CMS." };
+    return { ok: true, cms: data.cms as CmsContent };
+  } catch {
+    return { ok: false, error: "Could not reach the API server." };
+  }
+}
+
+export async function fetchCmsSection(section: CmsArraySectionSlug): Promise<{
+  section: string;
+  items: CaseStudy[] | Testimonial[] | GalleryItem[] | ProductDemo[] | FaqItem[];
+  categories?: string[];
+} | null>;
+
+export async function fetchCmsSection(section: "company"): Promise<{ section: string; company: CompanyProfile } | null>;
+
+export async function fetchCmsSection(section: "hero-seo"): Promise<{
+  section: string;
+  hero: CmsContent["hero"];
+  meta: CmsContent["meta"];
+} | null>;
+
+export async function fetchCmsSection(section: CmsSectionSlug) {
+  try {
+    const res = await fetch(apiUrl(`/api/cms/sections/${section}`));
+    if (!res.ok) return null;
+    return res.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function saveCmsSection(
+  section: CmsArraySectionSlug,
+  items: CaseStudy[] | Testimonial[] | GalleryItem[] | ProductDemo[] | FaqItem[],
+  categories?: string[],
+): Promise<{ ok: true; cms: CmsContent } | { ok: false; error: string }> {
+  try {
+    const body: { items: unknown[]; categories?: string[] } = { items };
+    if (section === "gallery" && categories) body.categories = categories;
+
+    const res = await fetch(apiUrl(`/api/cms/sections/${section}`), {
+      method: "PUT",
+      headers: adminHeaders(),
+      body: JSON.stringify(body),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) return { ok: false, error: data.error ?? "Failed to save section." };
+    return { ok: true, cms: data.cms as CmsContent };
+  } catch {
+    return { ok: false, error: "Could not reach the API server." };
+  }
+}
+
+export async function saveCmsCompany(
+  company: CompanyProfile,
+): Promise<{ ok: true; cms: CmsContent } | { ok: false; error: string }> {
+  try {
+    const res = await fetch(apiUrl("/api/cms/sections/company"), {
+      method: "PUT",
+      headers: adminHeaders(),
+      body: JSON.stringify({ company }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) return { ok: false, error: data.error ?? "Failed to save company." };
+    return { ok: true, cms: data.cms as CmsContent };
+  } catch {
+    return { ok: false, error: "Could not reach the API server." };
+  }
+}
+
+export async function saveCmsHeroSeo(
+  hero: CmsContent["hero"],
+  meta: CmsContent["meta"],
+): Promise<{ ok: true; cms: CmsContent } | { ok: false; error: string }> {
+  try {
+    const res = await fetch(apiUrl("/api/cms/sections/hero-seo"), {
+      method: "PUT",
+      headers: adminHeaders(),
+      body: JSON.stringify({ hero, meta }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) return { ok: false, error: data.error ?? "Failed to save hero & SEO." };
     return { ok: true, cms: data.cms as CmsContent };
   } catch {
     return { ok: false, error: "Could not reach the API server." };

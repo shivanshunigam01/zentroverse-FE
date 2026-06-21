@@ -4,13 +4,13 @@ import { ArrowRight, Calendar, ClipboardCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HERO } from "@/data/homeContent";
 import { trackEvent } from "@/lib/analytics";
-import { useCms } from "@/contexts/CmsContext";
+import { useHeroSeoSection } from "@/hooks/useCmsSections";
 
 export const HeroBanner = () => {
-  const { cms } = useCms();
-  const headline = cms.hero.headline || HERO.headline;
-  const tagline = cms.hero.tagline || HERO.tagline;
-  const subheadline = cms.hero.subheadline || HERO.subheadline;
+  const { hero } = useHeroSeoSection();
+  const headline = hero.headline || HERO.headline;
+  const tagline = hero.tagline || HERO.tagline;
+  const subheadline = hero.subheadline || HERO.subheadline;
   const ctas = HERO.ctas;
 
   return (

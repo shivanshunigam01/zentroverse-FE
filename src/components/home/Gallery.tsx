@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { useCms } from "@/contexts/CmsContext";
+import { useGallerySection } from "@/hooks/useCmsSections";
 import { SectionHeader } from "./SectionHeader";
 import { cn } from "@/lib/utils";
 
@@ -12,11 +12,10 @@ const galleryGradients = [
 ];
 
 export const Gallery = () => {
-  const { cms } = useCms();
-  const categories = cms.galleryCategories;
+  const { items: gallery, categories } = useGallerySection();
   const [active, setActive] = useState(categories[0] ?? "General");
 
-  const items = cms.gallery.filter((g) => g.url && g.category === active);
+  const items = gallery.filter((g) => g.url && g.category === active);
   const displayItems = items.length ? items : [];
 
   return (

@@ -1,16 +1,28 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { LayoutDashboard, Users, FileText, ReceiptText, ClipboardList, Inbox, Settings, LogOut, Menu, X, Layers, Brain } from "lucide-react";
+import {
+  LayoutDashboard,
+  Users,
+  FileText,
+  ReceiptText,
+  ClipboardList,
+  Inbox,
+  Settings,
+  LogOut,
+  Menu,
+  X,
+  Brain,
+} from "lucide-react";
 import { adminLogout, isAdminAuthed } from "@/lib/admin/auth";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/zentroverse-logo.jpg";
 import { cn } from "@/lib/utils";
 import { SeoHead } from "@/components/seo/SeoHead";
+import { CMS_NAV } from "@/lib/cms/sections";
 
-const nav = [
+const mainNav = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, end: true },
   { to: "/admin/leads", label: "Enquiries", icon: Inbox },
-  { to: "/admin/content", label: "Content CMS", icon: Layers },
   { to: "/admin/growth-hub", label: "Growth Hub", icon: Brain },
   { to: "/admin/customers", label: "Customers", icon: Users },
   { to: "/admin/quotations", label: "Quotations", icon: ClipboardList },
@@ -45,7 +57,43 @@ const AdminLayout = () => {
         </div>
       </Link>
       <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
-        {nav.map((n) => (
+        {mainNav.slice(0, 2).map((n) => (
+          <NavLink
+            key={n.to}
+            to={n.to}
+            end={n.end}
+            className={({ isActive }) =>
+              cn(
+                "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
+                isActive ? "bg-white/15 text-white" : "text-white/70 hover:bg-white/10 hover:text-white",
+              )
+            }
+          >
+            <n.icon className="h-4 w-4" />
+            {n.label}
+          </NavLink>
+        ))}
+
+        <div className="pt-2 pb-1 px-3">
+          <div className="text-[10px] uppercase tracking-widest text-white/40 font-semibold">Content CMS</div>
+        </div>
+        {CMS_NAV.map((n) => (
+          <NavLink
+            key={n.to}
+            to={n.to}
+            className={({ isActive }) =>
+              cn(
+                "flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ml-1",
+                isActive ? "bg-white/15 text-white" : "text-white/70 hover:bg-white/10 hover:text-white",
+              )
+            }
+          >
+            <n.icon className="h-4 w-4 shrink-0" />
+            <span className="truncate">{n.label}</span>
+          </NavLink>
+        ))}
+
+        {mainNav.slice(2).map((n) => (
           <NavLink
             key={n.to}
             to={n.to}
@@ -74,10 +122,8 @@ const AdminLayout = () => {
     <>
       <SeoHead title="Admin | Zentroverse" description="Admin panel" path="/admin" noindex />
       <div className="min-h-screen flex bg-muted/30">
-      {/* Desktop sidebar */}
       <aside className="hidden md:block w-64 shrink-0">{SidebarInner}</aside>
 
-      {/* Mobile sidebar */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 md:hidden">
           <div className="absolute inset-0 bg-black/50" onClick={() => setMobileOpen(false)} />

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Linkedin, Instagram, Twitter, Facebook, Youtube } from "lucide-react";
 import logo from "@/assets/zentroverse-logo.jpg";
-import { useCms } from "@/contexts/CmsContext";
+import { useCompanySection } from "@/hooks/useCmsSections";
 import { telHref, whatsAppHref } from "@/lib/siteContact";
 import { useSiteContact } from "@/hooks/useSiteContact";
 
@@ -37,9 +37,8 @@ const socialIcons = {
 } as const;
 
 export const Footer = () => {
-  const { cms } = useCms();
+  const { company } = useCompanySection();
   const contact = useSiteContact();
-  const { company } = cms;
 
   return (
     <footer className="bg-secondary text-secondary-foreground pt-16 pb-8">

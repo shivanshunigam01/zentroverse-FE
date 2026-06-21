@@ -34,6 +34,14 @@ export function CmsProvider({ children }: { children: ReactNode }) {
     refresh();
   }, [refresh]);
 
+  useEffect(() => {
+    const onUpdated = () => {
+      void refresh();
+    };
+    window.addEventListener(CMS_UPDATED_EVENT, onUpdated);
+    return () => window.removeEventListener(CMS_UPDATED_EVENT, onUpdated);
+  }, [refresh]);
+
   const value = useMemo(() => ({ cms, loading, refresh }), [cms, loading, refresh]);
 
   return <CmsContext.Provider value={value}>{children}</CmsContext.Provider>;

@@ -36,6 +36,13 @@ import { AnalyticsProvider } from "./components/AnalyticsProvider.tsx";
 import { ScrollToTop } from "./components/ScrollToTop.tsx";
 import { CmsProvider } from "./contexts/CmsContext.tsx";
 import AdminContent from "./pages/admin/AdminContent.tsx";
+import AdminCaseStudies from "./pages/admin/content/AdminCaseStudies.tsx";
+import AdminReviews from "./pages/admin/content/AdminReviews.tsx";
+import AdminGallery from "./pages/admin/content/AdminGallery.tsx";
+import AdminProductDemos from "./pages/admin/content/AdminProductDemos.tsx";
+import AdminCompany from "./pages/admin/content/AdminCompany.tsx";
+import AdminHeroSeo from "./pages/admin/content/AdminHeroSeo.tsx";
+import AdminFaqs from "./pages/admin/content/AdminFaqs.tsx";
 import AdminGrowthHub from "./pages/admin/AdminGrowthHub.tsx";
 import GrowthHubIndex from "./pages/GrowthHubIndex.tsx";
 import GrowthHubToolPage from "./pages/GrowthHubToolPage.tsx";
@@ -94,6 +101,13 @@ const AppRoutes = () => {
           <Route path="receipts" element={<AdminReceipts />} />
           <Route path="settings" element={<AdminSettings />} />
           <Route path="content" element={<AdminContent />} />
+          <Route path="content/case-studies" element={<AdminCaseStudies />} />
+          <Route path="content/reviews" element={<AdminReviews />} />
+          <Route path="content/gallery" element={<AdminGallery />} />
+          <Route path="content/product-demos" element={<AdminProductDemos />} />
+          <Route path="content/company" element={<AdminCompany />} />
+          <Route path="content/hero-seo" element={<AdminHeroSeo />} />
+          <Route path="content/faqs" element={<AdminFaqs />} />
           <Route path="growth-hub" element={<AdminGrowthHub />} />
         </Route>
         <Route path="/business" element={<BusinessSettings />} />
