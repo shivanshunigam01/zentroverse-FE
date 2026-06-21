@@ -60,7 +60,7 @@ export const initAnalytics = () => {
   const pixel = import.meta.env.VITE_META_PIXEL_ID as string | undefined;
   const clarity = import.meta.env.VITE_CLARITY_ID as string | undefined;
 
-  if (gtm && !document.getElementById("gtm-script")) {
+  if (gtm && !document.getElementById("gtm-script") && !document.querySelector('script[src*="googletagmanager.com/gtm.js"]')) {
     window.dataLayer = window.dataLayer ?? [];
     window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
     const s = document.createElement("script");
