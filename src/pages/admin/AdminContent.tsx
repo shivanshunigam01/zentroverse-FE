@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/hooks/use-toast";
 import { HERO, CASE_STUDIES, TESTIMONIALS } from "@/data/homeContent";
 import { FAQ_ITEMS, META } from "@/data/seoContent";
+import { notifyContactUpdated } from "@/lib/siteContact";
 
 const CMS_KEY = "zv_cms_content";
 
@@ -16,6 +17,8 @@ type CmsContent = {
   metaTitle: string;
   metaDescription: string;
   whatsappNumber: string;
+  contactPhone: string;
+  whatsappMessage: string;
   caseStudiesJson: string;
   testimonialsJson: string;
   faqsJson: string;
@@ -26,7 +29,9 @@ const defaults = (): CmsContent => ({
   heroSubheadline: HERO.subheadline,
   metaTitle: META.title,
   metaDescription: META.description,
-  whatsappNumber: "919999999999",
+  whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER?.trim() || "919999999999",
+  contactPhone: import.meta.env.VITE_CONTACT_PHONE?.trim() || "+91 99999 99999",
+  whatsappMessage: "Hi Zentroverse, I'd like to learn more about your business growth solutions.",
   caseStudiesJson: JSON.stringify(CASE_STUDIES, null, 2),
   testimonialsJson: JSON.stringify(TESTIMONIALS, null, 2),
   faqsJson: JSON.stringify(FAQ_ITEMS, null, 2),
@@ -55,6 +60,7 @@ const AdminContent = () => {
       JSON.parse(cms.testimonialsJson);
       JSON.parse(cms.faqsJson);
       localStorage.setItem(CMS_KEY, JSON.stringify(cms));
+      notifyContactUpdated();
       toast({ title: "Content saved", description: "Refresh the homepage to see hero/meta overrides where wired." });
     } catch {
       toast({ title: "Invalid JSON", description: "Check case studies, testimonials or FAQs JSON.", variant: "destructive" });
@@ -71,8 +77,41 @@ const AdminContent = () => {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl md:text-3xl font-extrabold">Content CMS</h1>
-        <p className="text-sm text-muted-foreground">Manage homepage hero, meta tags, WhatsApp number, case studies, testimonials and FAQs (stored locally).</p>
+        <p className="text-sm text-muted-foreground">Manage homepage hero, header contact buttons, meta tags, case studies, testimonials and FAQs (stored locally).</p>
       </div>
+
+      <Card>
+        <CardHeader><CardTitle className="text-lg">Header — WhatsApp &amp; Contact Buttons</CardTitle></CardHeader>
+        <CardContent className="grid gap-4 max-w-2xl">
+          <p className="text-sm text-muted-foreground">
+            These appear in the top-right navbar (WhatsApp opens chat, Contact calls the phone number).
+          </p>
+          <div className="space-y-1.5">
+            <Label>WhatsApp Number (country code, no +)</Label>
+            <Input
+              placeholder="919999999999"
+              value={cms.whatsappNumber}
+              onChange={(e) => setCms((c) => ({ ...c, whatsappNumber: e.target.value }))}
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label>Contact Phone (display format)</Label>
+            <Input
+              placeholder="+91 99999 99999"
+              value={cms.contactPhone}
+              onChange={(e) => setCms((c) => ({ ...c, contactPhone: e.target.value }))}
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label>WhatsApp Default Message</Label>
+            <Textarea
+              rows={2}
+              value={cms.whatsappMessage}
+              onChange={(e) => setCms((c) => ({ ...c, whatsappMessage: e.target.value }))}
+            />
+          </div>
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader><CardTitle className="text-lg">Homepage Hero & Meta</CardTitle></CardHeader>
@@ -92,10 +131,6 @@ const AdminContent = () => {
           <div className="space-y-1.5">
             <Label>Meta Description</Label>
             <Textarea rows={2} value={cms.metaDescription} onChange={(e) => setCms((c) => ({ ...c, metaDescription: e.target.value }))} />
-          </div>
-          <div className="space-y-1.5">
-            <Label>WhatsApp Number (with country code, no +)</Label>
-            <Input value={cms.whatsappNumber} onChange={(e) => setCms((c) => ({ ...c, whatsappNumber: e.target.value }))} />
           </div>
         </CardContent>
       </Card>

@@ -10,6 +10,7 @@ interface ImportMetaEnv {
   readonly VITE_META_PIXEL_ID?: string;
   readonly VITE_CLARITY_ID?: string;
   readonly VITE_WHATSAPP_NUMBER?: string;
+  readonly VITE_CONTACT_PHONE?: string;
   readonly VITE_LINKEDIN_PARTNER_ID?: string;
 }
 

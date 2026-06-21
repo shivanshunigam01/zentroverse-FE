@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
-
-const WA = import.meta.env.VITE_WHATSAPP_NUMBER ?? "919999999999";
+import { useSiteContact } from "@/hooks/useSiteContact";
+import { whatsAppHref } from "@/lib/siteContact";
 
 export const WhatsAppButton = () => {
-  const href = `https://wa.me/${WA}?text=${encodeURIComponent("Hi Zentroverse, I'd like to learn more about your business growth solutions.")}`;
+  const contact = useSiteContact();
+  const href = whatsAppHref(contact);
 
   return (
     <motion.a

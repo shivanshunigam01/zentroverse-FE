@@ -8,7 +8,7 @@ import { loadObj, saveObj } from "@/lib/admin/store";
 import { seedSettings } from "@/lib/admin/seed";
 import type { CompanySettings } from "@/lib/admin/types";
 import logoFallback from "@/assets/zentroverse-logo.jpg";
-import { toast } from "@/hooks/use-toast";
+import { notifyContactUpdated } from "@/lib/siteContact";
 
 const AdminSettings = () => {
   const [s, setS] = useState<CompanySettings>(() => loadObj("settings", seedSettings));
@@ -21,7 +21,11 @@ const AdminSettings = () => {
     reader.readAsDataURL(file);
   };
 
-  const save = () => { saveObj("settings", s); toast({ title: "Settings saved" }); };
+  const save = () => {
+    saveObj("settings", s);
+    notifyContactUpdated();
+    toast({ title: "Settings saved" });
+  };
 
   return (
     <div className="space-y-5 max-w-3xl">
@@ -50,6 +54,9 @@ const AdminSettings = () => {
           <Field label="Company name"><Input value={s.name} onChange={(e) => set("name", e.target.value)} /></Field>
           <Field label="GSTIN"><Input value={s.gstin} onChange={(e) => set("gstin", e.target.value)} /></Field>
           <Field label="Phone"><Input value={s.phone} onChange={(e) => set("phone", e.target.value)} /></Field>
+          <p className="sm:col-span-2 text-xs text-muted-foreground -mt-1">
+            Used on invoices and as fallback for the header Contact button (if not set in Content CMS).
+          </p>
           <Field label="Email"><Input value={s.email} onChange={(e) => set("email", e.target.value)} /></Field>
           <Field label="Default GST %"><Input type="number" value={s.defaultGstPercent} onChange={(e) => set("defaultGstPercent", Number(e.target.value))} /></Field>
           <Field label="Address" full><Textarea rows={2} value={s.address} onChange={(e) => set("address", e.target.value)} /></Field>

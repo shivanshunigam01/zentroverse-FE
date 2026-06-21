@@ -5,6 +5,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/zentroverse-logo.jpg";
 import { MAIN_NAV, SOLUTION_LINKS, INDUSTRY_LINKS, resolveNavHref, isRouterLink } from "@/data/navConfig";
+import { HeaderContactButtons } from "@/components/HeaderContactButtons";
 
 const navLinkClass =
   "text-sm font-medium text-muted-foreground hover:text-foreground transition-colors py-2";
@@ -131,10 +132,12 @@ export const Navbar = () => {
         </div>
 
         <div className="hidden lg:flex items-center gap-2 shrink-0">
-          {onAutomation && (
+          {onAutomation ? (
             <Button variant="outline" size="sm" asChild>
               <Link to="/">Back to home</Link>
             </Button>
+          ) : (
+            <HeaderContactButtons />
           )}
         </div>
 
@@ -203,6 +206,11 @@ export const Navbar = () => {
                   </NavAnchor>
                 );
               })}
+              {!onAutomation && (
+                <div className="pt-4 mt-2 border-t border-border">
+                  <HeaderContactButtons stack size="default" />
+                </div>
+              )}
             </div>
           </motion.div>
         )}
