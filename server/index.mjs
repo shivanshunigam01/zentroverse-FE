@@ -9,6 +9,8 @@ import crypto from "node:crypto";
 import Razorpay from "razorpay";
 import { createLead, readLeads, updateLead, deleteLead } from "./leadsStore.mjs";
 import { notifyNewLead } from "./notify.mjs";
+import { readCms, writeCms } from "./cmsStore.mjs";
+import { isCloudinaryConfigured, uploadToCloudinary } from "./cloudinary.mjs";
 
 const ADMIN_TOKEN = process.env.ADMIN_PANEL_TOKEN ?? "ZV-ADMIN-2026-DEMO";
 
@@ -114,7 +116,59 @@ app.post("/api/leads/delete", requireAdmin, async (req, res) => {
 });
 
 app.get("/health", (_req, res) => {
-  res.json({ ok: true, service: "zentroverse-api", leads: true });
+  res.json({
+    ok: true,
+    service: "zentroverse-api",
+    leads: true,
+    cms: true,
+    cloudinary: isCloudinaryConfigured(),
+  });
+});
+
+// --- CMS (public read, admin write) ---
+app.get("/api/cms", async (_req, res) => {
+  try {
+    const cms = await readCms();
+    return res.json({ cms });
+  } catch (e) {
+    console.error("[cms] read", e);
+    return res.status(500).json({ error: e?.message ?? "Failed to load CMS." });
+  }
+});
+
+app.put("/api/cms", requireAdmin, async (req, res) => {
+  try {
+    const cms = await writeCms(req.body ?? {});
+    return res.json({ ok: true, cms });
+  } catch (e) {
+    console.error("[cms] write", e);
+    return res.status(500).json({ error: e?.message ?? "Failed to save CMS." });
+  }
+});
+
+// --- Media upload (Cloudinary) ---
+app.post("/api/media/upload", requireAdmin, async (req, res) => {
+  try {
+    const { file, folder, resourceType } = req.body ?? {};
+    if (!file || typeof file !== "string") {
+      return res.status(400).json({ error: "file (base64 data URI or URL) is required." });
+    }
+    const result = await uploadToCloudinary({
+      file,
+      folder: folder ?? process.env.CLOUDINARY_UPLOAD_FOLDER ?? "zentroverse",
+      resourceType: resourceType ?? "auto",
+    });
+    return res.json({ ok: true, ...result });
+  } catch (e) {
+    console.error("[media] upload", e);
+    return res.status(e?.message?.includes("not configured") ? 503 : 500).json({
+      error: e?.message ?? "Upload failed.",
+    });
+  }
+});
+
+app.get("/api/media/status", requireAdmin, (_req, res) => {
+  res.json({ configured: isCloudinaryConfigured() });
 });
 
 app.post("/api/razorpay/create-order", async (req, res) => {

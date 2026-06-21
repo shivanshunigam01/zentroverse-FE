@@ -5,40 +5,40 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { FAQ_ITEMS } from "@/data/seoContent";
+import { useCms } from "@/contexts/CmsContext";
 import { SectionHeader } from "./SectionHeader";
 
-export const FaqSection = () => (
-  <section id="faq" className="py-16 md:py-24 lg:py-28 bg-background">
-    <div className="container max-w-3xl">
-      <SectionHeader
-        eyebrow="FAQ"
-        title="Frequently Asked Questions"
-        subtitle="Answers optimized for search engines and AI assistants — so you find Zentroverse wherever you look."
-      />
+export const FaqSection = () => {
+  const { cms } = useCms();
 
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-      >
-        <Accordion type="single" collapsible className="space-y-3">
-          {FAQ_ITEMS.map((item, i) => (
-            <AccordionItem
-              key={item.question}
-              value={`faq-${i}`}
-              className="rounded-xl border border-border bg-card px-5 shadow-soft"
-            >
-              <AccordionTrigger className="text-left font-bold hover:no-underline py-4">
-                {item.question}
-              </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground leading-relaxed pb-4">
-                {item.answer}
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </motion.div>
-    </div>
-  </section>
-);
+  return (
+    <section id="faq" className="py-16 md:py-24 lg:py-28 bg-background">
+      <div className="container max-w-3xl">
+        <SectionHeader
+          eyebrow="FAQ"
+          title="Frequently Asked Questions"
+          subtitle="Answers optimized for search engines and AI assistants — so you find Zentroverse wherever you look."
+        />
+
+        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+          <Accordion type="single" collapsible className="space-y-3">
+            {cms.faqs.map((item, i) => (
+              <AccordionItem
+                key={item.question}
+                value={`faq-${i}`}
+                className="rounded-xl border border-border bg-card px-5 shadow-soft"
+              >
+                <AccordionTrigger className="text-left font-bold hover:no-underline py-4">
+                  {item.question}
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed pb-4">
+                  {item.answer}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </motion.div>
+      </div>
+    </section>
+  );
+};

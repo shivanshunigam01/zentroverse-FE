@@ -19,12 +19,15 @@ import { LocalSeoStrip } from "@/components/home/LocalSeoStrip";
 import { FaqSection } from "@/components/home/FaqSection";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { ContactLeadCapture } from "@/components/home/ContactLeadCapture";
-import { META } from "@/data/seoContent";
+import { ProductDemosSection } from "@/components/home/ProductDemosSection";
+import { useCms } from "@/contexts/CmsContext";
 
 const Index = () => {
+  const { cms } = useCms();
+
   return (
     <>
-      <SeoHead title={META.title} description={META.description} path="/" keywords={[]} />
+      <SeoHead title={cms.meta.title} description={cms.meta.description} path="/" keywords={[]} />
       <HomepageSchema />
       <main className="min-h-screen bg-background">
         <Navbar />
@@ -37,6 +40,7 @@ const Index = () => {
         <OurWork />
         <CalculatorsSection />
         <ClientSuccessStories />
+        <ProductDemosSection />
         <Gallery />
         <KnowledgeCenter />
         <WhyChooseUs />

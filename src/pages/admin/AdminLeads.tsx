@@ -87,7 +87,7 @@ const AdminLeads = () => {
     <div className="space-y-5">
       <div className="flex items-start justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-2xl md:text-3xl font-extrabold">Leads</h1>
+          <h1 className="text-2xl md:text-3xl font-extrabold">Enquiries</h1>
           <p className="text-sm text-muted-foreground">Enquiries submitted from the website.</p>
         </div>
         <div className="flex gap-2 flex-wrap">

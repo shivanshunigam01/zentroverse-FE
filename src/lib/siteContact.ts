@@ -1,6 +1,8 @@
-/** Website WhatsApp & phone — editable in Admin → Content CMS (stored in localStorage). */
+/** Website WhatsApp & phone — from CMS (Admin → Content) via API cache. */
 
-const CMS_KEY = "zv_cms_content";
+import { getCachedCms } from "@/contexts/CmsContext";
+import { CMS_UPDATED_EVENT } from "@/contexts/CmsContext";
+
 const ADMIN_SETTINGS_KEY = "zv_admin_settings";
 
 export type SiteContact = {
@@ -21,22 +23,7 @@ export function digitsOnly(value: string): string {
   return value.replace(/\D/g, "");
 }
 
-type CmsSlice = {
-  whatsappNumber?: string;
-  contactPhone?: string;
-  whatsappMessage?: string;
-};
-
 type AdminSettingsSlice = { phone?: string };
-
-function readCms(): CmsSlice {
-  try {
-    const raw = localStorage.getItem(CMS_KEY);
-    return raw ? (JSON.parse(raw) as CmsSlice) : {};
-  } catch {
-    return {};
-  }
-}
 
 function readAdminPhone(): string | undefined {
   try {
@@ -49,12 +36,12 @@ function readAdminPhone(): string | undefined {
 }
 
 export function getSiteContact(): SiteContact {
-  const cms = readCms();
+  const company = getCachedCms().company;
   const adminPhone = readAdminPhone();
 
-  const whatsappNumber = digitsOnly(cms.whatsappNumber || DEFAULT_WA);
-  const contactPhone = cms.contactPhone?.trim() || adminPhone?.trim() || DEFAULT_PHONE;
-  const whatsappMessage = cms.whatsappMessage?.trim() || DEFAULT_WA_MSG;
+  const whatsappNumber = digitsOnly(company.whatsappNumber || DEFAULT_WA);
+  const contactPhone = company.phone?.trim() || adminPhone?.trim() || DEFAULT_PHONE;
+  const whatsappMessage = company.whatsappMessage?.trim() || DEFAULT_WA_MSG;
 
   return {
     whatsappNumber,
@@ -74,4 +61,5 @@ export function telHref(contact: SiteContact): string {
 
 export function notifyContactUpdated(): void {
   window.dispatchEvent(new Event(CONTACT_UPDATED_EVENT));
+  window.dispatchEvent(new Event(CMS_UPDATED_EVENT));
 }

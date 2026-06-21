@@ -95,7 +95,9 @@ export const Navbar = () => {
       <nav className="container flex h-16 md:h-20 items-center justify-between">
         <Link to="/" className="flex items-center gap-2.5 shrink-0">
           <img src={logo} alt="Zentroverse logo" className="h-9 w-9 rounded-lg object-cover" />
-          <span className="font-extrabold text-lg tracking-tight hidden sm:inline">Zentroverse</span>
+          <span className="brand-wordmark text-[0.65rem] sm:text-xs text-foreground hidden sm:inline">
+            Zentroverse
+          </span>
         </Link>
 
         <div className="hidden xl:flex items-center gap-1">

@@ -21,6 +21,9 @@ export const API_ROUTES = {
   LEADS: "/api/leads",
   LEADS_UPDATE: "/api/leads/update",
   LEADS_DELETE: "/api/leads/delete",
+  CMS: "/api/cms",
+  MEDIA_UPLOAD: "/api/media/upload",
+  MEDIA_STATUS: "/api/media/status",
 } as const;
 
 /**

@@ -9,7 +9,7 @@ import { SeoHead } from "@/components/seo/SeoHead";
 
 const nav = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, end: true },
-  { to: "/admin/leads", label: "Leads", icon: Inbox },
+  { to: "/admin/leads", label: "Enquiries", icon: Inbox },
   { to: "/admin/content", label: "Content CMS", icon: Layers },
   { to: "/admin/growth-hub", label: "Growth Hub", icon: Brain },
   { to: "/admin/customers", label: "Customers", icon: Users },
@@ -40,7 +40,7 @@ const AdminLayout = () => {
       <Link to="/admin" className="flex items-center gap-2 px-5 h-16 border-b border-white/10">
         <img src={logo} alt="Zentroverse" className="h-8 w-8 rounded object-cover bg-white" />
         <div>
-          <div className="text-sm font-extrabold leading-none">Zentroverse</div>
+          <div className="brand-wordmark text-[0.65rem] text-foreground leading-none">Zentroverse</div>
           <div className="text-[10px] uppercase tracking-widest text-white/60">Admin</div>
         </div>
       </Link>

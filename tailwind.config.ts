@@ -15,6 +15,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        brand: ['Cinzel', 'Georgia', 'serif'],
       },
       backgroundImage: {
         'gradient-brand': 'var(--gradient-brand)',

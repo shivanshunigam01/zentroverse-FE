@@ -35,7 +35,7 @@ export const MAIN_NAV = [
   { label: "Growth Hub", href: "/growth-hub" },
   { label: "Resources", href: "/resources" },
   { label: "Gallery", href: "/#gallery" },
-  { label: "Contact Us", href: "/#contact" },
+  { label: "Contact Us", href: "/contact" },
 ] as const;
 
 /** Resolve nav href — hash links on homepage use in-page anchors when already on `/`. */

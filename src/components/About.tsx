@@ -61,7 +61,7 @@ export const About = () => {
             <div className="absolute -inset-6 bg-gradient-brand opacity-20 blur-3xl rounded-full" />
             <div className="relative aspect-square max-w-md mx-auto bg-gradient-card border border-border rounded-3xl p-10 shadow-card flex flex-col items-center justify-center text-center">
               <img src={logo} alt="Zentroverse logo" className="h-32 w-32 rounded-2xl object-cover mb-6 shadow-brand" />
-              <div className="text-2xl font-extrabold mb-2">Zentroverse</div>
+              <div className="brand-wordmark text-lg text-foreground mb-2">Zentroverse</div>
               <div className="text-sm text-muted-foreground mb-6">AI-Powered Growth Systems</div>
               <div className="text-xs text-muted-foreground border-t border-border pt-4 w-full">
                 405, B-Block, Shyam Yash Enclave,<br />

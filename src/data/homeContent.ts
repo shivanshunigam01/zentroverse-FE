@@ -7,15 +7,14 @@ import {
 import { BRAND_TAGLINE, BRAND_STATEMENT } from "@/data/seoContent";
 
 export const HERO = {
-  badge: "Zentroverse Global Pvt. Ltd.",
   headline: "AI-Powered Business Growth & Digital Transformation Solutions",
   tagline: BRAND_TAGLINE,
   subheadline:
     "Zentroverse helps businesses generate leads, automate operations, improve customer engagement, manage sales funnels and expand dealer, distributor and franchise networks.",
   ctas: [
-    { label: "Book Free Consultation", href: "#contact", variant: "hero" as const, event: "Demo Requested" as const },
-    { label: "Request Demo", href: "#contact", variant: "outline-brand" as const, event: "Demo Requested" as const },
-    { label: "Get Free Business Audit", href: "#audit", variant: "outline" as const, event: "Audit Requested" as const },
+    { label: "Book Free Consultation", href: "/contact", variant: "hero" as const, event: "Demo Requested" as const },
+    { label: "Request Demo", href: "/contact", variant: "outline-brand" as const, event: "Demo Requested" as const },
+    { label: "Get Free Business Audit", href: "/contact", variant: "outline" as const, event: "Audit Requested" as const },
   ],
 };
 

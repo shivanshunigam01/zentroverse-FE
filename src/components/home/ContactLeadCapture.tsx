@@ -9,6 +9,8 @@ import { Label } from "@/components/ui/label";
 import { toast } from "@/hooks/use-toast";
 import { submitLead } from "@/integrations/supabase/client";
 import { trackEvent } from "@/lib/analytics";
+import { useSiteContact } from "@/hooks/useSiteContact";
+import { telHref, whatsAppHref } from "@/lib/siteContact";
 import { SectionHeader } from "./SectionHeader";
 
 const schema = z.object({
@@ -20,6 +22,7 @@ const schema = z.object({
 });
 
 export const ContactLeadCapture = () => {
+  const contact = useSiteContact();
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
   const [form, setForm] = useState({
@@ -83,12 +86,12 @@ export const ContactLeadCapture = () => {
               <a href="#contact-form"><Send /> Request Demo</a>
             </Button>
             <Button variant="outline" size="lg" className="w-full" asChild>
-              <a href="https://wa.me/919999999999" target="_blank" rel="noreferrer">
+              <a href={whatsAppHref(contact)} target="_blank" rel="noreferrer">
                 <MessageCircle /> Talk to Expert
               </a>
             </Button>
             <Button variant="ghost" size="lg" className="w-full text-muted-foreground" asChild>
-              <a href="tel:+919999999999"><Phone /> +91 99999 99999</a>
+              <a href={telHref(contact)}><Phone /> {contact.contactPhone}</a>
             </Button>
             <ul className="pt-4 space-y-2 text-sm text-muted-foreground">
               {["Free consultation", "Tailored demo", "No commitment"].map((t) => (
