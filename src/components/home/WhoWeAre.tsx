@@ -1,5 +1,7 @@
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { WHO_WE_ARE } from "@/data/homeContent";
 import { SectionHeader } from "./SectionHeader";
 
@@ -16,7 +18,13 @@ export const WhoWeAre = () => (
           className="space-y-5 text-muted-foreground text-lg leading-relaxed"
         >
           <p>{WHO_WE_ARE.intro}</p>
+          <p>{WHO_WE_ARE.detail}</p>
           <p className="font-semibold text-foreground">{WHO_WE_ARE.specialize}</p>
+          <Button variant="hero" size="lg" asChild className="mt-2">
+            <Link to="/about">
+              Know More <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Button>
         </motion.div>
 
         <motion.div
@@ -27,8 +35,8 @@ export const WhoWeAre = () => (
         >
           <ul className="grid sm:grid-cols-2 gap-3 mb-6">
             {WHO_WE_ARE.pillars.map((item) => (
-              <li key={item} className="flex items-center gap-2.5 text-sm font-medium">
-                <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
+              <li key={item} className="flex items-start gap-2.5 text-sm font-medium">
+                <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                 {item}
               </li>
             ))}

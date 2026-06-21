@@ -1,14 +1,15 @@
+import { Link } from "react-router-dom";
 import { Linkedin, Instagram, Twitter, Facebook, Youtube } from "lucide-react";
 import logo from "@/assets/zentroverse-logo.jpg";
 import { BRAND_TAGLINE } from "@/data/seoContent";
 
 const quickLinks = [
-  { label: "About Us", href: "/#about" },
-  { label: "Solutions", href: "/#solutions" },
-  { label: "Industries", href: "/#industries" },
+  { label: "About Us", href: "/about" },
+  { label: "Solutions", href: "/products" },
+  { label: "Industries", href: "/industries" },
   { label: "Our Work", href: "/#portfolio" },
   { label: "Growth Hub", href: "/growth-hub" },
-  { label: "Resources", href: "/#resources" },
+  { label: "Resources", href: "/resources" },
   { label: "Gallery", href: "/#gallery" },
   { label: "Contact Us", href: "/#contact" },
 ];
@@ -58,7 +59,7 @@ export const Footer = () => {
             <ul className="space-y-2.5">
               {quickLinks.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href} className="text-sm text-secondary-foreground/70 hover:text-primary transition-colors">{l.label}</a>
+                  <Link to={l.href} className="text-sm text-secondary-foreground/70 hover:text-primary transition-colors">{l.label}</Link>
                 </li>
               ))}
             </ul>

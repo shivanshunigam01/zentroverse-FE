@@ -33,11 +33,15 @@ import BlogPostPage from "./pages/BlogPostPage.tsx";
 import { SeoLandingTemplate } from "./components/seo/SeoLandingTemplate.tsx";
 import { SEO_LANDING_PAGES } from "./data/seoLandingPages.ts";
 import { AnalyticsProvider } from "./components/AnalyticsProvider.tsx";
+import { ScrollToTop } from "./components/ScrollToTop.tsx";
 import AdminContent from "./pages/admin/AdminContent.tsx";
 import AdminGrowthHub from "./pages/admin/AdminGrowthHub.tsx";
 import GrowthHubIndex from "./pages/GrowthHubIndex.tsx";
 import GrowthHubToolPage from "./pages/GrowthHubToolPage.tsx";
 import AskZentroAI from "./pages/AskZentroAI.tsx";
+import AboutPage from "./pages/AboutPage.tsx";
+import IndustriesPage from "./pages/IndustriesPage.tsx";
+import ResourcesPage from "./pages/ResourcesPage.tsx";
 
 const queryClient = new QueryClient();
 
@@ -54,6 +58,9 @@ const AppRoutes = () => {
     <>
       <Routes location={backgroundLocation || location}>
         <Route path="/" element={<Index />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/industries" element={<IndustriesPage />} />
+        <Route path="/resources" element={<ResourcesPage />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/products" element={<ProductsIndex />} />
@@ -107,6 +114,7 @@ const App = () => (
       <Sonner />
       <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
         <BrowserRouter>
+          <ScrollToTop />
           <AnalyticsProvider>
             <AppRoutes />
           </AnalyticsProvider>

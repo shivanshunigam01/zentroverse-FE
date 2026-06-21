@@ -84,7 +84,7 @@ export const initAnalytics = () => {
     window.gtag("config", ga4);
   }
 
-  if (pixel && !document.getElementById("meta-pixel")) {
+  if (pixel && !document.querySelector('script[src*="fbevents.js"]') && !document.getElementById("meta-pixel")) {
     const n = window.fbq as ((...a: unknown[]) => void) & { callMethod?: (...a: unknown[]) => void; queue?: unknown[]; loaded?: boolean; version?: string; push?: (...a: unknown[]) => void };
     if (!window.fbq) {
       const q: unknown[] = [];

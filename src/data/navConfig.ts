@@ -15,24 +15,40 @@ export const SOLUTION_LINKS = [
 ] as const;
 
 export const INDUSTRY_LINKS = [
-  { label: "Automotive", href: "/#industries" },
-  { label: "EV & E-Rickshaw", href: "/#industries" },
-  { label: "Manufacturing", href: "/#industries" },
-  { label: "Retail", href: "/#industries" },
-  { label: "Education", href: "/#industries" },
-  { label: "Healthcare", href: "/#industries" },
-  { label: "MSME", href: "/#industries" },
-  { label: "Franchise Businesses", href: "/#industries" },
+  { label: "Automotive", href: "/industries#automotive" },
+  { label: "EV & E-Rickshaw", href: "/industries#ev-e-rickshaw" },
+  { label: "Manufacturing", href: "/industries#manufacturing" },
+  { label: "Retail", href: "/industries#retail" },
+  { label: "Education", href: "/industries#education" },
+  { label: "Healthcare", href: "/industries#healthcare" },
+  { label: "MSME", href: "/industries#msme" },
+  { label: "Franchise Businesses", href: "/industries#franchise" },
+  { label: "Distribution Businesses", href: "/industries#distribution" },
 ] as const;
 
 export const MAIN_NAV = [
   { label: "Home", href: "/" },
-  { label: "About Us", href: "/#about" },
-  { label: "Solutions", href: "/#solutions", dropdown: "solutions" as const },
-  { label: "Industries", href: "/#industries", dropdown: "industries" as const },
+  { label: "About Us", href: "/about" },
+  { label: "Solutions", href: "/products", dropdown: "solutions" as const },
+  { label: "Industries", href: "/industries", dropdown: "industries" as const },
   { label: "Our Work", href: "/#portfolio" },
   { label: "Growth Hub", href: "/growth-hub" },
-  { label: "Resources", href: "/#resources" },
+  { label: "Resources", href: "/resources" },
   { label: "Gallery", href: "/#gallery" },
   { label: "Contact Us", href: "/#contact" },
 ] as const;
+
+/** Resolve nav href — hash links on homepage use in-page anchors when already on `/`. */
+export function resolveNavHref(href: string, pathname: string): string {
+  if (href.startsWith("/#") && pathname === "/") {
+    return href.slice(1);
+  }
+  return href;
+}
+
+export function isRouterLink(href: string): boolean {
+  if (href === "/") return true;
+  if (href.startsWith("/") && !href.startsWith("/#")) return true;
+  if (href.startsWith("/#")) return true;
+  return false;
+}

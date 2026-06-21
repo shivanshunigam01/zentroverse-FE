@@ -22,20 +22,22 @@ export const HERO = {
 export const WHO_WE_ARE = {
   heading: "Who We Are",
   intro:
-    "Zentroverse Global Pvt. Ltd. is a business growth, digital transformation and network expansion company helping organizations scale through technology, automation, digital marketing, CRM, ERP, WhatsApp API, analytics and strategic consulting.",
-  specialize:
-    "We specialize in creating integrated ecosystems that improve:",
+    "Zentroverse Global Pvt. Ltd. is a Business Growth Intelligence, Digital Transformation and Network Expansion Ecosystem helping businesses generate more leads, convert more customers, automate operations, track performance and expand profitably.",
+  detail:
+    "We combine digital marketing, CRM, ERP, WhatsApp automation, analytics, consulting and network expansion strategy to solve real business growth problems — not just deliver software or campaigns in isolation.",
+  specialize: "Our integrated approach covers:",
   pillars: [
-    "Revenue Growth",
-    "Lead Generation",
-    "Customer Engagement",
-    "Operational Efficiency",
-    "Dealer & Channel Development",
+    "Business Growth Consulting",
     "Digital Transformation",
-    "Customer Retention",
+    "Lead Generation & CRM",
+    "ERP & Sales Funnel Automation",
+    "WhatsApp & AI Communication",
+    "Analytics & MIS Dashboards",
+    "Dealer, Distributor & Franchise Expansion",
+    "Industry Solutions (Automotive, EV, MSME, Retail, Healthcare, Education, Manufacturing)",
   ],
   closing:
-    "With expertise across Automotive, Manufacturing, Retail, Service and MSME sectors, we enable businesses to move from traditional operations to intelligent growth systems.",
+    "From showroom lead gaps to weak dealer networks and manual follow-ups — we help businesses move from traditional operations to intelligent, measurable growth systems.",
 };
 
 export const WHAT_WE_DO = [
@@ -375,6 +377,10 @@ export const CALCULATORS = [
   { id: "funnel-leakage", title: "Sales Funnel Leakage Calculator", desc: "Find revenue lost at each funnel stage." },
   { id: "network-roi", title: "Network Expansion ROI Calculator", desc: "Model dealer onboarding vs revenue impact." },
   { id: "whatsapp-savings", title: "WhatsApp Automation Savings Calculator", desc: "Calculate time & cost saved with automation." },
+  { id: "marketing-budget", title: "Marketing Budget Planner", desc: "Allocate monthly budget across channels with projected leads." },
+  { id: "crm-roi", title: "CRM ROI Calculator", desc: "Estimate revenue lift from CRM-driven follow-up and pipeline visibility." },
+  { id: "erp-roi", title: "ERP ROI Calculator", desc: "Project savings from ERP-led inventory, billing and operations efficiency." },
+  { id: "dealer-expansion-roi", title: "Dealer Expansion ROI Calculator", desc: "Model ROI from new dealer appointments and territory growth." },
 ];
 
 export const BLOG_POSTS = [

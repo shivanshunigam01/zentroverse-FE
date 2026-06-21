@@ -4,8 +4,39 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/zentroverse-logo.jpg";
-import { MAIN_NAV, SOLUTION_LINKS, INDUSTRY_LINKS } from "@/data/navConfig";
-import { trackEvent } from "@/lib/analytics";
+import { MAIN_NAV, SOLUTION_LINKS, INDUSTRY_LINKS, resolveNavHref, isRouterLink } from "@/data/navConfig";
+
+const navLinkClass =
+  "text-sm font-medium text-muted-foreground hover:text-foreground transition-colors py-2";
+
+function NavAnchor({
+  href,
+  className,
+  onClick,
+  children,
+}: {
+  href: string;
+  className?: string;
+  onClick?: () => void;
+  children: React.ReactNode;
+}) {
+  const { pathname } = useLocation();
+  const resolved = resolveNavHref(href, pathname);
+
+  if (isRouterLink(href)) {
+    return (
+      <Link to={resolved} className={className} onClick={onClick}>
+        {children}
+      </Link>
+    );
+  }
+
+  return (
+    <a href={href} className={className} onClick={onClick}>
+      {children}
+    </a>
+  );
+}
 
 export const Navbar = () => {
   const location = useLocation();
@@ -24,10 +55,7 @@ export const Navbar = () => {
   useEffect(() => {
     setOpen(false);
     setDropdown(null);
-  }, [location.pathname]);
-
-  const navLinkClass =
-    "text-sm font-medium text-muted-foreground hover:text-foreground transition-colors py-2";
+  }, [location.pathname, location.hash]);
 
   const renderDropdown = (kind: "solutions" | "industries") => {
     const items = kind === "solutions" ? SOLUTION_LINKS : INDUSTRY_LINKS;
@@ -79,51 +107,34 @@ export const Navbar = () => {
                   onMouseEnter={() => setDropdown(item.dropdown!)}
                   onMouseLeave={() => setDropdown(null)}
                 >
-                  <button
-                    type="button"
-                    className={`${navLinkClass} inline-flex items-center gap-1`}
-                    onClick={() => setDropdown(dropdown === item.dropdown ? null : item.dropdown!)}
+                  <NavAnchor
+                    href={item.href}
+                    className={`${navLinkClass} inline-flex items-center gap-1 px-0`}
                   >
                     {item.label}
-                    <ChevronDown className={`h-3.5 w-3.5 transition-transform ${dropdown === item.dropdown ? "rotate-180" : ""}`} />
-                  </button>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 transition-transform ${dropdown === item.dropdown ? "rotate-180" : ""}`}
+                    />
+                  </NavAnchor>
                   {dropdown === item.dropdown && renderDropdown(item.dropdown)}
                 </div>
               );
             }
-            if (item.href.startsWith("/") && !item.href.includes("#")) {
-              return (
-                <Link key={item.label} to={item.href} className={`px-2 ${navLinkClass}`}>
-                  {item.label}
-                </Link>
-              );
-            }
             return (
-              <a key={item.label} href={item.href} className={`px-2 ${navLinkClass}`}>
-                {item.label}
-              </a>
+              <div key={item.label} className="px-2">
+                <NavAnchor href={item.href} className={navLinkClass}>
+                  {item.label}
+                </NavAnchor>
+              </div>
             );
           })}
         </div>
 
         <div className="hidden lg:flex items-center gap-2 shrink-0">
-          {onAutomation ? (
+          {onAutomation && (
             <Button variant="outline" size="sm" asChild>
               <Link to="/">Back to home</Link>
             </Button>
-          ) : (
-            <>
-              <Button variant="outline" size="sm" asChild>
-                <a href="/#audit" onClick={() => trackEvent("Audit Requested", { source: "nav" })}>
-                  Free Audit
-                </a>
-              </Button>
-              <Button variant="hero" size="sm" asChild>
-                <a href="/#contact" onClick={() => trackEvent("Demo Requested", { source: "nav" })}>
-                  Book Consultation
-                </a>
-              </Button>
-            </>
           )}
         </div>
 
@@ -147,14 +158,23 @@ export const Navbar = () => {
                   const items = item.dropdown === "solutions" ? SOLUTION_LINKS : INDUSTRY_LINKS;
                   return (
                     <div key={item.label}>
-                      <button
-                        type="button"
-                        className="w-full flex items-center justify-between py-2.5 text-sm font-medium"
-                        onClick={() => setMobileExpand(expanded ? null : item.dropdown!)}
-                      >
-                        {item.label}
-                        <ChevronDown className={`h-4 w-4 transition-transform ${expanded ? "rotate-180" : ""}`} />
-                      </button>
+                      <div className="flex items-center justify-between">
+                        <NavAnchor
+                          href={item.href}
+                          onClick={() => setOpen(false)}
+                          className="py-2.5 text-sm font-medium flex-1"
+                        >
+                          {item.label}
+                        </NavAnchor>
+                        <button
+                          type="button"
+                          className="p-2"
+                          aria-label={`Expand ${item.label}`}
+                          onClick={() => setMobileExpand(expanded ? null : item.dropdown!)}
+                        >
+                          <ChevronDown className={`h-4 w-4 transition-transform ${expanded ? "rotate-180" : ""}`} />
+                        </button>
+                      </div>
                       {expanded && (
                         <div className="pl-3 pb-2 space-y-1 border-l border-border ml-2">
                           {items.map((sub) => (
@@ -172,22 +192,17 @@ export const Navbar = () => {
                     </div>
                   );
                 }
-                if (item.href.startsWith("/") && !item.href.includes("#")) {
-                  return (
-                    <Link key={item.label} to={item.href} onClick={() => setOpen(false)} className="py-2.5 text-sm font-medium">
-                      {item.label}
-                    </Link>
-                  );
-                }
                 return (
-                  <a key={item.label} href={item.href} onClick={() => setOpen(false)} className="py-2.5 text-sm font-medium">
+                  <NavAnchor
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className="py-2.5 text-sm font-medium"
+                  >
                     {item.label}
-                  </a>
+                  </NavAnchor>
                 );
               })}
-              <Button variant="hero" className="mt-3" asChild>
-                <a href="/#contact" onClick={() => setOpen(false)}>Book Consultation</a>
-              </Button>
             </div>
           </motion.div>
         )}
