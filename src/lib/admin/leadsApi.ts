@@ -12,6 +12,14 @@ export interface Lead {
   business_type: string | null;
   product_interest: string | null;
   message: string | null;
+  form_type: string | null;
+  audit_type: string | null;
+  calculator_type: string | null;
+  company_name: string | null;
+  tool_id: string | null;
+  score: number | null;
+  report_summary: string | null;
+  report_data: string | null;
   source: string | null;
   status: LeadStatus;
   admin_notes: string | null;

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, HelpCircle, IndianRupee, Lightbulb, Quote, Target } from "lucide-react";
+import { ArrowRight, CheckCircle2, HelpCircle, IndianRupee, Lightbulb, ListOrdered, Quote, Target, Wrench } from "lucide-react";
 import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
 } from "@/components/ui/accordion";
@@ -10,6 +10,7 @@ import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { SeoHead } from "@/components/seo/SeoHead";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { SolutionLeadForm } from "@/components/forms/SolutionLeadForm";
 import { geoPageSchemas } from "@/lib/schemaBuilders";
 import type { GeoPageContent } from "@/types/geoPage";
 
@@ -66,21 +67,46 @@ export const GeoPageTemplate = ({ page, breadcrumbs, basePath }: Props) => {
           </div>
         </section>
 
-        {/* Why Required */}
+        {/* What is this solution? — covered in hero via whatIsIt */}
+
+        {/* Problems It Solves */}
         <section className="py-12 md:py-16 bg-muted/30">
           <div className="container max-w-4xl">
             <div className="flex items-center gap-2 text-primary font-bold text-sm uppercase tracking-widest mb-3">
-              <HelpCircle className="h-4 w-4" /> Why Is It Required?
+              <HelpCircle className="h-4 w-4" /> Problems It Solves
             </div>
-            <p className="text-lg leading-relaxed text-muted-foreground">{page.whyRequired}</p>
+            <ul className="space-y-3">
+              {(page.problemsSolved ?? [page.whyRequired]).map((p) => (
+                <li key={p} className="flex items-start gap-2.5 text-sm text-muted-foreground">
+                  <CheckCircle2 className="h-4 w-4 text-destructive shrink-0 mt-0.5" />{p}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        {/* Benefits */}
+        {/* Key Features */}
         <section className="py-12 md:py-16">
           <div className="container max-w-4xl">
             <div className="flex items-center gap-2 text-primary font-bold text-sm uppercase tracking-widest mb-6">
-              <Lightbulb className="h-4 w-4" /> Benefits
+              <Wrench className="h-4 w-4" /> Key Features
+            </div>
+            <ul className="grid sm:grid-cols-2 gap-3">
+              {(page.keyFeatures ?? page.benefits).map((b) => (
+                <li key={b} className="flex items-start gap-2.5 text-sm font-medium">
+                  <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                  {b}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Business Benefits */}
+        <section className="py-12 md:py-16 bg-gradient-mesh">
+          <div className="container max-w-4xl">
+            <div className="flex items-center gap-2 text-primary font-bold text-sm uppercase tracking-widest mb-6">
+              <Lightbulb className="h-4 w-4" /> Business Benefits
             </div>
             <ul className="grid sm:grid-cols-2 gap-3">
               {page.benefits.map((b) => (
@@ -92,6 +118,25 @@ export const GeoPageTemplate = ({ page, breadcrumbs, basePath }: Props) => {
             </ul>
           </div>
         </section>
+
+        {/* How It Works */}
+        {page.howItWorks && page.howItWorks.length > 0 && (
+          <section className="py-12 md:py-16">
+            <div className="container max-w-4xl">
+              <div className="flex items-center gap-2 text-primary font-bold text-sm uppercase tracking-widest mb-6">
+                <ListOrdered className="h-4 w-4" /> How It Works
+              </div>
+              <ol className="space-y-4">
+                {page.howItWorks.map((step, i) => (
+                  <li key={step} className="flex gap-3 text-sm">
+                    <span className="h-8 w-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold shrink-0">{i + 1}</span>
+                    <span className="pt-1.5">{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        )}
 
         {/* Industries & Use Cases */}
         <section className="py-12 md:py-16 bg-gradient-mesh">
@@ -182,14 +227,14 @@ export const GeoPageTemplate = ({ page, breadcrumbs, basePath }: Props) => {
           </section>
         )}
 
-        {/* CTA */}
-        <section className="py-12 bg-gradient-primary text-primary-foreground text-center">
-          <div className="container max-w-2xl">
-            <h2 className="text-2xl md:text-3xl font-extrabold mb-4">Ready to Get Started?</h2>
-            <p className="text-white/80 mb-6">Book a free consultation with Zentroverse consultants and developers.</p>
-            <Button variant="secondary" size="lg" asChild>
-              <Link to="/#contact">Contact Us</Link>
-            </Button>
+        {/* CTA Form */}
+        <section id="solution-form" className="py-12 md:py-16 bg-muted/30">
+          <div className="container max-w-xl">
+            <h2 className="text-2xl md:text-3xl font-extrabold mb-2 text-center">Get Started with {page.title}</h2>
+            <p className="text-center text-muted-foreground mb-6">Request a free consultation or demo — we'll respond within 24 hours.</p>
+            <div className="rounded-2xl border border-border bg-card p-6 shadow-card">
+              <SolutionLeadForm productInterest={page.title} source={`geo-${page.slug}`} />
+            </div>
           </div>
         </section>
 

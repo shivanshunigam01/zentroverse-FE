@@ -9,9 +9,9 @@ export const SITE_URL = "https://zentroverse.com";
 
 export const META = {
   title:
-    "Zentroverse Global | AI Business Growth, Digital Transformation, CRM, ERP & Network Expansion Solutions",
+    "Zentroverse Global | AI Business Growth, CRM, ERP, WhatsApp API & Network Expansion",
   description:
-    "Zentroverse Global delivers Digital Marketing, CRM, ERP, WhatsApp API, AI Chatbots, Lead Management, Dealer Network Expansion and Business Growth Consulting solutions for enterprises, dealerships and MSMEs.",
+    "Zentroverse Global provides digital marketing, CRM, ERP, WhatsApp API, lead management, business automation, analytics, business consultancy and dealer network expansion solutions.",
   ogTitle: "AI Powered Business Growth & Digital Transformation Company",
   ogDescription:
     "Helping Businesses Grow Through Automation, Marketing, CRM, ERP, Lead Management and Network Expansion Solutions.",
@@ -170,6 +170,16 @@ export const FAQ_ITEMS = [
     question: "Where is Zentroverse located?",
     answer:
       "Zentroverse Global Pvt. Ltd. is headquartered in Patna, Bihar, India, and serves clients pan-India including Bihar, Jharkhand and major metro markets.",
+  },
+  {
+    question: "Does Zentroverse provide CRM and ERP?",
+    answer:
+      "Yes. Through ZentroOS™, Zentroverse delivers integrated CRM, ERP, DMS, inventory, HRMS and accounts for dealers, manufacturers and MSMEs.",
+  },
+  {
+    question: "How does Zentroverse help businesses?",
+    answer:
+      "We help businesses generate leads, convert customers with automation, streamline operations, improve communication and expand dealer and franchise networks across India.",
   },
 ];
 

@@ -43,6 +43,9 @@ export const ClientSuccessStories = () => (
               ))}
             </div>
             <div className="text-sm font-extrabold">{t.name}</div>
+            {"designation" in t && t.designation && (
+              <div className="text-xs text-muted-foreground">{t.designation}</div>
+            )}
             <div className="text-xs text-muted-foreground">{t.company}</div>
           </motion.div>
         ))}

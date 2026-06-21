@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { toast } from "@/hooks/use-toast";
 import { submitLead } from "@/integrations/supabase/client";
+import { trackEvent } from "@/lib/analytics";
 import { SectionHeader } from "./SectionHeader";
 
 const schema = z.object({
@@ -43,9 +44,11 @@ export const ContactLeadCapture = () => {
       name: parsed.data.name,
       phone: parsed.data.mobile,
       email: parsed.data.email,
+      company_name: parsed.data.company || null,
       message: [parsed.data.company && `Company: ${parsed.data.company}`, parsed.data.requirement]
         .filter(Boolean)
         .join("\n\n") || null,
+      form_type: "contact",
       source: "website",
     });
     setLoading(false);
@@ -57,6 +60,7 @@ export const ContactLeadCapture = () => {
       });
       return;
     }
+    trackEvent("Lead Form Submitted", { form_type: "contact" });
     setDone(true);
     setForm({ name: "", mobile: "", email: "", company: "", requirement: "" });
   };

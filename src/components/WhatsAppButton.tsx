@@ -1,15 +1,21 @@
 import { motion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
+
+const WA = import.meta.env.VITE_WHATSAPP_NUMBER ?? "919999999999";
 
 export const WhatsAppButton = () => {
+  const href = `https://wa.me/${WA}?text=${encodeURIComponent("Hi Zentroverse, I'd like to learn more about your business growth solutions.")}`;
+
   return (
     <motion.a
-      href="https://wa.me/919999999999?text=Hi%20Zentroverse%2C%20I%27d%20like%20to%20learn%20more"
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ delay: 1.5, type: "spring" }}
+      onClick={() => trackEvent("WhatsApp Click", { source: "floating-button" })}
       className="fixed bottom-6 right-6 z-40 group"
       aria-label="Chat on WhatsApp"
     >

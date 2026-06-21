@@ -11,18 +11,18 @@ export const HERO = {
   headline: "AI-Powered Business Growth & Digital Transformation Solutions",
   tagline: BRAND_TAGLINE,
   subheadline:
-    "Helping businesses accelerate sales, marketing, operations, customer engagement and network expansion through AI business solutions, CRM, ERP, WhatsApp API, lead management software and business growth consulting — for enterprises, dealerships and MSMEs across India.",
+    "Zentroverse helps businesses generate leads, automate operations, improve customer engagement, manage sales funnels and expand dealer, distributor and franchise networks.",
   ctas: [
-    { label: "Book Free Consultation", href: "#contact", variant: "hero" as const },
-    { label: "Explore Solutions", href: "#solutions", variant: "outline-brand" as const },
-    { label: "Request Demo", href: "#contact", variant: "outline" as const },
+    { label: "Book Free Consultation", href: "#contact", variant: "hero" as const, event: "Demo Requested" as const },
+    { label: "Request Demo", href: "#contact", variant: "outline-brand" as const, event: "Demo Requested" as const },
+    { label: "Get Free Business Audit", href: "#audit", variant: "outline" as const, event: "Audit Requested" as const },
   ],
 };
 
 export const WHO_WE_ARE = {
   heading: "Who We Are",
   intro:
-    `${BRAND_STATEMENT}. Zentroverse Global Pvt. Ltd. is an AI business solutions and digital transformation company helping organizations leverage CRM, ERP, WhatsApp API, lead management software, performance marketing and strategic consulting to scale faster.`,
+    "Zentroverse Global Pvt. Ltd. is a business growth, digital transformation and network expansion company helping organizations scale through technology, automation, digital marketing, CRM, ERP, WhatsApp API, analytics and strategic consulting.",
   specialize:
     "We specialize in creating integrated ecosystems that improve:",
   pillars: [
@@ -76,6 +76,29 @@ export const WHAT_WE_DO = [
     items: ["Sales Training", "Digital Training", "Leadership Programs", "Dealer Development"],
   },
 ];
+
+export const OUTCOME_CARDS = [
+  { title: "Generate More Leads", poweredBy: "ZentroADS™", href: "/products/zentroads", icon: Megaphone, color: "from-rose-500 to-brand-pink" },
+  { title: "Convert More Customers", poweredBy: "ZentroFLOW™ + ZentroBOT™", href: "/products/zentroflow", icon: Workflow, color: "from-orange-500 to-emerald-500" },
+  { title: "Automate Operations", poweredBy: "ZentroOS™", href: "/products/zentroos", icon: LayoutDashboard, color: "from-slate-600 to-primary" },
+  { title: "Improve Communication", poweredBy: "ZentroDIAL™", href: "/products/zentrodial", icon: PhoneCall, color: "from-sky-500 to-brand-blue" },
+  { title: "Track Field Teams", poweredBy: "ZentroTRACK™", href: "/products/zentrotrack", icon: MapPin, color: "from-violet-500 to-brand-purple" },
+  { title: "Expand Your Network", poweredBy: "Network Expansion Consulting", href: "/services/network-expansion", icon: Target, color: "from-brand-purple to-brand-pink" },
+];
+
+export const AUDIT_TYPES = [
+  "Website Audit",
+  "Social Media Audit",
+  "Lead Funnel Audit",
+  "CRM Audit",
+  "WhatsApp Automation Audit",
+  "Dealer Network Audit",
+] as const;
+
+export const BUSINESS_TYPES = [
+  "Automotive Dealer", "OEM", "EV Company", "Manufacturer", "Retail Chain",
+  "MSME", "Educational Institution", "Healthcare", "Franchise Brand", "Other",
+] as const;
 
 export const WHY_CHOOSE = [
   { icon: Target, title: "End-to-End Solution", desc: "From Lead Generation to Sales Conversion." },
@@ -217,16 +240,15 @@ export const TIER_LABELS: Record<SolutionTier, string> = {
 };
 
 export const INDUSTRIES = [
-  { icon: "🚗", name: "Automotive" },
-  { icon: "🏗", name: "Construction Equipment" },
-  { icon: "🏭", name: "Manufacturing" },
-  { icon: "🛍", name: "Retail" },
-  { icon: "🎓", name: "Education" },
-  { icon: "🏥", name: "Healthcare" },
-  { icon: "🏢", name: "Real Estate" },
-  { icon: "🏦", name: "Financial Services" },
-  { icon: "🚛", name: "Logistics" },
-  { icon: "🏛", name: "Government & NGOs" },
+  { icon: "🚗", name: "Automotive Dealers" },
+  { icon: "⚡", name: "EV Companies" },
+  { icon: "🏭", name: "Manufacturers" },
+  { icon: "🛍", name: "Retail Chains" },
+  { icon: "🏢", name: "MSMEs" },
+  { icon: "🎓", name: "Educational Institutions" },
+  { icon: "🏥", name: "Healthcare Businesses" },
+  { icon: "🤝", name: "Franchise Brands" },
+  { icon: "📦", name: "Distribution Businesses" },
 ];
 
 export const CONSULTING_SERVICES = [
@@ -250,11 +272,41 @@ export const NETWORK_SERVICES = [
 ];
 
 export const CASE_STUDIES = [
-  { title: "Automotive Dealer Digital Transformation", tags: ["Website", "CRM", "WhatsApp", "Ads"] },
-  { title: "Dealer Network Expansion", tags: ["36 Dealer Target Program"] },
-  { title: "Lead Management Platform", tags: ["AI Driven Lead Lifecycle"] },
-  { title: "Test Drive Management System", tags: ["EV Dealership Automation"] },
-  { title: "Virtual Showroom Platform", tags: ["Digital Vehicle Selling Ecosystem"] },
+  {
+    title: "EV Network Expansion for ZFORCE",
+    problem: "New brand with limited dealer presence.",
+    solution: "Market mapping, dealer scouting, partner engagement.",
+    outcome: "6 dealers onboarded and 20 prospects under engagement.",
+    tags: ["Network Expansion", "EV"],
+  },
+  {
+    title: "Automotive Dealer Digital Transformation",
+    problem: "Fragmented marketing and no lead tracking.",
+    solution: "ZentroADS campaigns, ZentroBOT WhatsApp, ZentroFLOW CRM.",
+    outcome: "3× increase in qualified leads within 90 days.",
+    tags: ["Digital Marketing", "CRM", "WhatsApp"],
+  },
+  {
+    title: "Lead Management Platform",
+    problem: "Sales team losing follow-ups and hot leads.",
+    solution: "ZentroFLOW funnel automation with scoring and reminders.",
+    outcome: "40% improvement in lead-to-sale conversion.",
+    tags: ["Lead Management", "Automation"],
+  },
+  {
+    title: "Dealer Network Expansion Program",
+    problem: "Need to scale from 12 to 36 dealers in new territories.",
+    solution: "Territory mapping, recruitment, onboarding playbooks.",
+    outcome: "28 new dealer appointments in 6 months.",
+    tags: ["Dealer Development"],
+  },
+  {
+    title: "Virtual Showroom Platform",
+    problem: "Low footfall and no digital sales channel.",
+    solution: "Digital showroom, test-drive booking, WhatsApp nurture.",
+    outcome: "Online inquiries matched showroom walk-ins.",
+    tags: ["Digital Transformation"],
+  },
 ];
 
 export const TESTIMONIALS = [
@@ -262,34 +314,36 @@ export const TESTIMONIALS = [
     quote: "We improved our lead engagement and conversion process significantly through Zentroverse solutions.",
     name: "Rajesh Kumar",
     company: "Multi-brand Automotive Dealer",
+    designation: "Managing Director",
     rating: 5,
-    videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    videoUrl: "",
   },
   {
     quote: "Their network expansion expertise helped us onboard dealers faster across new territories.",
     name: "Amit Sharma",
     company: "Regional OEM Head",
+    designation: "VP Sales & Marketing",
     rating: 5,
-    videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    videoUrl: "",
   },
   {
     quote: "From CRM to WhatsApp automation — everything works as one integrated growth system.",
     name: "Priya Menon",
     company: "Fleet & Logistics Operator",
+    designation: "Operations Head",
     rating: 5,
-    videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    videoUrl: "",
   },
 ];
 
 export const GALLERY_CATEGORIES = [
-  "Corporate Events",
-  "Product Launches",
+  "Client Meetings",
+  "Dealer Events",
   "Training Programs",
-  "Dealer Meets",
   "Digital Campaigns",
+  "Network Expansion Activities",
   "Field Activities",
-  "Network Expansion",
-  "CSR Activities",
+  "Product Demos",
 ];
 
 export const PROCESS_STEPS = [
@@ -301,14 +355,26 @@ export const PROCESS_STEPS = [
   { step: "Scale", desc: "Achieve Growth" },
 ];
 
-export const BLOG_CATEGORIES = [
+export const KNOWLEDGE_CATEGORIES = [
   "Digital Marketing",
-  "Automation",
-  "AI",
-  "Business Growth",
-  "Automotive Industry",
+  "AI & Automation",
+  "CRM & ERP",
+  "WhatsApp API",
   "Dealer Development",
+  "Automotive Growth",
   "Network Expansion",
+  "Business Consultancy",
+];
+
+/** @deprecated use KNOWLEDGE_CATEGORIES — kept for BlogIndex */
+export const BLOG_CATEGORIES = KNOWLEDGE_CATEGORIES;
+
+export const CALCULATORS = [
+  { id: "lead-conversion", title: "Lead Conversion Calculator", desc: "Estimate conversion rate improvements from better follow-up." },
+  { id: "marketing-roi", title: "Digital Marketing ROI Calculator", desc: "Project returns from Meta & Google ad spend." },
+  { id: "funnel-leakage", title: "Sales Funnel Leakage Calculator", desc: "Find revenue lost at each funnel stage." },
+  { id: "network-roi", title: "Network Expansion ROI Calculator", desc: "Model dealer onboarding vs revenue impact." },
+  { id: "whatsapp-savings", title: "WhatsApp Automation Savings Calculator", desc: "Calculate time & cost saved with automation." },
 ];
 
 export const BLOG_POSTS = [

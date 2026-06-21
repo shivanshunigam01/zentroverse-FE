@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { LayoutDashboard, Users, FileText, ReceiptText, ClipboardList, Inbox, Settings, LogOut, Menu, X } from "lucide-react";
+import { LayoutDashboard, Users, FileText, ReceiptText, ClipboardList, Inbox, Settings, LogOut, Menu, X, Layers, Brain } from "lucide-react";
 import { adminLogout, isAdminAuthed } from "@/lib/admin/auth";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/zentroverse-logo.jpg";
@@ -10,6 +10,8 @@ import { SeoHead } from "@/components/seo/SeoHead";
 const nav = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, end: true },
   { to: "/admin/leads", label: "Leads", icon: Inbox },
+  { to: "/admin/content", label: "Content CMS", icon: Layers },
+  { to: "/admin/growth-hub", label: "Growth Hub", icon: Brain },
   { to: "/admin/customers", label: "Customers", icon: Users },
   { to: "/admin/quotations", label: "Quotations", icon: ClipboardList },
   { to: "/admin/invoices", label: "Invoices", icon: FileText },

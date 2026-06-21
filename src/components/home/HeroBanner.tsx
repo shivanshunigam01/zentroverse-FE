@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Calendar, PlayCircle } from "lucide-react";
+import { ArrowRight, Calendar, ClipboardCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HERO } from "@/data/homeContent";
+import { trackEvent } from "@/lib/analytics";
 
 export const HeroBanner = () => (
   <section className="relative pt-20 md:pt-28 pb-16 md:pb-20 overflow-hidden hero-bg" aria-label="Hero">
@@ -25,8 +26,13 @@ export const HeroBanner = () => (
         transition={{ delay: 0.1 }}
         className="text-[1.75rem] sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.08] mb-4"
       >
-        AI-Powered Business Growth &{" "}
-        <span className="gradient-brand-text">Digital Transformation</span> Solutions
+        {HERO.headline.split("&").map((part, i) =>
+          i === 0 ? (
+            <span key={i}>{part.trim()} & </span>
+          ) : (
+            <span key={i} className="gradient-brand-text">{part.trim()}</span>
+          ),
+        )}
       </motion.h1>
 
       <motion.p
@@ -55,10 +61,13 @@ export const HeroBanner = () => (
       >
         {HERO.ctas.map((cta) => (
           <Button key={cta.label} variant={cta.variant} size="xl" asChild>
-            <a href={cta.href}>
+            <a
+              href={cta.href}
+              onClick={() => cta.event && trackEvent(cta.event, { source: "hero", cta: cta.label })}
+            >
               {cta.label === "Book Free Consultation" && <Calendar className="h-4 w-4" />}
-              {cta.label === "Explore Solutions" && <PlayCircle className="h-4 w-4" />}
               {cta.label === "Request Demo" && <ArrowRight className="h-4 w-4" />}
+              {cta.label === "Get Free Business Audit" && <ClipboardCheck className="h-4 w-4" />}
               {cta.label}
             </a>
           </Button>

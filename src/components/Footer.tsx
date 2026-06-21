@@ -4,13 +4,13 @@ import { BRAND_TAGLINE } from "@/data/seoContent";
 
 const quickLinks = [
   { label: "About Us", href: "/#about" },
-  { label: "Services", href: "/services" },
-  { label: "Products", href: "/products" },
   { label: "Solutions", href: "/#solutions" },
-  { label: "Case Studies", href: "/#portfolio" },
-  { label: "Blogs", href: "/blogs" },
-  { label: "FAQ", href: "/#faq" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Industries", href: "/#industries" },
+  { label: "Our Work", href: "/#portfolio" },
+  { label: "Growth Hub", href: "/growth-hub" },
+  { label: "Resources", href: "/#resources" },
+  { label: "Gallery", href: "/#gallery" },
+  { label: "Contact Us", href: "/#contact" },
 ];
 
 const products = [

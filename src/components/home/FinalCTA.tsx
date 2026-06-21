@@ -1,0 +1,36 @@
+import { Calendar, MessageCircle, Phone } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { trackEvent } from "@/lib/analytics";
+
+export const FinalCTA = () => (
+  <section className="py-16 md:py-20 bg-gradient-primary text-primary-foreground">
+    <div className="container max-w-3xl text-center">
+      <h2 className="text-2xl md:text-4xl font-extrabold mb-4">Ready to Transform Your Business?</h2>
+      <p className="text-white/80 mb-8 text-lg">
+        Talk to our growth consultants about leads, automation, CRM, WhatsApp API and network expansion.
+      </p>
+      <div className="flex flex-col sm:flex-row gap-3 justify-center">
+        <Button variant="secondary" size="lg" asChild>
+          <a href="#contact" onClick={() => trackEvent("Demo Requested", { source: "final-cta" })}>
+            <Phone className="h-4 w-4" /> Talk to Expert
+          </a>
+        </Button>
+        <Button variant="outline" size="lg" className="border-white/30 text-white hover:bg-white/10" asChild>
+          <a href="#contact" onClick={() => trackEvent("Demo Requested", { source: "schedule-demo" })}>
+            <Calendar className="h-4 w-4" /> Schedule Demo
+          </a>
+        </Button>
+        <Button variant="outline" size="lg" className="border-white/30 text-white hover:bg-white/10" asChild>
+          <a
+            href="https://wa.me/919999999999?text=Hi%20Zentroverse%2C%20I%27d%20like%20to%20transform%20my%20business"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent("WhatsApp Click", { source: "final-cta" })}
+          >
+            <MessageCircle className="h-4 w-4" /> WhatsApp Us
+          </a>
+        </Button>
+      </div>
+    </div>
+  </section>
+);

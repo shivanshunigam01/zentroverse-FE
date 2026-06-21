@@ -30,6 +30,14 @@ import LocationPage from "./pages/LocationPage.tsx";
 import LocationsIndex from "./pages/LocationsIndex.tsx";
 import BlogIndex from "./pages/BlogIndex.tsx";
 import BlogPostPage from "./pages/BlogPostPage.tsx";
+import { SeoLandingTemplate } from "./components/seo/SeoLandingTemplate.tsx";
+import { SEO_LANDING_PAGES } from "./data/seoLandingPages.ts";
+import { AnalyticsProvider } from "./components/AnalyticsProvider.tsx";
+import AdminContent from "./pages/admin/AdminContent.tsx";
+import AdminGrowthHub from "./pages/admin/AdminGrowthHub.tsx";
+import GrowthHubIndex from "./pages/GrowthHubIndex.tsx";
+import GrowthHubToolPage from "./pages/GrowthHubToolPage.tsx";
+import AskZentroAI from "./pages/AskZentroAI.tsx";
 
 const queryClient = new QueryClient();
 
@@ -56,6 +64,12 @@ const AppRoutes = () => {
         <Route path="/locations/:slug" element={<LocationPage />} />
         <Route path="/blogs" element={<BlogIndex />} />
         <Route path="/blogs/:slug" element={<BlogPostPage />} />
+        {SEO_LANDING_PAGES.map((p) => (
+          <Route key={p.slug} path={`/${p.slug}`} element={<SeoLandingTemplate page={p} />} />
+        ))}
+        <Route path="/growth-hub" element={<GrowthHubIndex />} />
+        <Route path="/growth-hub/tools/:toolId" element={<GrowthHubToolPage />} />
+        <Route path="/growth-hub/ask-ai" element={<AskZentroAI />} />
         <Route path="/automation" element={<AutomationLayout />}>
           <Route index element={<AutomationHome />} />
           <Route path=":category/:slug" element={<AutomationTopicPage />} />
@@ -69,6 +83,8 @@ const AppRoutes = () => {
           <Route path="invoices" element={<AdminInvoices />} />
           <Route path="receipts" element={<AdminReceipts />} />
           <Route path="settings" element={<AdminSettings />} />
+          <Route path="content" element={<AdminContent />} />
+          <Route path="growth-hub" element={<AdminGrowthHub />} />
         </Route>
         <Route path="/business" element={<BusinessSettings />} />
         <Route path="*" element={<NotFound />} />
@@ -91,7 +107,9 @@ const App = () => (
       <Sonner />
       <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
         <BrowserRouter>
-          <AppRoutes />
+          <AnalyticsProvider>
+            <AppRoutes />
+          </AnalyticsProvider>
         </BrowserRouter>
       </GoogleOAuthProvider>
     </TooltipProvider>

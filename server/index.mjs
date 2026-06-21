@@ -8,6 +8,7 @@ import cors from "cors";
 import crypto from "node:crypto";
 import Razorpay from "razorpay";
 import { createLead, readLeads, updateLead, deleteLead } from "./leadsStore.mjs";
+import { notifyNewLead } from "./notify.mjs";
 
 const ADMIN_TOKEN = process.env.ADMIN_PANEL_TOKEN ?? "ZV-ADMIN-2026-DEMO";
 
@@ -48,7 +49,7 @@ app.use(express.json());
 // --- Leads (website form → admin panel) ---
 app.post("/api/leads", async (req, res) => {
   try {
-    const { name, phone, email, city, business_type, product_interest, message, source } = req.body ?? {};
+    const { name, phone, email, city, business_type, product_interest, message, source, form_type, audit_type, calculator_type, company_name, tool_id, score, report_summary, report_data } = req.body ?? {};
     if (!name?.trim() || !phone?.trim() || !email?.trim()) {
       return res.status(400).json({ error: "Name, phone and email are required." });
     }
@@ -61,7 +62,16 @@ app.post("/api/leads", async (req, res) => {
       product_interest: product_interest ?? null,
       message: message ?? null,
       source: source ?? "website",
+      form_type: form_type ?? null,
+      audit_type: audit_type ?? null,
+      calculator_type: calculator_type ?? null,
+      company_name: company_name ?? null,
+      tool_id: tool_id ?? null,
+      score: score != null ? Number(score) : null,
+      report_summary: report_summary ?? null,
+      report_data: report_data ?? null,
     });
+    notifyNewLead(lead).catch((e) => console.error("[notify]", e));
     return res.status(201).json({ ok: true, lead });
   } catch (e) {
     console.error("[leads] create", e);

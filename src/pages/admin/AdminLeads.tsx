@@ -137,7 +137,7 @@ const AdminLeads = () => {
             <table className="w-full text-sm hidden md:table">
               <thead className="bg-muted/50 text-left">
                 <tr>
-                  {["Name", "Contact", "Enquiry", "City", "Business", "Status", "Date", ""].map((h) => (
+                  {["Name", "Contact", "Type", "Enquiry", "City", "Business", "Status", "Date", ""].map((h) => (
                     <th key={h} className="px-4 py-3 font-semibold text-xs uppercase tracking-wide text-muted-foreground">{h}</th>
                   ))}
                 </tr>
@@ -147,6 +147,11 @@ const AdminLeads = () => {
                   <tr key={l.id} className="border-t hover:bg-muted/30">
                     <td className="px-4 py-3 font-medium">{l.name}</td>
                     <td className="px-4 py-3"><div className="text-xs">{l.email}</div><div className="text-xs text-muted-foreground">{l.phone}</div></td>
+                    <td className="px-4 py-3 text-xs">
+                      <span className="font-semibold capitalize">{l.form_type ?? "contact"}</span>
+                      {l.audit_type && <div className="text-muted-foreground">{l.audit_type}</div>}
+                      {l.calculator_type && <div className="text-muted-foreground">{l.calculator_type}</div>}
+                    </td>
                     <td className="px-4 py-3 text-xs max-w-[200px]">
                       <div className="truncate text-muted-foreground" title={l.message ?? undefined}>
                         {l.message?.split("\n")[0] ?? l.product_interest ?? "—"}
@@ -160,7 +165,7 @@ const AdminLeads = () => {
                     <td className="px-4 py-3"><Button size="sm" variant="outline" onClick={() => setOpen(l)}>Manage</Button></td>
                   </tr>
                 ))}
-                {filtered.length === 0 && <tr><td colSpan={8} className="px-4 py-10 text-center text-muted-foreground">No leads found.</td></tr>}
+                {filtered.length === 0 && <tr><td colSpan={9} className="px-4 py-10 text-center text-muted-foreground">No leads found.</td></tr>}
               </tbody>
             </table>
           )}
@@ -193,6 +198,10 @@ const AdminLeads = () => {
                 <Detail label="Phone" value={open.phone} />
                 <Detail label="City" value={open.city ?? "—"} />
                 <Detail label="Business Type" value={open.business_type ?? "—"} />
+                <Detail label="Form Type" value={open.form_type ?? "contact"} />
+                {open.audit_type && <Detail label="Audit Type" value={open.audit_type} />}
+                {open.calculator_type && <Detail label="Calculator" value={open.calculator_type} />}
+                {open.company_name && <Detail label="Company" value={open.company_name} />}
                 <Detail label="Product Interest" value={open.product_interest ?? "—"} />
                 <Detail label="Source" value={open.source ?? "website"} />
                 <Detail label="Created" value={new Date(open.created_at).toLocaleString()} />

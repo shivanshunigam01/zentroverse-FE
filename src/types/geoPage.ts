@@ -17,6 +17,9 @@ export type GeoPageContent = {
   whatIsIt: string;
   whyRequired: string;
   benefits: string[];
+  keyFeatures?: string[];
+  problemsSolved?: string[];
+  howItWorks?: string[];
   industries: string[];
   useCases: string[];
   faqs: GeoFaq[];

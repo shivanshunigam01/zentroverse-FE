@@ -1,49 +1,48 @@
+import { SeoHead } from "@/components/seo/SeoHead";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { HomepageSchema } from "@/components/seo/HomepageSchema";
 import { HeroBanner } from "@/components/home/HeroBanner";
+import { BusinessOutcomeCards } from "@/components/home/BusinessOutcomeCards";
 import { WhoWeAre } from "@/components/home/WhoWeAre";
-import { SeoTopicClusters } from "@/components/home/SeoTopicClusters";
-import { WhyChooseUs } from "@/components/home/WhyChooseUs";
-import { OurImpact } from "@/components/home/OurImpact";
 import { SolutionEcosystem } from "@/components/home/SolutionEcosystem";
 import { IndustriesWeServe } from "@/components/home/IndustriesWeServe";
-import { BusinessConsultancy } from "@/components/home/BusinessConsultancy";
-import { NetworkExpansion } from "@/components/home/NetworkExpansion";
+import { FreeAuditSection } from "@/components/home/FreeAuditSection";
 import { OurWork } from "@/components/home/OurWork";
+import { CalculatorsSection } from "@/components/home/CalculatorsSection";
 import { ClientSuccessStories } from "@/components/home/ClientSuccessStories";
 import { Gallery } from "@/components/home/Gallery";
-import { OurProcess } from "@/components/home/OurProcess";
-import { BlogsInsights } from "@/components/home/BlogsInsights";
-import { ClientLogos } from "@/components/home/ClientLogos";
+import { KnowledgeCenter } from "@/components/home/KnowledgeCenter";
+import { WhyChooseUs } from "@/components/home/WhyChooseUs";
 import { LocalSeoStrip } from "@/components/home/LocalSeoStrip";
 import { FaqSection } from "@/components/home/FaqSection";
+import { FinalCTA } from "@/components/home/FinalCTA";
 import { ContactLeadCapture } from "@/components/home/ContactLeadCapture";
+import { META } from "@/data/seoContent";
 
 const Index = () => {
   return (
     <>
+      <SeoHead title={META.title} description={META.description} path="/" keywords={[]} />
       <HomepageSchema />
       <main className="min-h-screen bg-background">
         <Navbar />
         <HeroBanner />
+        <BusinessOutcomeCards />
         <WhoWeAre />
-        <SeoTopicClusters />
-        <WhyChooseUs />
-        <OurImpact />
         <SolutionEcosystem />
         <IndustriesWeServe />
-        <BusinessConsultancy />
-        <NetworkExpansion />
+        <FreeAuditSection />
         <OurWork />
+        <CalculatorsSection />
         <ClientSuccessStories />
         <Gallery />
-        <OurProcess />
-        <BlogsInsights />
-        <ClientLogos />
+        <KnowledgeCenter />
+        <WhyChooseUs />
         <LocalSeoStrip />
         <FaqSection />
+        <FinalCTA />
         <ContactLeadCapture />
         <Footer />
         <WhatsAppButton />

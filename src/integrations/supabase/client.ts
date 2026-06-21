@@ -32,6 +32,14 @@ export type LeadInsert = {
   product_interest?: string | null;
   message?: string | null;
   source?: string;
+  form_type?: string | null;
+  audit_type?: string | null;
+  calculator_type?: string | null;
+  company_name?: string | null;
+  tool_id?: string | null;
+  score?: number | null;
+  report_summary?: string | null;
+  report_data?: string | null;
 };
 
 // Re-export submitLead from shared module
