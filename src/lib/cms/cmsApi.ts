@@ -9,6 +9,7 @@ import type {
   MediaUploadResult,
   ProductDemo,
   Testimonial,
+  WorkItem,
 } from "./types";
 import type { CmsArraySectionSlug, CmsScalarSectionSlug, CmsSectionSlug } from "./sections";
 
@@ -47,7 +48,7 @@ export async function saveCms(cms: CmsContent): Promise<{ ok: true; cms: CmsCont
 
 export async function fetchCmsSection(section: CmsArraySectionSlug): Promise<{
   section: string;
-  items: CaseStudy[] | Testimonial[] | GalleryItem[] | ProductDemo[] | FaqItem[];
+  items: CaseStudy[] | Testimonial[] | GalleryItem[] | ProductDemo[] | FaqItem[] | WorkItem[];
   categories?: string[];
 } | null>;
 
@@ -71,7 +72,7 @@ export async function fetchCmsSection(section: CmsSectionSlug) {
 
 export async function saveCmsSection(
   section: CmsArraySectionSlug,
-  items: CaseStudy[] | Testimonial[] | GalleryItem[] | ProductDemo[] | FaqItem[],
+  items: CaseStudy[] | Testimonial[] | GalleryItem[] | ProductDemo[] | FaqItem[] | WorkItem[],
   categories?: string[],
 ): Promise<{ ok: true; cms: CmsContent } | { ok: false; error: string }> {
   try {

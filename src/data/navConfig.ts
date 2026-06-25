@@ -31,7 +31,7 @@ export const MAIN_NAV = [
   { label: "About Us", href: "/about" },
   { label: "Solutions", href: "/products", dropdown: "solutions" as const },
   { label: "Industries", href: "/industries", dropdown: "industries" as const },
-  { label: "Our Work", href: "/#portfolio" },
+  { label: "Our Work", href: "/works" },
   { label: "Growth Hub", href: "/growth-hub" },
   { label: "Resources", href: "/resources" },
   { label: "Gallery", href: "/#gallery" },

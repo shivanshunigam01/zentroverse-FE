@@ -36,6 +36,7 @@ import { AnalyticsProvider } from "./components/AnalyticsProvider.tsx";
 import { ScrollToTop } from "./components/ScrollToTop.tsx";
 import { CmsProvider } from "./contexts/CmsContext.tsx";
 import AdminContent from "./pages/admin/AdminContent.tsx";
+import AdminWorks from "./pages/admin/content/AdminWorks.tsx";
 import AdminCaseStudies from "./pages/admin/content/AdminCaseStudies.tsx";
 import AdminReviews from "./pages/admin/content/AdminReviews.tsx";
 import AdminGallery from "./pages/admin/content/AdminGallery.tsx";
@@ -47,6 +48,7 @@ import AdminGrowthHub from "./pages/admin/AdminGrowthHub.tsx";
 import GrowthHubIndex from "./pages/GrowthHubIndex.tsx";
 import GrowthHubToolPage from "./pages/GrowthHubToolPage.tsx";
 import AskZentroAI from "./pages/AskZentroAI.tsx";
+import WorksPage from "./pages/WorksPage.tsx";
 import AboutPage from "./pages/AboutPage.tsx";
 import IndustriesPage from "./pages/IndustriesPage.tsx";
 import ResourcesPage from "./pages/ResourcesPage.tsx";
@@ -67,6 +69,7 @@ const AppRoutes = () => {
     <>
       <Routes location={backgroundLocation || location}>
         <Route path="/" element={<Index />} />
+        <Route path="/works" element={<WorksPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/industries" element={<IndustriesPage />} />
         <Route path="/resources" element={<ResourcesPage />} />
@@ -101,6 +104,7 @@ const AppRoutes = () => {
           <Route path="receipts" element={<AdminReceipts />} />
           <Route path="settings" element={<AdminSettings />} />
           <Route path="content" element={<AdminContent />} />
+          <Route path="content/works" element={<AdminWorks />} />
           <Route path="content/case-studies" element={<AdminCaseStudies />} />
           <Route path="content/reviews" element={<AdminReviews />} />
           <Route path="content/gallery" element={<AdminGallery />} />

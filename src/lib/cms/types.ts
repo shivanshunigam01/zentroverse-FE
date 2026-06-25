@@ -24,6 +24,18 @@ export type CompanyProfile = {
   social: SocialLink[];
 };
 
+export type WorkItem = {
+  id: string;
+  title: string;
+  category: string;
+  url: string;
+  tech: string[];
+  description: string;
+  features: string[];
+  imageUrl?: string;
+  imagePublicId?: string;
+};
+
 export type CaseStudy = {
   id: string;
   title: string;
@@ -84,6 +96,7 @@ export type CmsContent = {
   };
   company: CompanyProfile;
   galleryCategories: string[];
+  works: WorkItem[];
   caseStudies: CaseStudy[];
   testimonials: Testimonial[];
   gallery: GalleryItem[];

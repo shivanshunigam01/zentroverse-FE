@@ -1,3 +1,4 @@
+import { DEFAULT_WORKS } from "@/data/defaultWorks";
 import { HERO } from "@/data/homeContent";
 import { FAQ_ITEMS, META, BRAND_TAGLINE } from "@/data/seoContent";
 import type { CmsContent } from "./types";
@@ -47,6 +48,7 @@ export const DEFAULT_CMS: CmsContent = {
     "Field Activities",
     "Product Demos",
   ],
+  works: DEFAULT_WORKS.map((w) => ({ ...w })),
   caseStudies: [
     {
       id: "cs-1",
@@ -145,6 +147,7 @@ export function mergeCms(partial?: Partial<CmsContent> | null): CmsContent {
     meta: { ...DEFAULT_CMS.meta, ...partial.meta },
     company: { ...DEFAULT_CMS.company, ...partial.company, social: partial.company?.social ?? DEFAULT_CMS.company.social },
     caseStudies: Array.isArray(partial.caseStudies) ? partial.caseStudies : DEFAULT_CMS.caseStudies,
+    works: Array.isArray(partial.works) ? partial.works : DEFAULT_CMS.works,
     testimonials: Array.isArray(partial.testimonials) ? partial.testimonials : DEFAULT_CMS.testimonials,
     gallery: Array.isArray(partial.gallery) ? partial.gallery : DEFAULT_CMS.gallery,
     productDemos: Array.isArray(partial.productDemos) ? partial.productDemos : DEFAULT_CMS.productDemos,

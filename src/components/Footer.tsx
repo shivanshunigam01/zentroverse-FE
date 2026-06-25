@@ -9,7 +9,7 @@ const quickLinks = [
   { label: "About Us", href: "/about" },
   { label: "Solutions", href: "/products" },
   { label: "Industries", href: "/industries" },
-  { label: "Our Work", href: "/#portfolio" },
+  { label: "Our Work", href: "/works" },
   { label: "Growth Hub", href: "/growth-hub" },
   { label: "Resources", href: "/resources" },
   { label: "Gallery", href: "/#gallery" },

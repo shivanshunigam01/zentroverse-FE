@@ -2,6 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import {
   Briefcase,
   Building2,
+  FolderKanban,
   HelpCircle,
   Image,
   LayoutTemplate,
@@ -14,7 +15,8 @@ export type CmsArraySectionSlug =
   | "testimonials"
   | "gallery"
   | "product-demos"
-  | "faqs";
+  | "faqs"
+  | "works";
 
 export type CmsScalarSectionSlug = "company" | "hero-seo";
 
@@ -29,6 +31,13 @@ export type CmsNavItem = {
 };
 
 export const CMS_NAV: CmsNavItem[] = [
+  {
+    slug: "works",
+    to: "/admin/content/works",
+    label: "Our Work",
+    icon: FolderKanban,
+    description: "Portfolio projects on /works — same layout as featured projects grid.",
+  },
   {
     slug: "case-studies",
     to: "/admin/content/case-studies",

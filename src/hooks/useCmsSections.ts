@@ -9,6 +9,7 @@ import type {
   GalleryItem,
   ProductDemo,
   Testimonial,
+  WorkItem,
 } from "@/lib/cms/types";
 
 function useSectionRefresh(refresh: () => void) {
@@ -16,6 +17,25 @@ function useSectionRefresh(refresh: () => void) {
     window.addEventListener(CMS_UPDATED_EVENT, refresh);
     return () => window.removeEventListener(CMS_UPDATED_EVENT, refresh);
   }, [refresh]);
+}
+
+export function useWorksSection() {
+  const [items, setItems] = useState<WorkItem[]>(DEFAULT_CMS.works);
+  const [loading, setLoading] = useState(true);
+
+  const refresh = useCallback(async () => {
+    const data = await fetchCmsSection("works");
+    if (data?.items) setItems(data.items as WorkItem[]);
+    setLoading(false);
+  }, []);
+
+  useEffect(() => {
+    void refresh();
+  }, [refresh]);
+
+  useSectionRefresh(refresh);
+
+  return { items, loading, refresh };
 }
 
 export function useCaseStudiesSection() {
