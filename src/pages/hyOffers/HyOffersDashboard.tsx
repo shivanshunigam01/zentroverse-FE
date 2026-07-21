@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   CheckCircle2,
+  Copy,
   ExternalLink,
   FileSpreadsheet,
   Gift,
@@ -35,6 +36,7 @@ import {
   publicReferralPath,
   setCustomers,
 } from "@/lib/hyOffers/store";
+import { DEMO_REFERRAL_CUSTOMERS } from "@/lib/hyOffers/demoSeed";
 import type { HyOfferCustomer } from "@/lib/hyOffers/types";
 import { sendBulkWhatsApp } from "@/lib/hyOffers/whatsappApi";
 import { fetchBulkWhatsAppReport, type HyOffersReport } from "@/lib/hyOffers/reportApi";
@@ -236,6 +238,64 @@ const HyOffersDashboard = () => {
               <p className="text-xs text-muted-foreground pl-9">{s.desc}</p>
             </div>
           ))}
+        </section>
+
+        {/* Ready-to-share demo referral links */}
+        <section className="rounded-2xl border border-primary/25 bg-card shadow-card p-6 space-y-4">
+          <div>
+            <h2 className="text-lg font-bold">Shareable referral links</h2>
+            <p className="text-sm text-muted-foreground mt-1">
+              Copy &amp; send these public links to users. They open the prize page for that person —
+              no Excel import needed for these demo codes.
+            </p>
+          </div>
+          <ul className="space-y-2">
+            {DEMO_REFERRAL_CUSTOMERS.map((c) => {
+              const path = publicReferralPath(c.referralCode);
+              const full =
+                typeof window !== "undefined" ? `${window.location.origin}${path}` : path;
+              return (
+                <li
+                  key={c.referralCode}
+                  className="flex flex-col sm:flex-row sm:items-center gap-2 rounded-xl border border-border bg-muted/40 px-3 py-2.5"
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="text-sm font-semibold truncate">
+                      {c.customerName}{" "}
+                      <span className="text-muted-foreground font-normal">· {c.dealerName}</span>
+                    </div>
+                    <a
+                      href={path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-xs text-primary hover:underline break-all"
+                    >
+                      {full}
+                    </a>
+                  </div>
+                  <div className="flex gap-2 shrink-0">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => {
+                        void navigator.clipboard.writeText(full);
+                        toast({ title: "Copied", description: full });
+                      }}
+                    >
+                      <Copy className="h-3.5 w-3.5" />
+                      Copy
+                    </Button>
+                    <Button size="sm" variant="secondary" asChild>
+                      <Link to={path} target="_blank">
+                        <ExternalLink className="h-3.5 w-3.5" />
+                        Open
+                      </Link>
+                    </Button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </section>
 
         {/* Import */}

@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { CheckCircle2, Gift, Share2, Sparkles, User } from "lucide-react";
+import { motion } from "framer-motion";
+import { Copy, Gift, Share2, Sparkles, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "@/hooks/use-toast";
+import { PrizeCelebration } from "@/components/hyOffers/PrizeCelebration";
 import {
   OFFER_AMOUNTS,
   addReferralSubmission,
@@ -57,6 +59,11 @@ const ReferralLandingPage = () => {
     }
   };
 
+  const onCopyLink = async () => {
+    await navigator.clipboard.writeText(shareUrl);
+    toast({ title: "Referral link copied", description: shareUrl });
+  };
+
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!customer) return;
@@ -88,10 +95,6 @@ const ReferralLandingPage = () => {
       setSuccess(sub);
       setSubmissions(getSubmissionsForCode(customer.referralCode));
       setCustomer(getCustomerByCode(customer.referralCode));
-      toast({
-        title: "You're in!",
-        description: `You get ₹${OFFER_AMOUNTS.friend} · ${customer.customerName} gets ₹${OFFER_AMOUNTS.referrer}`,
-      });
       setFriendName("");
       setFriendMobile("");
       setFriendEmail("");
@@ -120,6 +123,13 @@ const ReferralLandingPage = () => {
 
   return (
     <main className="min-h-screen bg-gradient-mesh relative overflow-hidden">
+      <PrizeCelebration
+        open={!!success}
+        submission={success}
+        promoCode={customer.referralCode}
+        onClose={() => setSuccess(null)}
+      />
+
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -140,18 +150,23 @@ const ReferralLandingPage = () => {
           </div>
         </div>
 
-        {/* Referrer card */}
-        <section className="rounded-2xl border border-border bg-card/95 backdrop-blur shadow-card p-6 space-y-4">
+        <motion.section
+          className="rounded-2xl border border-border bg-card/95 backdrop-blur shadow-card p-6 space-y-4"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+        >
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
             <Sparkles className="h-3.5 w-3.5" />
-            Personal referral
+            Personal referral prize
           </div>
           <h1 className="text-2xl font-extrabold tracking-tight leading-tight">
             You&apos;re invited by{" "}
             <span className="gradient-text">{customer.customerName}</span>
           </h1>
           <p className="text-sm text-muted-foreground">
-            Share this link with a friend. When they submit the form, you both unlock cash offers.
+            Fill the form below to unlock your ₹{OFFER_AMOUNTS.friend} prize. Your friend gets ₹
+            {OFFER_AMOUNTS.referrer} when you claim!
           </p>
 
           <div className="rounded-xl bg-muted/60 border border-border p-4 space-y-2.5">
@@ -172,8 +187,8 @@ const ReferralLandingPage = () => {
             </div>
             <div className="flex items-center gap-2 text-sm">
               <span className="h-4 w-4 shrink-0" />
-              <span className="text-muted-foreground w-20 shrink-0">Code</span>
-              <code className="text-xs bg-background px-1.5 py-0.5 rounded border border-border">
+              <span className="text-muted-foreground w-20 shrink-0">Promo</span>
+              <code className="text-xs bg-background px-1.5 py-0.5 rounded border border-border font-semibold text-primary">
                 {customer.referralCode}
               </code>
             </div>
@@ -185,83 +200,81 @@ const ReferralLandingPage = () => {
               <div className="text-xl font-extrabold text-primary">₹{OFFER_AMOUNTS.referrer}</div>
             </div>
             <div className="rounded-xl border border-accent/20 bg-accent/5 p-3 text-center">
-              <div className="text-xs text-muted-foreground">Friend gets</div>
+              <div className="text-xs text-muted-foreground">You get</div>
               <div className="text-xl font-extrabold text-accent">₹{OFFER_AMOUNTS.friend}</div>
             </div>
           </div>
 
-          <Button variant="outline-brand" className="w-full" onClick={onShare}>
-            <Share2 className="h-4 w-4" />
-            Share referral link
-          </Button>
-        </section>
+          <div className="flex gap-2">
+            <Button variant="outline-brand" className="flex-1" onClick={onShare}>
+              <Share2 className="h-4 w-4" />
+              Share
+            </Button>
+            <Button variant="outline" className="flex-1" onClick={onCopyLink}>
+              <Copy className="h-4 w-4" />
+              Copy link
+            </Button>
+          </div>
 
-        {/* Friend form */}
-        <section className="rounded-2xl border border-border bg-card/95 backdrop-blur shadow-card p-6 space-y-4">
-          {success ? (
-            <div className="text-center space-y-3 py-2">
-              <CheckCircle2 className="h-12 w-12 text-emerald-600 mx-auto" />
-              <h2 className="text-xl font-extrabold">Offers unlocked!</h2>
-              <p className="text-sm text-muted-foreground">
-                <strong>{success.friendName}</strong> gets ₹{success.friendOffer}.{" "}
-                <strong>{success.referrerName}</strong> gets ₹{success.referrerOffer}.
-              </p>
-              <Button variant="hero" className="w-full" onClick={() => setSuccess(null)}>
-                Submit another friend
-              </Button>
+          <div className="rounded-lg bg-muted/50 border border-border px-3 py-2 text-[11px] text-muted-foreground break-all">
+            {shareUrl}
+          </div>
+        </motion.section>
+
+        <motion.section
+          className="rounded-2xl border border-border bg-card/95 backdrop-blur shadow-card p-6 space-y-4"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.08 }}
+        >
+          <div>
+            <h2 className="text-lg font-bold">Claim your prize</h2>
+            <p className="text-sm text-muted-foreground mt-1">
+              Enter your details to apply promo <strong>{customer.referralCode}</strong>
+            </p>
+          </div>
+          <form onSubmit={onSubmit} className="space-y-3.5">
+            <div className="space-y-1.5">
+              <Label htmlFor="friend-name">Your name</Label>
+              <Input
+                id="friend-name"
+                required
+                value={friendName}
+                onChange={(e) => setFriendName(e.target.value)}
+                placeholder="Full name"
+              />
             </div>
-          ) : (
-            <>
-              <div>
-                <h2 className="text-lg font-bold">Friend claim form</h2>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Fill this if someone shared {customer.customerName}&apos;s link with you.
-                </p>
-              </div>
-              <form onSubmit={onSubmit} className="space-y-3.5">
-                <div className="space-y-1.5">
-                  <Label htmlFor="friend-name">Your name</Label>
-                  <Input
-                    id="friend-name"
-                    required
-                    value={friendName}
-                    onChange={(e) => setFriendName(e.target.value)}
-                    placeholder="Full name"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="friend-mobile">Your mobile</Label>
-                  <Input
-                    id="friend-mobile"
-                    required
-                    inputMode="numeric"
-                    value={friendMobile}
-                    onChange={(e) => setFriendMobile(e.target.value)}
-                    placeholder="10-digit mobile"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="friend-email">Email (optional)</Label>
-                  <Input
-                    id="friend-email"
-                    type="email"
-                    value={friendEmail}
-                    onChange={(e) => setFriendEmail(e.target.value)}
-                    placeholder="you@email.com"
-                  />
-                </div>
-                <Button type="submit" variant="hero" size="lg" className="w-full" disabled={submitting}>
-                  <Gift className="h-4 w-4" />
-                  {submitting ? "Submitting…" : `Claim ₹${OFFER_AMOUNTS.friend} offer`}
-                </Button>
-              </form>
-            </>
-          )}
-        </section>
+            <div className="space-y-1.5">
+              <Label htmlFor="friend-mobile">Your mobile</Label>
+              <Input
+                id="friend-mobile"
+                required
+                inputMode="numeric"
+                value={friendMobile}
+                onChange={(e) => setFriendMobile(e.target.value)}
+                placeholder="10-digit mobile"
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="friend-email">Email (optional)</Label>
+              <Input
+                id="friend-email"
+                type="email"
+                value={friendEmail}
+                onChange={(e) => setFriendEmail(e.target.value)}
+                placeholder="you@email.com"
+              />
+            </div>
+            <Button type="submit" variant="hero" size="lg" className="w-full" disabled={submitting}>
+              <Gift className="h-4 w-4" />
+              {submitting ? "Applying promo…" : `Apply promo & claim ₹${OFFER_AMOUNTS.friend}`}
+            </Button>
+          </form>
+        </motion.section>
 
         {submissions.length > 0 && (
           <section className="rounded-2xl border border-border bg-card/90 p-5 space-y-3">
-            <h3 className="text-sm font-bold">Friends who used this link</h3>
+            <h3 className="text-sm font-bold">Friends who claimed this prize</h3>
             <ul className="space-y-2">
               {submissions.map((s) => (
                 <li

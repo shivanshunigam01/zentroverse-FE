@@ -1,3 +1,4 @@
+import { DEMO_REFERRAL_CUSTOMERS } from "./demoSeed";
 import type { BulkCampaignMeta, HyOfferCustomer, ReferralSubmission } from "./types";
 
 const CUSTOMERS_KEY = "zv_hy_offers_customers";
@@ -38,9 +39,24 @@ export function clearCustomers() {
   localStorage.removeItem(CAMPAIGN_KEY);
 }
 
-export function getCustomerByCode(code: string): HyOfferCustomer | undefined {
+/** Ensures demo referral codes resolve even before Excel import (for shareable /r links). */
+export function ensureCustomerInStore(code: string): HyOfferCustomer | undefined {
   const normalized = code.trim().toUpperCase();
-  return getCustomers().find((c) => c.referralCode.toUpperCase() === normalized);
+  if (!normalized) return undefined;
+
+  const list = getCustomers();
+  const existing = list.find((c) => c.referralCode.toUpperCase() === normalized);
+  if (existing) return existing;
+
+  const demo = DEMO_REFERRAL_CUSTOMERS.find((c) => c.referralCode.toUpperCase() === normalized);
+  if (!demo) return undefined;
+
+  setCustomers([...list, { ...demo }]);
+  return demo;
+}
+
+export function getCustomerByCode(code: string): HyOfferCustomer | undefined {
+  return ensureCustomerInStore(code);
 }
 
 export function updateCustomer(

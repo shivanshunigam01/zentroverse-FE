@@ -1,0 +1,73 @@
+import type { HyOfferCustomer } from "./types";
+
+/** Demo recipients matching the sample Excel — links work without importing a file. */
+export const DEMO_REFERRAL_CUSTOMERS: HyOfferCustomer[] = [
+  {
+    id: "demo_1",
+    customerName: "Manmohan Jha",
+    mobileNo: "9771495587",
+    dealerName: "Brite Bajaj",
+    referralCode: "N160-BR-072026-0001",
+    referralLink: "/r/N160-BR-072026-0001",
+    deliveryStatus: "pending",
+    linkClicked: false,
+    formSubmitted: false,
+  },
+  {
+    id: "demo_2",
+    customerName: "Shivanshu Nigam",
+    mobileNo: "8602549521",
+    dealerName: "Brite Bajaj",
+    referralCode: "N160-BR-072026-0002",
+    referralLink: "/r/N160-BR-072026-0002",
+    deliveryStatus: "pending",
+    linkClicked: false,
+    formSubmitted: false,
+  },
+  {
+    id: "demo_3",
+    customerName: "Amit Singh",
+    mobileNo: "9876543210",
+    dealerName: "Brite Bajaj",
+    referralCode: "N160-BR-072026-0003",
+    referralLink: "/r/N160-BR-072026-0003",
+    deliveryStatus: "pending",
+    linkClicked: false,
+    formSubmitted: false,
+  },
+  {
+    id: "demo_4",
+    customerName: "Priya Sharma",
+    mobileNo: "9123456780",
+    dealerName: "Brite Bajaj",
+    referralCode: "N160-BR-072026-0004",
+    referralLink: "/r/N160-BR-072026-0004",
+    deliveryStatus: "pending",
+    linkClicked: false,
+    formSubmitted: false,
+  },
+  {
+    id: "demo_5",
+    customerName: "Rahul Verma",
+    mobileNo: "9988776655",
+    dealerName: "Brite Bajaj",
+    referralCode: "N160-BR-072026-0005",
+    referralLink: "/r/N160-BR-072026-0005",
+    deliveryStatus: "pending",
+    linkClicked: false,
+    formSubmitted: false,
+  },
+  {
+    id: "demo_6",
+    customerName: "Neha Gupta",
+    mobileNo: "9012345678",
+    dealerName: "Brite Bajaj",
+    referralCode: "N160-BR-072026-0006",
+    referralLink: "/r/N160-BR-072026-0006",
+    deliveryStatus: "pending",
+    linkClicked: false,
+    formSubmitted: false,
+  },
+];
+
+export const DEMO_REFERRAL_PATHS = DEMO_REFERRAL_CUSTOMERS.map((c) => c.referralLink);
