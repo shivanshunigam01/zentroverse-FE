@@ -1,0 +1,457 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import {
+  CheckCircle2,
+  ExternalLink,
+  FileSpreadsheet,
+  Gift,
+  LogOut,
+  MessageSquare,
+  MousePointerClick,
+  RefreshCw,
+  Send,
+  Trash2,
+  Upload,
+  XCircle,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { toast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
+import { hyOffersLogout, isHyOffersAuthed } from "@/lib/hyOffers/auth";
+import { parseHyOffersExcel } from "@/lib/hyOffers/parseExcel";
+import {
+  clearCustomers,
+  getCustomers,
+  publicReferralPath,
+  setCustomers,
+} from "@/lib/hyOffers/store";
+import type { HyOfferCustomer } from "@/lib/hyOffers/types";
+import { sendBulkWhatsApp } from "@/lib/hyOffers/whatsappApi";
+import { fetchBulkWhatsAppReport, type HyOffersReport } from "@/lib/hyOffers/reportApi";
+import logo from "@/assets/zentroverse-logo.jpg";
+
+const statusBadge = (status: HyOfferCustomer["deliveryStatus"]) => {
+  switch (status) {
+    case "delivered":
+      return <Badge className="bg-emerald-600 hover:bg-emerald-600">Delivered</Badge>;
+    case "failed":
+      return <Badge variant="destructive">Failed</Badge>;
+    case "queued":
+      return <Badge className="bg-amber-500 hover:bg-amber-500">Queued</Badge>;
+    case "read":
+      return <Badge className="bg-sky-600 hover:bg-sky-600">Read</Badge>;
+    default:
+      return <Badge variant="secondary">Pending</Badge>;
+  }
+};
+
+const HyOffersDashboard = () => {
+  const navigate = useNavigate();
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [customers, setCustomersState] = useState<HyOfferCustomer[]>([]);
+  const [importing, setImporting] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendProgress, setSendProgress] = useState({ done: 0, total: 0 });
+  const [report, setReport] = useState<HyOffersReport | null>(null);
+  const [reportLoading, setReportLoading] = useState(false);
+
+  const refresh = useCallback(() => {
+    setCustomersState(getCustomers());
+  }, []);
+
+  useEffect(() => {
+    if (!isHyOffersAuthed()) {
+      navigate("/hy_offers/login", { replace: true });
+      return;
+    }
+    refresh();
+  }, [navigate, refresh]);
+
+  const stats = useMemo(() => {
+    const total = customers.length;
+    const delivered = customers.filter((c) => c.deliveryStatus === "delivered").length;
+    const failed = customers.filter((c) => c.deliveryStatus === "failed").length;
+    const clicked = customers.filter((c) => c.linkClicked).length;
+    const submitted = customers.filter((c) => c.formSubmitted).length;
+    return { total, delivered, failed, clicked, submitted };
+  }, [customers]);
+
+  const onPickFile = async (file: File | null) => {
+    if (!file) return;
+    setImporting(true);
+    try {
+      const { customers: parsed, errors } = await parseHyOffersExcel(file);
+      if (!parsed.length) {
+        toast({
+          title: "Import failed",
+          description: errors[0] ?? "No rows found.",
+          variant: "destructive",
+        });
+        return;
+      }
+      setCustomers(parsed);
+      setCustomersState(parsed);
+      setReport(null);
+      toast({
+        title: `Imported ${parsed.length} customers`,
+        description: errors.length ? `${errors.length} row warning(s).` : "Ready for bulk WhatsApp.",
+      });
+      if (errors.length) console.warn("HY Offers import warnings", errors);
+    } catch (err) {
+      console.error(err);
+      toast({ title: "Could not read Excel", variant: "destructive" });
+    } finally {
+      setImporting(false);
+      if (fileRef.current) fileRef.current.value = "";
+    }
+  };
+
+  const onBulkSend = async () => {
+    if (!customers.length) {
+      toast({ title: "Import an Excel file first", variant: "destructive" });
+      return;
+    }
+    setSending(true);
+    setSendProgress({ done: 0, total: customers.length });
+    try {
+      const result = await sendBulkWhatsApp((p) => {
+        setSendProgress({ done: p.done, total: p.total });
+        setCustomersState(getCustomers());
+      });
+      refresh();
+      toast({
+        title: "Bulk messages sent (stub)",
+        description: `${result.delivered} delivered · ${result.failed} failed. Wire real WhatsApp API later.`,
+      });
+      const r = await fetchBulkWhatsAppReport();
+      setReport(r);
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const onLoadReport = async () => {
+    setReportLoading(true);
+    try {
+      const r = await fetchBulkWhatsAppReport();
+      setReport(r);
+      toast({ title: "Report refreshed" });
+    } finally {
+      setReportLoading(false);
+    }
+  };
+
+  const onClear = () => {
+    clearCustomers();
+    setCustomersState([]);
+    setReport(null);
+    toast({ title: "List cleared" });
+  };
+
+  const handleLogout = () => {
+    hyOffersLogout();
+    navigate("/hy_offers/login", { replace: true });
+  };
+
+  const progressPct =
+    sendProgress.total > 0 ? Math.round((sendProgress.done / sendProgress.total) * 100) : 0;
+
+  return (
+    <div className="min-h-screen bg-gradient-mesh">
+      <header className="sticky top-0 z-20 border-b border-border/80 bg-card/90 backdrop-blur">
+        <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <img src={logo} alt="" className="h-9 w-9 rounded-lg object-cover" />
+            <div className="min-w-0">
+              <div className="brand-wordmark text-[0.62rem] text-foreground">Zentroverse</div>
+              <div className="text-sm font-bold flex items-center gap-1.5 truncate">
+                <Gift className="h-3.5 w-3.5 text-primary shrink-0" />
+                HY Offers
+              </div>
+            </div>
+          </div>
+          <Button variant="outline" size="sm" onClick={handleLogout}>
+            <LogOut className="h-4 w-4" />
+            Logout
+          </Button>
+        </div>
+      </header>
+
+      <main className="max-w-7xl mx-auto px-4 py-8 space-y-8">
+        <section className="space-y-2">
+          <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight">
+            Bulk WhatsApp <span className="gradient-text">referral campaign</span>
+          </h1>
+          <p className="text-muted-foreground max-w-2xl text-sm md:text-base">
+            Upload your dealer Excel, preview recipients, start bulk messaging, then track delivery,
+            link clicks, and form submissions — all on the frontend for now.
+          </p>
+        </section>
+
+        {/* Step cards */}
+        <section className="grid md:grid-cols-3 gap-4">
+          {[
+            { step: "1", title: "Sign in", done: true, desc: "Authenticated session" },
+            {
+              step: "2",
+              title: "Import Excel",
+              done: customers.length > 0,
+              desc: "Customer · Mobile · Dealer · Code · Link",
+            },
+            {
+              step: "3",
+              title: "Bulk + Report",
+              done: customers.some((c) => c.deliveryStatus !== "pending"),
+              desc: "Send messages & track outcomes",
+            },
+          ].map((s) => (
+            <div
+              key={s.step}
+              className={cn(
+                "rounded-2xl border bg-card p-4 shadow-soft",
+                s.done ? "border-primary/30" : "border-border",
+              )}
+            >
+              <div className="flex items-center gap-2 mb-1">
+                <span
+                  className={cn(
+                    "h-7 w-7 rounded-full text-xs font-bold flex items-center justify-center",
+                    s.done ? "bg-gradient-primary text-white" : "bg-muted text-muted-foreground",
+                  )}
+                >
+                  {s.done ? <CheckCircle2 className="h-4 w-4" /> : s.step}
+                </span>
+                <span className="font-semibold">{s.title}</span>
+              </div>
+              <p className="text-xs text-muted-foreground pl-9">{s.desc}</p>
+            </div>
+          ))}
+        </section>
+
+        {/* Import */}
+        <section className="rounded-2xl border border-border bg-card shadow-card p-6 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-bold flex items-center gap-2">
+                <FileSpreadsheet className="h-5 w-5 text-primary" />
+                Step 2 — Upload Excel
+              </h2>
+              <p className="text-sm text-muted-foreground mt-1">
+                Headers: Customer Name, Mobile No, DealerName, ReferralCode, ReferralLink
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <input
+                ref={fileRef}
+                type="file"
+                accept=".xlsx,.xls,.csv"
+                className="hidden"
+                onChange={(e) => onPickFile(e.target.files?.[0] ?? null)}
+              />
+              <Button
+                variant="hero"
+                disabled={importing || sending}
+                onClick={() => fileRef.current?.click()}
+              >
+                <Upload className="h-4 w-4" />
+                {importing ? "Importing…" : "Upload Excel"}
+              </Button>
+              {customers.length > 0 && (
+                <Button variant="outline" disabled={sending} onClick={onClear}>
+                  <Trash2 className="h-4 w-4" />
+                  Clear list
+                </Button>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* Stats + action */}
+        {customers.length > 0 && (
+          <>
+            <section className="grid grid-cols-2 md:grid-cols-5 gap-3">
+              {[
+                { label: "Recipients", value: stats.total },
+                { label: "Delivered", value: stats.delivered },
+                { label: "Failed", value: stats.failed },
+                { label: "Link clicks", value: stats.clicked },
+                { label: "Forms filled", value: stats.submitted },
+              ].map((s) => (
+                <div key={s.label} className="rounded-xl border border-border bg-card p-4 shadow-soft">
+                  <div className="text-2xl font-extrabold text-foreground">{s.value}</div>
+                  <div className="text-xs text-muted-foreground mt-0.5">{s.label}</div>
+                </div>
+              ))}
+            </section>
+
+            <section className="rounded-2xl border border-border bg-card shadow-card p-6 space-y-4">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-lg font-bold flex items-center gap-2">
+                    <MessageSquare className="h-5 w-5 text-primary" />
+                    Start bulk message
+                  </h2>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Sends WhatsApp to every mobile in the list. Provider API will be plugged in later
+                    — currently simulated on the frontend.
+                  </p>
+                </div>
+                <Button
+                  variant="hero"
+                  size="lg"
+                  disabled={sending}
+                  onClick={onBulkSend}
+                  className="shrink-0"
+                >
+                  <Send className="h-4 w-4" />
+                  {sending ? `Sending ${sendProgress.done}/${sendProgress.total}…` : "Start Bulk Message"}
+                </Button>
+              </div>
+              {sending && (
+                <div className="space-y-2">
+                  <Progress value={progressPct} className="h-2" />
+                  <p className="text-xs text-muted-foreground">{progressPct}% complete</p>
+                </div>
+              )}
+            </section>
+
+            <section className="rounded-2xl border border-border bg-card shadow-card overflow-hidden">
+              <div className="px-6 py-4 border-b border-border flex items-center justify-between">
+                <h2 className="font-bold">Imported recipients</h2>
+                <span className="text-xs text-muted-foreground">{customers.length} rows</span>
+              </div>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Customer Name</TableHead>
+                    <TableHead>Mobile No</TableHead>
+                    <TableHead>DealerName</TableHead>
+                    <TableHead>ReferralCode</TableHead>
+                    <TableHead>Referral Link</TableHead>
+                    <TableHead>WhatsApp</TableHead>
+                    <TableHead>Click</TableHead>
+                    <TableHead>Form</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {customers.map((c) => (
+                    <TableRow key={c.id}>
+                      <TableCell className="font-medium">{c.customerName}</TableCell>
+                      <TableCell>{c.mobileNo}</TableCell>
+                      <TableCell>{c.dealerName}</TableCell>
+                      <TableCell>
+                        <code className="text-xs bg-muted px-1.5 py-0.5 rounded">{c.referralCode}</code>
+                      </TableCell>
+                      <TableCell>
+                        <Link
+                          to={publicReferralPath(c.referralCode)}
+                          className="text-primary text-xs inline-flex items-center gap-1 hover:underline"
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {publicReferralPath(c.referralCode)}
+                          <ExternalLink className="h-3 w-3" />
+                        </Link>
+                      </TableCell>
+                      <TableCell>{statusBadge(c.deliveryStatus)}</TableCell>
+                      <TableCell>
+                        {c.linkClicked ? (
+                          <span className="inline-flex items-center gap-1 text-emerald-600 text-xs font-medium">
+                            <MousePointerClick className="h-3.5 w-3.5" /> Yes
+                          </span>
+                        ) : (
+                          <span className="text-xs text-muted-foreground">—</span>
+                        )}
+                      </TableCell>
+                      <TableCell>
+                        {c.formSubmitted ? (
+                          <span className="inline-flex items-center gap-1 text-emerald-600 text-xs font-medium">
+                            <CheckCircle2 className="h-3.5 w-3.5" /> Yes
+                          </span>
+                        ) : (
+                          <span className="text-xs text-muted-foreground">—</span>
+                        )}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </section>
+
+            {/* Report */}
+            <section className="rounded-2xl border border-border bg-card shadow-card p-6 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-lg font-bold">Bulk WhatsApp report</h2>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Tracks delivery, link clicks, and friend form fills. Report API can replace this
+                    stub later.
+                  </p>
+                </div>
+                <Button variant="outline" onClick={onLoadReport} disabled={reportLoading}>
+                  <RefreshCw className={cn("h-4 w-4", reportLoading && "animate-spin")} />
+                  Refresh report
+                </Button>
+              </div>
+
+              {report && (
+                <>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <ReportStat label="Delivered" value={report.summary.delivered} ok />
+                    <ReportStat label="Failed" value={report.summary.failed} bad={report.summary.failed > 0} />
+                    <ReportStat label="Link clicks" value={report.summary.linkClicks} />
+                    <ReportStat label="Friend forms" value={report.summary.friendFills} />
+                  </div>
+                  <p className="text-[11px] text-muted-foreground">
+                    Generated {new Date(report.generatedAt).toLocaleString()}
+                  </p>
+                </>
+              )}
+            </section>
+          </>
+        )}
+      </main>
+    </div>
+  );
+};
+
+function ReportStat({
+  label,
+  value,
+  ok,
+  bad,
+}: {
+  label: string;
+  value: number;
+  ok?: boolean;
+  bad?: boolean;
+}) {
+  return (
+    <div className="rounded-xl bg-muted/50 border border-border p-3">
+      <div
+        className={cn(
+          "text-xl font-extrabold flex items-center gap-1.5",
+          ok && "text-emerald-600",
+          bad && "text-destructive",
+        )}
+      >
+        {bad ? <XCircle className="h-4 w-4" /> : null}
+        {ok ? <CheckCircle2 className="h-4 w-4" /> : null}
+        {value}
+      </div>
+      <div className="text-xs text-muted-foreground">{label}</div>
+    </div>
+  );
+}
+
+export default HyOffersDashboard;

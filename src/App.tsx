@@ -53,6 +53,9 @@ import AboutPage from "./pages/AboutPage.tsx";
 import IndustriesPage from "./pages/IndustriesPage.tsx";
 import ResourcesPage from "./pages/ResourcesPage.tsx";
 import ContactPage from "./pages/ContactPage.tsx";
+import HyOffersLogin from "./pages/hyOffers/HyOffersLogin.tsx";
+import HyOffersDashboard from "./pages/hyOffers/HyOffersDashboard.tsx";
+import ReferralLandingPage from "./pages/hyOffers/ReferralLandingPage.tsx";
 
 const queryClient = new QueryClient();
 
@@ -115,6 +118,9 @@ const AppRoutes = () => {
           <Route path="growth-hub" element={<AdminGrowthHub />} />
         </Route>
         <Route path="/business" element={<BusinessSettings />} />
+        <Route path="/hy_offers/login" element={<HyOffersLogin />} />
+        <Route path="/hy_offers" element={<HyOffersDashboard />} />
+        <Route path="/r/:code" element={<ReferralLandingPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
 
