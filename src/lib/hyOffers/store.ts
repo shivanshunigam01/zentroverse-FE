@@ -143,10 +143,10 @@ export const OFFER_AMOUNTS = {
   friend: FRIEND_OFFER,
 } as const;
 
-/** Normalize messy Excel links like `www.https://zentroverse.com/r/CODE` */
+/** Normalize messy Excel links like `www.https://zentroverse.com/pulsar/CODE` (also accepts legacy `/r/`). */
 export function normalizeReferralLink(raw: string, referralCode: string): string {
   const code = referralCode.trim();
-  if (!raw?.trim()) return `/r/${code}`;
+  if (!raw?.trim()) return `/pulsar/${code}`;
 
   let cleaned = raw.trim();
   cleaned = cleaned.replace(/^www\./i, "");
@@ -156,17 +156,17 @@ export function normalizeReferralLink(raw: string, referralCode: string): string
 
   try {
     const url = new URL(cleaned);
-    const pathMatch = url.pathname.match(/\/r\/([^/]+)/i);
+    const pathMatch = url.pathname.match(/\/(?:pulsar|r)\/([^/]+)/i);
     if (pathMatch?.[1]) {
-      return `/r/${pathMatch[1]}`;
+      return `/pulsar/${pathMatch[1]}`;
     }
   } catch {
     /* fall through */
   }
 
-  return `/r/${code}`;
+  return `/pulsar/${code}`;
 }
 
 export function publicReferralPath(referralCode: string): string {
-  return `/r/${referralCode.trim()}`;
+  return `/pulsar/${referralCode.trim()}`;
 }

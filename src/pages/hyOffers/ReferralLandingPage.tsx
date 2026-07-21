@@ -38,8 +38,8 @@ const ReferralLandingPage = () => {
   }, [code]);
 
   const shareUrl = useMemo(() => {
-    if (typeof window === "undefined") return `/r/${code}`;
-    return `${window.location.origin}/r/${code}`;
+    if (typeof window === "undefined") return `/pulsar/${code}`;
+    return `${window.location.origin}/pulsar/${code}`;
   }, [code]);
 
   const onShare = async () => {

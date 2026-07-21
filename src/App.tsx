@@ -120,7 +120,7 @@ const AppRoutes = () => {
         <Route path="/business" element={<BusinessSettings />} />
         <Route path="/hy_offers/login" element={<HyOffersLogin />} />
         <Route path="/hy_offers" element={<HyOffersDashboard />} />
-        <Route path="/r/:code" element={<ReferralLandingPage />} />
+        <Route path="/pulsar/:code" element={<ReferralLandingPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
 
