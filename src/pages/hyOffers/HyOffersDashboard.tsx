@@ -251,7 +251,7 @@ const HyOffersDashboard = () => {
             <div>
               <h2 className="text-lg font-bold">All Pulsar referral links</h2>
               <p className="text-sm text-muted-foreground mt-1">
-                3 dealer branches · ₹{OFFER_AMOUNTS.friend} each · share publicly after login
+                3 dealer branches · ₹{OFFER_AMOUNTS.friend} voucher each · share publicly after login
               </p>
             </div>
             <div className="flex flex-wrap gap-2 text-[11px] font-semibold">
@@ -265,6 +265,11 @@ const HyOffersDashboard = () => {
                 </span>
               ))}
             </div>
+          </div>
+
+          <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950 leading-snug">
+            <strong>Note:</strong> The ₹{OFFER_AMOUNTS.friend} amount / voucher is claimed only after
+            the user purchases a Bajaj vehicle from the respective dealer branch (BR / TR / HY).
           </div>
 
           <div className="space-y-6">

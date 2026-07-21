@@ -26,6 +26,11 @@ import type { HyOfferCustomer, ReferralSubmission } from "@/lib/hyOffers/types";
 const HERO = "/images/pulsar/hero.jpg";
 const BAJAJ_LOGO = "/images/pulsar/bajaj-logo.png";
 const DETAIL = "/images/pulsar/detail.jpg";
+const GROUP = "/images/pulsar/group.jpg";
+
+/** Bajaj corporate blue */
+const BAJAJ_BLUE = "#0054A6";
+const BAJAJ_BLUE_DARK = "#003d7a";
 
 const ReferralLandingPage = () => {
   const { branch: branchParam = "", code = "" } = useParams<{ branch?: string; code: string }>();
@@ -38,7 +43,6 @@ const ReferralLandingPage = () => {
   const [success, setSuccess] = useState<ReferralSubmission | null>(null);
 
   const resolvedCode = useMemo(() => {
-    // Support both /pulsar/:branch/:code and legacy /pulsar/:code
     if (code) return code;
     return branchParam;
   }, [branchParam, code]);
@@ -130,19 +134,19 @@ const ReferralLandingPage = () => {
 
   if (!customer) {
     return (
-      <main className="min-h-screen bg-[#0a0a0c] text-white flex items-center justify-center px-4">
-        <div className="max-w-md w-full rounded-2xl border border-white/10 bg-white/5 p-8 text-center space-y-3 backdrop-blur">
+      <main className="min-h-screen bg-gradient-to-b from-sky-50 via-white to-blue-50 flex items-center justify-center px-4">
+        <div className="max-w-md w-full rounded-2xl border border-blue-100 bg-white p-8 text-center space-y-3 shadow-card">
           <img
             src={BAJAJ_LOGO}
             alt="Bajaj"
-            className="h-16 w-16 mx-auto rounded-2xl object-contain bg-white p-2 shadow-lg"
+            className="h-16 w-16 mx-auto rounded-2xl object-contain bg-white p-2 border border-blue-100"
           />
-          <h1 className="text-xl font-extrabold">Referral not found</h1>
-          <p className="text-sm text-white/60">
-            Code <code className="bg-white/10 px-1.5 py-0.5 rounded text-xs">{resolvedCode || "—"}</code>{" "}
+          <h1 className="text-xl font-extrabold text-slate-900">Referral not found</h1>
+          <p className="text-sm text-slate-500">
+            Code <code className="bg-slate-100 px-1.5 py-0.5 rounded text-xs">{resolvedCode || "—"}</code>{" "}
             is not in this campaign.
           </p>
-          <Button asChild variant="outline" className="border-white/20 bg-transparent text-white hover:bg-white/10">
+          <Button asChild variant="outline">
             <Link to="/hy_offers/login">Go to HY Offers</Link>
           </Button>
         </div>
@@ -151,7 +155,7 @@ const ReferralLandingPage = () => {
   }
 
   return (
-    <main className="min-h-screen bg-[#07070a] text-white overflow-x-hidden">
+    <main className="min-h-screen bg-gradient-to-b from-sky-50 via-white to-blue-50 text-slate-900 overflow-x-hidden">
       <PrizeCelebration
         open={!!success}
         submission={success}
@@ -159,36 +163,39 @@ const ReferralLandingPage = () => {
         onClose={() => setSuccess(null)}
       />
 
-      {/* Full-bleed hero */}
-      <section className="relative min-h-[72vh] sm:min-h-[78vh] flex flex-col">
+      {/* Light hero */}
+      <section className="relative min-h-[68vh] sm:min-h-[74vh] flex flex-col">
         <img
           src={HERO}
-          alt="Bajaj Pulsar motorcycle"
-          className="absolute inset-0 h-full w-full object-cover object-[60%_center]"
+          alt="Bajaj Pulsar motorcycles"
+          className="absolute inset-0 h-full w-full object-cover object-[55%_center]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/45 to-[#07070a]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/75 via-white/45 to-sky-50" />
         <div
-          className="absolute inset-0 opacity-40"
+          className="absolute inset-0"
           style={{
-            background: `radial-gradient(ellipse at 70% 30%, ${branchInfo.accent}55, transparent 50%)`,
+            background: `radial-gradient(ellipse at 80% 20%, ${BAJAJ_BLUE}22, transparent 50%)`,
           }}
         />
 
         <header className="relative z-10 flex items-center justify-between gap-3 px-4 sm:px-6 pt-5 max-w-5xl mx-auto w-full">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-xl bg-white p-1.5 shadow-lg ring-1 ring-white/40 shrink-0 flex items-center justify-center">
+            <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-xl bg-white p-1.5 shadow-soft border border-blue-100 shrink-0 flex items-center justify-center">
               <img src={BAJAJ_LOGO} alt="Bajaj" className="h-full w-full object-contain" />
             </div>
             <div className="min-w-0">
-              <div className="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-white/70 font-semibold">
+              <div
+                className="text-[10px] sm:text-xs uppercase tracking-[0.22em] font-semibold"
+                style={{ color: BAJAJ_BLUE }}
+              >
                 Bajaj Pulsar
               </div>
-              <div className="text-sm sm:text-base font-bold truncate">Referral Reward</div>
+              <div className="text-sm sm:text-base font-bold truncate text-slate-900">Referral Reward</div>
             </div>
           </div>
           <div
-            className="shrink-0 rounded-full px-3 py-1.5 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white border border-white/20"
-            style={{ background: `${branchInfo.accent}cc` }}
+            className="shrink-0 rounded-full px-3 py-1.5 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white shadow-soft"
+            style={{ background: BAJAJ_BLUE }}
           >
             {branchInfo.shortLabel}
           </div>
@@ -201,27 +208,36 @@ const ReferralLandingPage = () => {
             transition={{ duration: 0.55 }}
             className="max-w-xl space-y-4"
           >
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider backdrop-blur">
-              <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-blue-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider shadow-soft text-slate-700">
+              <Sparkles className="h-3.5 w-3.5" style={{ color: BAJAJ_BLUE }} />
               Limited dealer offer
             </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.1]">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.1] text-slate-900">
               Unlock ₹{OFFER_AMOUNTS.friend}
-              <span className="block text-white/90">Pulsar cash reward</span>
+              <span className="block" style={{ color: BAJAJ_BLUE }}>
+                Pulsar cash reward
+              </span>
             </h1>
-            <p className="text-sm sm:text-base text-white/75 max-w-md leading-relaxed">
-              Invited by <strong className="text-white">{customer.customerName}</strong> via{" "}
-              <strong className="text-white">{branchInfo.name}</strong>. Submit the form & both of you
-              get ₹{OFFER_AMOUNTS.friend}.
+            <p className="text-sm sm:text-base text-slate-600 max-w-md leading-relaxed">
+              Invited by <strong className="text-slate-900">{customer.customerName}</strong> via{" "}
+              <strong className="text-slate-900">{branchInfo.name}</strong>. Register for a ₹
+              {OFFER_AMOUNTS.friend} voucher — redeemable after vehicle purchase.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
-              <span className="rounded-lg bg-white text-[#07070a] px-3 py-1.5 text-sm font-extrabold">
-                ₹{OFFER_AMOUNTS.friend} each
+              <span
+                className="rounded-lg px-3 py-1.5 text-sm font-extrabold text-white shadow-soft"
+                style={{ background: BAJAJ_BLUE }}
+              >
+                ₹{OFFER_AMOUNTS.friend} voucher
               </span>
-              <span className="rounded-lg bg-white/10 border border-white/15 px-3 py-1.5 text-sm font-medium text-white/90 inline-flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5" />
+              <span className="rounded-lg bg-white border border-blue-100 px-3 py-1.5 text-sm font-medium text-slate-700 inline-flex items-center gap-1.5 shadow-soft">
+                <MapPin className="h-3.5 w-3.5" style={{ color: BAJAJ_BLUE }} />
                 {branchInfo.name}
               </span>
+            </div>
+            <div className="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs sm:text-sm text-amber-950 leading-snug shadow-soft">
+              <strong className="font-bold">Important:</strong> This ₹{OFFER_AMOUNTS.friend} amount /
+              voucher will be claimed only after the user purchases a Bajaj vehicle from the dealer.
             </div>
           </motion.div>
         </div>
@@ -229,9 +245,8 @@ const ReferralLandingPage = () => {
 
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 -mt-6 sm:-mt-8 pb-16 space-y-5 sm:space-y-6">
         <div className="grid lg:grid-cols-2 gap-5 sm:gap-6">
-          {/* Referrer card */}
           <motion.section
-            className="rounded-2xl border border-white/10 bg-[#121218]/95 backdrop-blur-xl p-5 sm:p-6 space-y-4 shadow-2xl"
+            className="rounded-2xl border border-blue-100 bg-white p-5 sm:p-6 space-y-4 shadow-card"
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
@@ -240,30 +255,32 @@ const ReferralLandingPage = () => {
               <img
                 src={DETAIL}
                 alt=""
-                className="h-20 w-28 sm:h-24 sm:w-32 rounded-xl object-cover shrink-0 border border-white/10"
+                className="h-20 w-28 sm:h-24 sm:w-32 rounded-xl object-cover shrink-0 border border-blue-100"
               />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <div className="h-8 w-8 rounded-lg bg-white p-1 shrink-0 flex items-center justify-center">
+                  <div className="h-8 w-8 rounded-lg bg-white p-1 shrink-0 flex items-center justify-center border border-blue-100">
                     <img src={BAJAJ_LOGO} alt="" className="h-full w-full object-contain" />
                   </div>
-                  <div className="text-[11px] uppercase tracking-wider text-white/50 font-semibold">
+                  <div className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
                     Your invite
                   </div>
                 </div>
-                <h2 className="text-lg sm:text-xl font-extrabold truncate">{customer.customerName}</h2>
-                <p className="text-xs text-white/55 mt-0.5">{branchInfo.cityHint}</p>
+                <h2 className="text-lg sm:text-xl font-extrabold truncate text-slate-900">
+                  {customer.customerName}
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5">{branchInfo.cityHint}</p>
               </div>
             </div>
 
-            <div className="rounded-xl bg-black/40 border border-white/8 p-3.5 space-y-2.5">
+            <div className="rounded-xl bg-sky-50/80 border border-blue-100 p-3.5 space-y-2.5">
               <InfoRow icon={<User className="h-4 w-4" />} label="Name" value={customer.customerName} />
-              <InfoRow icon={<span className="text-[10px] font-bold">IN</span>} label="Mobile" value={customer.mobileNo} />
               <InfoRow
-                icon={<MapPin className="h-4 w-4" />}
-                label="Dealer"
-                value={customer.dealerName}
+                icon={<span className="text-[10px] font-bold">IN</span>}
+                label="Mobile"
+                value={customer.mobileNo}
               />
+              <InfoRow icon={<MapPin className="h-4 w-4" />} label="Dealer" value={customer.dealerName} />
               <InfoRow
                 icon={<ShieldCheck className="h-4 w-4" />}
                 label="Promo"
@@ -273,51 +290,58 @@ const ReferralLandingPage = () => {
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <PrizeTile label="You get" amount={OFFER_AMOUNTS.friend} accent={branchInfo.accent} />
-              <PrizeTile label="Friend gets" amount={OFFER_AMOUNTS.referrer} accent="#f59e0b" />
+              <PrizeTile label="You get" amount={OFFER_AMOUNTS.friend} />
+              <PrizeTile label="Friend gets" amount={OFFER_AMOUNTS.referrer} soft />
             </div>
 
             <div className="flex gap-2">
               <Button
-                className="flex-1 text-white border-0"
-                style={{ background: branchInfo.accent }}
+                className="flex-1 text-white border-0 hover:opacity-95"
+                style={{ background: BAJAJ_BLUE }}
                 onClick={onShare}
               >
                 <Share2 className="h-4 w-4" />
                 Share
               </Button>
-              <Button
-                variant="outline"
-                className="flex-1 border-white/20 bg-transparent text-white hover:bg-white/10"
-                onClick={onCopyLink}
-              >
+              <Button variant="outline" className="flex-1 border-blue-200" onClick={onCopyLink}>
                 <Copy className="h-4 w-4" />
                 Copy
               </Button>
             </div>
-            <p className="text-[10px] sm:text-[11px] text-white/40 break-all leading-relaxed">{shareUrl}</p>
+            <p className="text-[10px] sm:text-[11px] text-slate-400 break-all leading-relaxed">{shareUrl}</p>
           </motion.section>
 
-          {/* Claim form */}
           <motion.section
             id="claim"
-            className="rounded-2xl border border-white/10 bg-white text-[#0a0a0c] p-5 sm:p-6 space-y-4 shadow-2xl"
+            className="rounded-2xl border border-blue-100 bg-white p-5 sm:p-6 space-y-4 shadow-card"
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.18 }}
           >
             <div>
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-red-600">
+              <div
+                className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider"
+                style={{ color: BAJAJ_BLUE }}
+              >
                 <Gift className="h-3.5 w-3.5" />
                 Claim ₹{OFFER_AMOUNTS.friend}
               </div>
-              <h2 className="text-xl sm:text-2xl font-extrabold mt-1 tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-extrabold mt-1 tracking-tight text-slate-900">
                 Friend claim form
               </h2>
               <p className="text-sm text-slate-500 mt-1">
-                Apply promo <strong className="text-slate-800">{customer.referralCode}</strong> and unlock
-                your reward. Saved locally for now.
+                Apply promo <strong className="text-slate-800">{customer.referralCode}</strong> to register
+                for the reward. The voucher is redeemed only after vehicle purchase.
               </p>
+            </div>
+
+            <div className="rounded-xl border border-blue-200 bg-sky-50 px-3.5 py-2.5 text-xs text-slate-700 leading-snug flex gap-2">
+              <ShieldCheck className="h-4 w-4 shrink-0 mt-0.5" style={{ color: BAJAJ_BLUE }} />
+              <span>
+                <strong style={{ color: BAJAJ_BLUE }}>Voucher condition:</strong> ₹
+                {OFFER_AMOUNTS.friend} will be claimed / credited once the customer purchases a
+                vehicle from <strong>{branchInfo.name}</strong>.
+              </span>
             </div>
 
             <form onSubmit={onSubmit} className="space-y-3.5">
@@ -331,7 +355,7 @@ const ReferralLandingPage = () => {
                   value={friendName}
                   onChange={(e) => setFriendName(e.target.value)}
                   placeholder="Full name"
-                  className="h-11 border-slate-200"
+                  className="h-11 border-blue-100 focus-visible:ring-[#0054A6]/30"
                 />
               </div>
               <div className="space-y-1.5">
@@ -345,7 +369,7 @@ const ReferralLandingPage = () => {
                   value={friendMobile}
                   onChange={(e) => setFriendMobile(e.target.value)}
                   placeholder="10-digit mobile"
-                  className="h-11 border-slate-200"
+                  className="h-11 border-blue-100 focus-visible:ring-[#0054A6]/30"
                 />
               </div>
               <div className="space-y-1.5">
@@ -358,14 +382,14 @@ const ReferralLandingPage = () => {
                   value={friendEmail}
                   onChange={(e) => setFriendEmail(e.target.value)}
                   placeholder="you@email.com"
-                  className="h-11 border-slate-200"
+                  className="h-11 border-blue-100 focus-visible:ring-[#0054A6]/30"
                 />
               </div>
               <Button
                 type="submit"
                 size="lg"
-                className="w-full h-12 text-base font-bold text-white border-0"
-                style={{ background: branchInfo.accent }}
+                className="w-full h-12 text-base font-bold text-white border-0 hover:opacity-95"
+                style={{ background: `linear-gradient(135deg, ${BAJAJ_BLUE}, ${BAJAJ_BLUE_DARK})` }}
                 disabled={submitting}
               >
                 <Gift className="h-4 w-4" />
@@ -376,27 +400,46 @@ const ReferralLandingPage = () => {
         </div>
 
         {submissions.length > 0 && (
-          <section className="rounded-2xl border border-white/10 bg-[#121218] p-5 space-y-3">
-            <h3 className="text-sm font-bold text-white/90">Friends who claimed this offer</h3>
+          <section className="rounded-2xl border border-blue-100 bg-white p-5 space-y-3 shadow-soft">
+            <h3 className="text-sm font-bold text-slate-800">Friends who claimed this offer</h3>
             <ul className="space-y-2">
               {submissions.map((s) => (
                 <li
                   key={s.id}
-                  className="flex items-center justify-between gap-2 text-sm rounded-xl bg-white/5 border border-white/8 px-3 py-2.5"
+                  className="flex items-center justify-between gap-2 text-sm rounded-xl bg-sky-50 border border-blue-100 px-3 py-2.5"
                 >
                   <div>
-                    <div className="font-medium text-white">{s.friendName}</div>
-                    <div className="text-xs text-white/45">{s.friendMobile}</div>
+                    <div className="font-medium text-slate-900">{s.friendName}</div>
+                    <div className="text-xs text-slate-500">{s.friendMobile}</div>
                   </div>
-                  <div className="text-xs font-bold text-amber-300">₹{s.friendOffer}</div>
+                  <div className="text-xs font-bold" style={{ color: BAJAJ_BLUE }}>
+                    ₹{s.friendOffer}
+                  </div>
                 </li>
               ))}
             </ul>
           </section>
         )}
 
-        <footer className="text-center text-[11px] text-white/35 pt-2 pb-4 space-y-1">
-          <p>Authorized Bajaj dealer campaign · {branchInfo.name} ({branch})</p>
+        <section className="rounded-2xl overflow-hidden border border-blue-100 bg-white shadow-soft">
+          <img
+            src={GROUP}
+            alt="Bajaj Pulsar bikes at the dealership"
+            className="w-full h-40 sm:h-52 md:h-64 object-cover object-center"
+          />
+          <div className="px-4 py-3 flex items-center gap-2 border-t border-blue-100">
+            <img src={BAJAJ_LOGO} alt="" className="h-7 w-7 object-contain" />
+            <p className="text-xs sm:text-sm text-slate-600">
+              <strong className="text-slate-900">Bajaj Pulsar range</strong> — visit{" "}
+              {branchInfo.name} to purchase & claim your ₹{OFFER_AMOUNTS.friend} voucher.
+            </p>
+          </div>
+        </section>
+
+        <footer className="text-center text-[11px] text-slate-400 pt-2 pb-4 space-y-1">
+          <p>
+            Authorized Bajaj dealer campaign · {branchInfo.name} ({branch})
+          </p>
           <p>Powered by Zentroverse</p>
         </footer>
       </div>
@@ -417,24 +460,34 @@ function InfoRow({
 }) {
   return (
     <div className="flex items-center gap-2 text-sm">
-      <span className="h-7 w-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white/70 shrink-0">
+      <span
+        className="h-7 w-7 rounded-lg bg-white border border-blue-100 flex items-center justify-center shrink-0"
+        style={{ color: BAJAJ_BLUE }}
+      >
         {icon}
       </span>
-      <span className="text-white/45 w-[4.5rem] shrink-0 text-xs">{label}</span>
-      <span className={`font-semibold text-white truncate ${mono ? "font-mono text-xs tracking-wide" : ""}`}>
+      <span className="text-slate-400 w-[4.5rem] shrink-0 text-xs">{label}</span>
+      <span
+        className={`font-semibold text-slate-900 truncate ${mono ? "font-mono text-xs tracking-wide" : ""}`}
+      >
         {value}
       </span>
     </div>
   );
 }
 
-function PrizeTile({ label, amount, accent }: { label: string; amount: number; accent: string }) {
+function PrizeTile({ label, amount, soft }: { label: string; amount: number; soft?: boolean }) {
   return (
-    <div className="rounded-xl border border-white/10 p-3 text-center" style={{ background: `${accent}22` }}>
-      <div className="text-[10px] uppercase tracking-wider text-white/55">{label}</div>
-      <div className="text-xl font-extrabold" style={{ color: accent === "#f59e0b" ? "#fbbf24" : "#fff" }}>
-        ₹{amount}
+    <div
+      className={`rounded-xl border p-3 text-center ${
+        soft ? "border-blue-100 bg-sky-50" : "border-transparent text-white"
+      }`}
+      style={soft ? undefined : { background: `linear-gradient(135deg, ${BAJAJ_BLUE}, ${BAJAJ_BLUE_DARK})` }}
+    >
+      <div className={`text-[10px] uppercase tracking-wider ${soft ? "text-slate-500" : "text-white/80"}`}>
+        {label}
       </div>
+      <div className={`text-xl font-extrabold ${soft ? "text-slate-900" : "text-white"}`}>₹{amount}</div>
     </div>
   );
 }
