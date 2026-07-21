@@ -1,11 +1,12 @@
 import { DEMO_REFERRAL_CUSTOMERS } from "./demoSeed";
+import { branchFromReferralCode, parseBranchCode, type BranchCode } from "./branches";
 import type { BulkCampaignMeta, HyOfferCustomer, ReferralSubmission } from "./types";
 
 const CUSTOMERS_KEY = "zv_hy_offers_customers";
 const SUBMISSIONS_KEY = "zv_hy_offers_submissions";
 const CAMPAIGN_KEY = "zv_hy_offers_campaign";
 
-const REFERRER_OFFER = 1000;
+const REFERRER_OFFER = 500;
 const FRIEND_OFFER = 500;
 
 function uid(prefix: string) {
@@ -143,30 +144,54 @@ export const OFFER_AMOUNTS = {
   friend: FRIEND_OFFER,
 } as const;
 
-/** Normalize messy Excel links like `www.https://zentroverse.com/pulsar/CODE` (also accepts legacy `/r/`). */
-export function normalizeReferralLink(raw: string, referralCode: string): string {
+/** Normalize Excel / pasted links to `/pulsar/BR|TR|HY/CODE`. */
+export function normalizeReferralLink(
+  raw: string,
+  referralCode: string,
+  branchHint?: BranchCode | null,
+): string {
   const code = referralCode.trim();
-  if (!raw?.trim()) return `/pulsar/${code}`;
+  const branch =
+    branchHint ||
+    branchFromReferralCode(code) ||
+    (() => {
+      try {
+        const cleaned = raw.trim().replace(/^www\./i, "");
+        const withProto = /^https?:\/\//i.test(cleaned) ? cleaned : `https://${cleaned}`;
+        const url = new URL(withProto);
+        const m = url.pathname.match(/\/pulsar\/(BR|TR|HY)\//i);
+        return parseBranchCode(m?.[1]);
+      } catch {
+        return null;
+      }
+    })() ||
+    "BR";
 
-  let cleaned = raw.trim();
-  cleaned = cleaned.replace(/^www\./i, "");
-  if (!/^https?:\/\//i.test(cleaned)) {
-    cleaned = `https://${cleaned}`;
-  }
+  if (!raw?.trim()) return `/pulsar/${branch}/${code}`;
+
+  let cleaned = raw.trim().replace(/^www\./i, "");
+  if (!/^https?:\/\//i.test(cleaned)) cleaned = `https://${cleaned}`;
 
   try {
     const url = new URL(cleaned);
-    const pathMatch = url.pathname.match(/\/(?:pulsar|r)\/([^/]+)/i);
-    if (pathMatch?.[1]) {
-      return `/pulsar/${pathMatch[1]}`;
+    const withBranch = url.pathname.match(/\/(?:pulsar|r)\/(BR|TR|HY)\/([^/]+)/i);
+    if (withBranch?.[1] && withBranch?.[2]) {
+      return `/pulsar/${withBranch[1].toUpperCase()}/${withBranch[2]}`;
+    }
+    const legacy = url.pathname.match(/\/(?:pulsar|r)\/([^/]+)/i);
+    if (legacy?.[1]) {
+      const extracted = legacy[1];
+      const b = branchFromReferralCode(extracted) || branch;
+      return `/pulsar/${b}/${extracted}`;
     }
   } catch {
     /* fall through */
   }
 
-  return `/pulsar/${code}`;
+  return `/pulsar/${branch}/${code}`;
 }
 
-export function publicReferralPath(referralCode: string): string {
-  return `/pulsar/${referralCode.trim()}`;
+export function publicReferralPath(referralCode: string, branch?: BranchCode | null): string {
+  const b = branch || branchFromReferralCode(referralCode) || "BR";
+  return `/pulsar/${b}/${referralCode.trim()}`;
 }

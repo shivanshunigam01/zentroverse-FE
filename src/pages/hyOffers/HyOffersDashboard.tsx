@@ -33,10 +33,12 @@ import { parseHyOffersExcel } from "@/lib/hyOffers/parseExcel";
 import {
   clearCustomers,
   getCustomers,
+  OFFER_AMOUNTS,
   publicReferralPath,
   setCustomers,
 } from "@/lib/hyOffers/store";
 import { DEMO_REFERRAL_CUSTOMERS } from "@/lib/hyOffers/demoSeed";
+import { BRANCH_ORDER, BRANCHES, branchFromReferralCode } from "@/lib/hyOffers/branches";
 import type { HyOfferCustomer } from "@/lib/hyOffers/types";
 import { sendBulkWhatsApp } from "@/lib/hyOffers/whatsappApi";
 import { fetchBulkWhatsAppReport, type HyOffersReport } from "@/lib/hyOffers/reportApi";
@@ -174,11 +176,14 @@ const HyOffersDashboard = () => {
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <img src={logo} alt="" className="h-9 w-9 rounded-lg object-cover" />
+            <div className="h-9 w-9 rounded-lg bg-white border border-border p-1 flex items-center justify-center shrink-0">
+              <img src="/images/pulsar/bajaj-logo.png" alt="Bajaj" className="h-full w-full object-contain" />
+            </div>
             <div className="min-w-0">
               <div className="brand-wordmark text-[0.62rem] text-foreground">Zentroverse</div>
               <div className="text-sm font-bold flex items-center gap-1.5 truncate">
                 <Gift className="h-3.5 w-3.5 text-primary shrink-0" />
-                HY Offers
+                HY Offers · Pulsar
               </div>
             </div>
           </div>
@@ -240,62 +245,103 @@ const HyOffersDashboard = () => {
           ))}
         </section>
 
-        {/* Ready-to-share demo referral links */}
-        <section className="rounded-2xl border border-primary/25 bg-card shadow-card p-6 space-y-4">
-          <div>
-            <h2 className="text-lg font-bold">Shareable referral links</h2>
-            <p className="text-sm text-muted-foreground mt-1">
-              Copy &amp; send these public links to users. They open the prize page for that person —
-              no Excel import needed for these demo codes.
-            </p>
-          </div>
-          <ul className="space-y-2">
-            {DEMO_REFERRAL_CUSTOMERS.map((c) => {
-              const path = publicReferralPath(c.referralCode);
-              const full =
-                typeof window !== "undefined" ? `${window.location.origin}${path}` : path;
-              return (
-                <li
-                  key={c.referralCode}
-                  className="flex flex-col sm:flex-row sm:items-center gap-2 rounded-xl border border-border bg-muted/40 px-3 py-2.5"
+        {/* Ready-to-share referral links — 3 branches */}
+        <section className="rounded-2xl border border-primary/25 bg-card shadow-card p-5 sm:p-6 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <h2 className="text-lg font-bold">All Pulsar referral links</h2>
+              <p className="text-sm text-muted-foreground mt-1">
+                3 dealer branches · ₹{OFFER_AMOUNTS.friend} each · share publicly after login
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2 text-[11px] font-semibold">
+              {BRANCH_ORDER.map((b) => (
+                <span
+                  key={b}
+                  className="rounded-full px-2.5 py-1 text-white"
+                  style={{ background: BRANCHES[b].accent }}
                 >
-                  <div className="min-w-0 flex-1">
-                    <div className="text-sm font-semibold truncate">
-                      {c.customerName}{" "}
-                      <span className="text-muted-foreground font-normal">· {c.dealerName}</span>
+                  {b} · {BRANCHES[b].name}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-6">
+            {BRANCH_ORDER.map((branch) => {
+              const rows = DEMO_REFERRAL_CUSTOMERS.filter(
+                (c) => branchFromReferralCode(c.referralCode) === branch,
+              );
+              const info = BRANCHES[branch];
+              return (
+                <div key={branch} className="space-y-2.5">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="h-8 w-8 rounded-lg text-white text-xs font-extrabold flex items-center justify-center"
+                      style={{ background: info.accent }}
+                    >
+                      {branch}
+                    </span>
+                    <div>
+                      <div className="font-bold text-sm">{info.name}</div>
+                      <div className="text-[11px] text-muted-foreground">
+                        {rows.length} referral links · /pulsar/{branch}/…
+                      </div>
                     </div>
-                    <a
-                      href={path}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-xs text-primary hover:underline break-all"
-                    >
-                      {full}
-                    </a>
                   </div>
-                  <div className="flex gap-2 shrink-0">
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => {
-                        void navigator.clipboard.writeText(full);
-                        toast({ title: "Copied", description: full });
-                      }}
-                    >
-                      <Copy className="h-3.5 w-3.5" />
-                      Copy
-                    </Button>
-                    <Button size="sm" variant="secondary" asChild>
-                      <Link to={path} target="_blank">
-                        <ExternalLink className="h-3.5 w-3.5" />
-                        Open
-                      </Link>
-                    </Button>
-                  </div>
-                </li>
+                  <ul className="space-y-2">
+                    {rows.map((c) => {
+                      const path = publicReferralPath(c.referralCode, branch);
+                      const full =
+                        typeof window !== "undefined" ? `${window.location.origin}${path}` : path;
+                      return (
+                        <li
+                          key={c.referralCode}
+                          className="flex flex-col sm:flex-row sm:items-center gap-2 rounded-xl border border-border bg-muted/40 px-3 py-2.5"
+                        >
+                          <div className="min-w-0 flex-1">
+                            <div className="text-sm font-semibold truncate">
+                              {c.customerName}{" "}
+                              <code className="text-[10px] font-normal text-muted-foreground ml-1">
+                                {c.referralCode}
+                              </code>
+                            </div>
+                            <a
+                              href={path}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="text-xs text-primary hover:underline break-all"
+                            >
+                              {full}
+                            </a>
+                          </div>
+                          <div className="flex gap-2 shrink-0">
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => {
+                                void navigator.clipboard.writeText(full);
+                                toast({ title: "Copied", description: full });
+                              }}
+                            >
+                              <Copy className="h-3.5 w-3.5" />
+                              Copy
+                            </Button>
+                            <Button size="sm" variant="secondary" asChild>
+                              <Link to={path} target="_blank">
+                                <ExternalLink className="h-3.5 w-3.5" />
+                                Open
+                              </Link>
+                            </Button>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
               );
             })}
-          </ul>
+          </div>
         </section>
 
         {/* Import */}
