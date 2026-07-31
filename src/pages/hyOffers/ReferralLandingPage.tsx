@@ -16,6 +16,7 @@ import {
 import {
   OFFER_AMOUNTS,
   addReferralSubmission,
+  getCustomerByCode,
   getSubmissionsForCode,
   markLinkClicked,
   publicReferralPath,
@@ -35,6 +36,7 @@ const BAJAJ_BLUE_DARK = "#003d7a";
 const ReferralLandingPage = () => {
   const { branch: branchParam = "", code = "" } = useParams<{ branch?: string; code: string }>();
   const [customer, setCustomer] = useState<HyOfferCustomer | undefined>();
+  const [loadingCustomer, setLoadingCustomer] = useState(true);
   const [submissions, setSubmissions] = useState<ReferralSubmission[]>([]);
   const [friendName, setFriendName] = useState("");
   const [friendMobile, setFriendMobile] = useState("");
@@ -57,6 +59,8 @@ const ReferralLandingPage = () => {
 
   useEffect(() => {
     let cancelled = false;
+    setLoadingCustomer(true);
+    setCustomer(undefined);
     void (async () => {
       const c = await resolveCustomerByCode(resolvedCode);
       if (cancelled) return;
@@ -68,6 +72,7 @@ const ReferralLandingPage = () => {
         setCustomer(refreshed);
         setSubmissions(getSubmissionsForCode(c.referralCode));
       }
+      setLoadingCustomer(false);
     })();
     return () => {
       cancelled = true;
@@ -140,6 +145,14 @@ const ReferralLandingPage = () => {
       setSubmitting(false);
     }
   };
+
+  if (loadingCustomer) {
+    return (
+      <main className="min-h-screen bg-gradient-to-b from-sky-50 via-white to-blue-50 flex items-center justify-center px-4">
+        <div className="text-sm text-slate-500">Loading referral…</div>
+      </main>
+    );
+  }
 
   if (!customer) {
     return (
