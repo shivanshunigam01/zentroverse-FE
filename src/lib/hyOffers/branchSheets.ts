@@ -6,7 +6,9 @@ export type BranchSheetSource = {
   branch: BranchCode;
   /** Bundled JSON under /hy-offers-data (pre-parsed from Excel) */
   jsonUrl: string;
-  /** Original Excel filename for display */
+  /** Excel file for download */
+  excelUrl: string;
+  /** Download / display filename */
   excelLabel: string;
   /** Expected row count from source sheets */
   expectedCount: number;
@@ -17,18 +19,21 @@ export const BRANCH_SHEET_SOURCES: BranchSheetSource[] = [
   {
     branch: "BR",
     jsonUrl: "/hy-offers-data/brite-bajaj.json",
+    excelUrl: "/hy-offers-data/brite-bajaj.xlsx",
     excelLabel: "Brite bajaj.xlsx",
     expectedCount: 7038,
   },
   {
     branch: "TR",
     jsonUrl: "/hy-offers-data/tirhut-bajaj.json",
+    excelUrl: "/hy-offers-data/tirhut-bajaj.xlsx",
     excelLabel: "Tirhut bajaj.xlsx",
     expectedCount: 2087,
   },
   {
     branch: "HY",
     jsonUrl: "/hy-offers-data/hy-bajaj.json",
+    excelUrl: "/hy-offers-data/hy-bajaj.xlsx",
     excelLabel: "HY_bajaj.xlsx",
     expectedCount: 1208,
   },
@@ -93,4 +98,17 @@ export async function loadBundledBranchSheets(): Promise<LoadBranchSheetsResult>
   );
 
   return { customers, perBranch, errors };
+}
+
+/** Trigger browser download for a branch Excel file. */
+export function downloadBranchSheet(branch: BranchCode) {
+  const src = BRANCH_SHEET_SOURCES.find((s) => s.branch === branch);
+  if (!src) return;
+  const a = document.createElement("a");
+  a.href = src.excelUrl;
+  a.download = src.excelLabel;
+  a.rel = "noopener";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
 }

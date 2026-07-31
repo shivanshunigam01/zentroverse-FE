@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import {
   CheckCircle2,
   Copy,
+  Download,
   ExternalLink,
   FileSpreadsheet,
   Gift,
@@ -32,6 +33,7 @@ import { hyOffersLogout, isHyOffersAuthed } from "@/lib/hyOffers/auth";
 import { mergeCustomers, parseHyOffersExcel } from "@/lib/hyOffers/parseExcel";
 import {
   BRANCH_SHEET_SOURCES,
+  downloadBranchSheet,
   loadBundledBranchSheets,
 } from "@/lib/hyOffers/branchSheets";
 import {
@@ -41,8 +43,7 @@ import {
   publicReferralPath,
   setCustomers,
 } from "@/lib/hyOffers/store";
-import { DEMO_REFERRAL_CUSTOMERS } from "@/lib/hyOffers/demoSeed";
-import { BRANCH_ORDER, BRANCHES, branchFromReferralCode } from "@/lib/hyOffers/branches";
+import { BRANCH_ORDER, BRANCHES, branchFromReferralCode, type BranchCode } from "@/lib/hyOffers/branches";
 import type { HyOfferCustomer } from "@/lib/hyOffers/types";
 import { sendBulkWhatsApp } from "@/lib/hyOffers/whatsappApi";
 import { fetchBulkWhatsAppReport, type HyOffersReport } from "@/lib/hyOffers/reportApi";
@@ -64,6 +65,7 @@ const statusBadge = (status: HyOfferCustomer["deliveryStatus"]) => {
 };
 
 const TABLE_PAGE_SIZE = 100;
+const LINKS_PAGE_SIZE = 25;
 
 const HyOffersDashboard = () => {
   const navigate = useNavigate();
@@ -74,20 +76,80 @@ const HyOffersDashboard = () => {
   const [sendProgress, setSendProgress] = useState({ done: 0, total: 0 });
   const [report, setReport] = useState<HyOffersReport | null>(null);
   const [reportLoading, setReportLoading] = useState(false);
-  const [tableBranch, setTableBranch] = useState<"ALL" | "BR" | "TR" | "HY">("ALL");
+  const [tableBranch, setTableBranch] = useState<"ALL" | BranchCode>("ALL");
   const [tablePage, setTablePage] = useState(0);
+  const [branchPages, setBranchPages] = useState<Record<BranchCode, number>>({
+    BR: 0,
+    TR: 0,
+    HY: 0,
+  });
+  const autoLoaded = useRef(false);
 
   const refresh = useCallback(() => {
     setCustomersState(getCustomers());
   }, []);
+
+  const commitCustomers = useCallback(
+    (parsed: HyOfferCustomer[], description: string, errors: string[], quiet = false) => {
+      setCustomers(parsed);
+      setCustomersState(parsed);
+      setReport(null);
+      setTableBranch("ALL");
+      setTablePage(0);
+      setBranchPages({ BR: 0, TR: 0, HY: 0 });
+      if (!quiet) {
+        toast({
+          title: `Loaded ${parsed.length.toLocaleString()} customers`,
+          description: errors.length ? `${errors.length} warning(s). ${description}` : description,
+        });
+      }
+      if (errors.length) console.warn("HY Offers import warnings", errors);
+      return true;
+    },
+    [],
+  );
+
+  const loadBundled = useCallback(
+    async (quiet = false) => {
+      setImporting(true);
+      try {
+        const { customers: parsed, perBranch, errors } = await loadBundledBranchSheets();
+        if (!parsed.length) {
+          if (!quiet) {
+            toast({
+              title: "Load failed",
+              description: errors[0] ?? "No branch sheets found.",
+              variant: "destructive",
+            });
+          }
+          return;
+        }
+        const summary = perBranch
+          .map((b) => `${b.branch} ${b.count.toLocaleString()}`)
+          .join(" · ");
+        commitCustomers(parsed, `BR / TR / HY sheets · ${summary}`, errors, quiet);
+      } catch (err) {
+        console.error(err);
+        if (!quiet) {
+          toast({ title: "Could not load branch sheets", variant: "destructive" });
+        }
+      } finally {
+        setImporting(false);
+      }
+    },
+    [commitCustomers],
+  );
 
   useEffect(() => {
     if (!isHyOffersAuthed()) {
       navigate("/hy_offers/login", { replace: true });
       return;
     }
-    refresh();
-  }, [navigate, refresh]);
+    if (autoLoaded.current) return;
+    autoLoaded.current = true;
+    // Replace any old demo / cached list with the three uploaded branch sheets.
+    void loadBundled(true);
+  }, [navigate, loadBundled]);
 
   const stats = useMemo(() => {
     const total = customers.length;
@@ -98,10 +160,28 @@ const HyOffersDashboard = () => {
     return { total, delivered, failed, clicked, submitted };
   }, [customers]);
 
+  const customersByBranch = useMemo(() => {
+    const map: Record<BranchCode, HyOfferCustomer[]> = { BR: [], TR: [], HY: [] };
+    for (const c of customers) {
+      const b = branchFromReferralCode(c.referralCode);
+      if (b) map[b].push(c);
+    }
+    return map;
+  }, [customers]);
+
+  const countsByBranch = useMemo(
+    () => ({
+      BR: customersByBranch.BR.length,
+      TR: customersByBranch.TR.length,
+      HY: customersByBranch.HY.length,
+    }),
+    [customersByBranch],
+  );
+
   const filteredCustomers = useMemo(() => {
     if (tableBranch === "ALL") return customers;
-    return customers.filter((c) => branchFromReferralCode(c.referralCode) === tableBranch);
-  }, [customers, tableBranch]);
+    return customersByBranch[tableBranch];
+  }, [customers, tableBranch, customersByBranch]);
 
   const tablePageCount = Math.max(1, Math.ceil(filteredCustomers.length / TABLE_PAGE_SIZE));
   const pagedCustomers = useMemo(() => {
@@ -109,20 +189,6 @@ const HyOffersDashboard = () => {
     const start = page * TABLE_PAGE_SIZE;
     return filteredCustomers.slice(start, start + TABLE_PAGE_SIZE);
   }, [filteredCustomers, tablePage, tablePageCount]);
-
-  const commitCustomers = (parsed: HyOfferCustomer[], description: string, errors: string[]) => {
-    setCustomers(parsed);
-    setCustomersState(parsed);
-    setReport(null);
-    setTableBranch("ALL");
-    setTablePage(0);
-    toast({
-      title: `Loaded ${parsed.length.toLocaleString()} customers`,
-      description: errors.length ? `${errors.length} warning(s). ${description}` : description,
-    });
-    if (errors.length) console.warn("HY Offers import warnings", errors);
-    return true;
-  };
 
   const onPickFiles = async (fileList: FileList | null) => {
     if (!fileList?.length) return;
@@ -167,30 +233,6 @@ const HyOffersDashboard = () => {
     }
   };
 
-  const onLoadBundledSheets = async () => {
-    setImporting(true);
-    try {
-      const { customers: parsed, perBranch, errors } = await loadBundledBranchSheets();
-      if (!parsed.length) {
-        toast({
-          title: "Load failed",
-          description: errors[0] ?? "No branch sheets found.",
-          variant: "destructive",
-        });
-        return;
-      }
-      const summary = perBranch
-        .map((b) => `${b.branch} ${b.count.toLocaleString()}`)
-        .join(" · ");
-      commitCustomers(parsed, `BR / TR / HY sheets · ${summary}`, errors);
-    } catch (err) {
-      console.error(err);
-      toast({ title: "Could not load branch sheets", variant: "destructive" });
-    } finally {
-      setImporting(false);
-    }
-  };
-
   const onBulkSend = async () => {
     if (!customers.length) {
       toast({ title: "Import an Excel file first", variant: "destructive" });
@@ -232,6 +274,7 @@ const HyOffersDashboard = () => {
     setReport(null);
     setTablePage(0);
     setTableBranch("ALL");
+    setBranchPages({ BR: 0, TR: 0, HY: 0 });
     toast({ title: "List cleared" });
   };
 
@@ -273,8 +316,8 @@ const HyOffersDashboard = () => {
             Bulk WhatsApp <span className="gradient-text">referral campaign</span>
           </h1>
           <p className="text-muted-foreground max-w-2xl text-sm md:text-base">
-            Upload your dealer Excel, preview recipients, start bulk messaging, then track delivery,
-            link clicks, and form submissions — all on the frontend for now.
+            Dashboard loads Brite, Tirhut, and HY sheets automatically — preview recipients, start
+            bulk messaging, then track delivery, link clicks, and form submissions.
           </p>
         </section>
 
@@ -284,9 +327,9 @@ const HyOffersDashboard = () => {
             { step: "1", title: "Sign in", done: true, desc: "Authenticated session" },
             {
               step: "2",
-              title: "Import Excel",
+              title: "Branch sheets",
               done: customers.length > 0,
-              desc: "Customer · Mobile · Dealer · Code · Link",
+              desc: "Brite · Tirhut · HY loaded",
             },
             {
               step: "3",
@@ -318,24 +361,35 @@ const HyOffersDashboard = () => {
           ))}
         </section>
 
-        {/* Ready-to-share referral links — 3 branches */}
-        <section className="rounded-2xl border border-primary/25 bg-card shadow-card p-5 sm:p-6 space-y-5">
+        {/* Three branch sections — data + download after login */}
+        <section className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
-              <h2 className="text-lg font-bold">All Pulsar referral links</h2>
+              <h2 className="text-lg font-bold">Branch sheets</h2>
               <p className="text-sm text-muted-foreground mt-1">
-                3 dealer branches · ₹{OFFER_AMOUNTS.friend} voucher each · share publicly after login
+                Brite · Tirhut · HY loaded after login · ₹{OFFER_AMOUNTS.friend} voucher ·{" "}
+                {importing && customers.length === 0
+                  ? "loading…"
+                  : `${customers.length.toLocaleString()} customers`}
               </p>
             </div>
-            <div className="flex flex-wrap gap-2 text-[11px] font-semibold">
-              {BRANCH_ORDER.map((b) => (
-                <span
-                  key={b}
-                  className="rounded-full px-2.5 py-1 text-white"
-                  style={{ background: BRANCHES[b].accent }}
+            <div className="flex flex-wrap gap-2">
+              {BRANCH_SHEET_SOURCES.map((src) => (
+                <Button
+                  key={src.branch}
+                  size="sm"
+                  variant="outline"
+                  onClick={() => {
+                    downloadBranchSheet(src.branch);
+                    toast({
+                      title: "Downloading",
+                      description: src.excelLabel,
+                    });
+                  }}
                 >
-                  {b} · {BRANCHES[b].name}
-                </span>
+                  <Download className="h-3.5 w-3.5" />
+                  {src.excelLabel}
+                </Button>
               ))}
             </div>
           </div>
@@ -345,81 +399,163 @@ const HyOffersDashboard = () => {
             the user purchases a Bajaj vehicle from the respective dealer branch (BR / TR / HY).
           </div>
 
-          <div className="space-y-6">
-            {BRANCH_ORDER.map((branch) => {
-              const rows = DEMO_REFERRAL_CUSTOMERS.filter(
-                (c) => branchFromReferralCode(c.referralCode) === branch,
-              );
-              const info = BRANCHES[branch];
-              return (
-                <div key={branch} className="space-y-2.5">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className="h-8 w-8 rounded-lg text-white text-xs font-extrabold flex items-center justify-center"
-                      style={{ background: info.accent }}
+          {importing && customers.length === 0 ? (
+            <div className="rounded-2xl border border-border bg-card p-10 text-center text-sm text-muted-foreground">
+              Loading Brite, Tirhut &amp; HY sheets…
+            </div>
+          ) : (
+            <div className="space-y-5">
+              {BRANCH_ORDER.map((branch) => {
+                const src = BRANCH_SHEET_SOURCES.find((s) => s.branch === branch)!;
+                const info = BRANCHES[branch];
+                const rows = customersByBranch[branch];
+                const page = branchPages[branch] ?? 0;
+                const pageCount = Math.max(1, Math.ceil(rows.length / LINKS_PAGE_SIZE));
+                const safePage = Math.min(page, pageCount - 1);
+                const start = safePage * LINKS_PAGE_SIZE;
+                const pageRows = rows.slice(start, start + LINKS_PAGE_SIZE);
+
+                return (
+                  <div
+                    key={branch}
+                    className="rounded-2xl border border-border bg-card shadow-card overflow-hidden"
+                  >
+                    <div
+                      className="px-5 py-4 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      style={{ borderTop: `3px solid ${info.accent}` }}
                     >
-                      {branch}
-                    </span>
-                    <div>
-                      <div className="font-bold text-sm">{info.name}</div>
-                      <div className="text-[11px] text-muted-foreground">
-                        {rows.length} referral links · /pulsar/{branch}/…
-                      </div>
-                    </div>
-                  </div>
-                  <ul className="space-y-2">
-                    {rows.map((c) => {
-                      const path = publicReferralPath(c.referralCode, branch);
-                      const full =
-                        typeof window !== "undefined" ? `${window.location.origin}${path}` : path;
-                      return (
-                        <li
-                          key={c.referralCode}
-                          className="flex flex-col sm:flex-row sm:items-center gap-2 rounded-xl border border-border bg-muted/40 px-3 py-2.5"
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span
+                          className="h-10 w-10 rounded-xl text-white text-sm font-extrabold flex items-center justify-center shrink-0"
+                          style={{ background: info.accent }}
                         >
-                          <div className="min-w-0 flex-1">
-                            <div className="text-sm font-semibold truncate">
-                              {c.customerName}{" "}
-                              <code className="text-[10px] font-normal text-muted-foreground ml-1">
-                                {c.referralCode}
-                              </code>
-                            </div>
-                            <a
-                              href={path}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="text-xs text-primary hover:underline break-all"
-                            >
-                              {full}
-                            </a>
+                          {branch}
+                        </span>
+                        <div className="min-w-0">
+                          <div className="font-bold">{info.name}</div>
+                          <div className="text-xs text-muted-foreground truncate">
+                            {src.excelLabel} · Sheet1 · {rows.length.toLocaleString()} referral
+                            links · /pulsar/{branch}/…
                           </div>
-                          <div className="flex gap-2 shrink-0">
+                        </div>
+                      </div>
+                      <Button
+                        size="sm"
+                        variant="hero"
+                        onClick={() => {
+                          downloadBranchSheet(branch);
+                          toast({ title: "Downloading", description: src.excelLabel });
+                        }}
+                      >
+                        <Download className="h-4 w-4" />
+                        Download sheet
+                      </Button>
+                    </div>
+
+                    {rows.length === 0 ? (
+                      <p className="px-5 py-8 text-sm text-muted-foreground text-center">
+                        No customers loaded for this branch.
+                      </p>
+                    ) : (
+                      <div className="px-5 py-4 space-y-3">
+                        <p className="text-[11px] text-muted-foreground">
+                          Showing {pageRows.length.toLocaleString()} of{" "}
+                          {rows.length.toLocaleString()}
+                        </p>
+                        <ul className="space-y-2">
+                          {pageRows.map((c) => {
+                            const path = publicReferralPath(c.referralCode, branch);
+                            const full =
+                              typeof window !== "undefined"
+                                ? `${window.location.origin}${path}`
+                                : path;
+                            return (
+                              <li
+                                key={c.referralCode}
+                                className="flex flex-col sm:flex-row sm:items-center gap-2 rounded-xl border border-border bg-muted/40 px-3 py-2.5"
+                              >
+                                <div className="min-w-0 flex-1">
+                                  <div className="text-sm font-semibold truncate">
+                                    {c.customerName}{" "}
+                                    <code className="text-[10px] font-normal text-muted-foreground ml-1">
+                                      {c.referralCode}
+                                    </code>
+                                  </div>
+                                  <div className="text-[11px] text-muted-foreground">
+                                    {c.mobileNo} · {c.dealerName}
+                                  </div>
+                                  <a
+                                    href={path}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="text-xs text-primary hover:underline break-all"
+                                  >
+                                    {full}
+                                  </a>
+                                </div>
+                                <div className="flex gap-2 shrink-0">
+                                  <Button
+                                    size="sm"
+                                    variant="outline"
+                                    onClick={() => {
+                                      void navigator.clipboard.writeText(full);
+                                      toast({ title: "Copied", description: full });
+                                    }}
+                                  >
+                                    <Copy className="h-3.5 w-3.5" />
+                                    Copy
+                                  </Button>
+                                  <Button size="sm" variant="secondary" asChild>
+                                    <Link to={path} target="_blank">
+                                      <ExternalLink className="h-3.5 w-3.5" />
+                                      Open
+                                    </Link>
+                                  </Button>
+                                </div>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                        {pageCount > 1 && (
+                          <div className="flex items-center justify-between gap-3 pt-1">
                             <Button
                               size="sm"
                               variant="outline"
-                              onClick={() => {
-                                void navigator.clipboard.writeText(full);
-                                toast({ title: "Copied", description: full });
-                              }}
+                              disabled={safePage <= 0}
+                              onClick={() =>
+                                setBranchPages((p) => ({
+                                  ...p,
+                                  [branch]: Math.max(0, safePage - 1),
+                                }))
+                              }
                             >
-                              <Copy className="h-3.5 w-3.5" />
-                              Copy
+                              Previous
                             </Button>
-                            <Button size="sm" variant="secondary" asChild>
-                              <Link to={path} target="_blank">
-                                <ExternalLink className="h-3.5 w-3.5" />
-                                Open
-                              </Link>
+                            <span className="text-xs text-muted-foreground">
+                              Page {safePage + 1} / {pageCount}
+                            </span>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              disabled={safePage >= pageCount - 1}
+                              onClick={() =>
+                                setBranchPages((p) => ({
+                                  ...p,
+                                  [branch]: Math.min(pageCount - 1, safePage + 1),
+                                }))
+                              }
+                            >
+                              Next
                             </Button>
                           </div>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </section>
 
         {/* Import */}
@@ -440,7 +576,7 @@ const HyOffersDashboard = () => {
                 {BRANCH_SHEET_SOURCES.map((src) => (
                   <li
                     key={src.branch}
-                    className="rounded-xl border border-border bg-muted/40 px-3 py-2.5"
+                    className="rounded-xl border border-border bg-muted/40 px-3 py-2.5 space-y-2"
                   >
                     <div className="font-bold flex items-center gap-1.5">
                       <span
@@ -451,12 +587,27 @@ const HyOffersDashboard = () => {
                       </span>
                       {BRANCHES[src.branch].name}
                     </div>
-                    <div className="text-muted-foreground mt-1 truncate" title={src.excelLabel}>
+                    <div className="text-muted-foreground truncate" title={src.excelLabel}>
                       {src.excelLabel}
                     </div>
                     <div className="text-muted-foreground">
-                      ~{src.expectedCount.toLocaleString()} rows · Sheet1
+                      {countsByBranch[src.branch]
+                        ? `${countsByBranch[src.branch].toLocaleString()} loaded`
+                        : `~${src.expectedCount.toLocaleString()} rows`}{" "}
+                      · Sheet1
                     </div>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="w-full"
+                      onClick={() => {
+                        downloadBranchSheet(src.branch);
+                        toast({ title: "Downloading", description: src.excelLabel });
+                      }}
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      Download
+                    </Button>
                   </li>
                 ))}
               </ul>
@@ -473,10 +624,10 @@ const HyOffersDashboard = () => {
               <Button
                 variant="hero"
                 disabled={importing || sending}
-                onClick={onLoadBundledSheets}
+                onClick={() => void loadBundled(false)}
               >
                 <Upload className="h-4 w-4" />
-                {importing ? "Loading…" : "Load all 3 branch sheets"}
+                {importing ? "Loading…" : "Reload all 3 branch sheets"}
               </Button>
               <Button
                 variant="outline"
