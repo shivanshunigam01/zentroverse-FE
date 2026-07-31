@@ -2,11 +2,22 @@ import * as XLSX from "xlsx";
 import type { HyOfferCustomer } from "./types";
 import { normalizeReferralLink } from "./store";
 
-const HEADER_ALIASES: Record<keyof Pick<
-  HyOfferCustomer,
-  "customerName" | "mobileNo" | "dealerName" | "referralCode" | "referralLink"
->, string[]> = {
-  customerName: ["customer name", "customername", "name", "customer"],
+const HEADER_ALIASES: Record<
+  keyof Pick<
+    HyOfferCustomer,
+    "customerName" | "mobileNo" | "dealerName" | "referralCode" | "referralLink"
+  >,
+  string[]
+> = {
+  customerName: [
+    "customer name",
+    "customername",
+    "name",
+    "customer",
+    "owner name",
+    "ownername",
+    "owner",
+  ],
   mobileNo: ["mobile no", "mobile", "mobile number", "phone", "phoneno", "phone no"],
   dealerName: ["dealername", "dealer name", "dealer"],
   referralCode: ["referralcode", "referral code", "code", "refferal code", "refferalcode"],
@@ -40,25 +51,17 @@ function cell(row: unknown[], index: number | undefined): string {
   return String(v).trim();
 }
 
-function uid() {
-  return `cust_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+function uid(prefix = "cust") {
+  return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
 }
 
 export type ParseExcelResult = {
   customers: HyOfferCustomer[];
   errors: string[];
+  sheetName?: string;
 };
 
-export async function parseHyOffersExcel(file: File): Promise<ParseExcelResult> {
-  const buffer = await file.arrayBuffer();
-  const workbook = XLSX.read(buffer, { type: "array" });
-  const sheetName = workbook.SheetNames[0];
-  if (!sheetName) {
-    return { customers: [], errors: ["Workbook has no sheets."] };
-  }
-
-  const sheet = workbook.Sheets[sheetName];
-  const rows = XLSX.utils.sheet_to_json<unknown[]>(sheet, { header: 1, defval: "" });
+function parseSheetRows(rows: unknown[][], idPrefix?: string): ParseExcelResult {
   if (!rows.length) {
     return { customers: [], errors: ["Sheet is empty."] };
   }
@@ -76,7 +79,7 @@ export async function parseHyOffersExcel(file: File): Promise<ParseExcelResult> 
     return {
       customers: [],
       errors: [
-        `Missing required columns: ${missing.join(", ")}. Expected: Customer Name, Mobile No, DealerName, ReferralCode, ReferralLink.`,
+        `Missing required columns: ${missing.join(", ")}. Expected: Customer Name / Owner Name / Customer, Mobile No, DealerName, ReferralCode, ReferralLink.`,
       ],
     };
   }
@@ -108,7 +111,7 @@ export async function parseHyOffersExcel(file: File): Promise<ParseExcelResult> 
     seenCodes.add(codeKey);
 
     customers.push({
-      id: uid(),
+      id: uid(idPrefix),
       customerName,
       mobileNo,
       dealerName,
@@ -125,4 +128,36 @@ export async function parseHyOffersExcel(file: File): Promise<ParseExcelResult> 
   }
 
   return { customers, errors };
+}
+
+export async function parseHyOffersExcel(file: File): Promise<ParseExcelResult> {
+  const buffer = await file.arrayBuffer();
+  return parseHyOffersWorkbook(buffer, file.name);
+}
+
+export function parseHyOffersWorkbook(
+  buffer: ArrayBuffer,
+  sourceLabel = "workbook",
+): ParseExcelResult {
+  const workbook = XLSX.read(buffer, { type: "array" });
+  const sheetName = workbook.SheetNames[0];
+  if (!sheetName) {
+    return { customers: [], errors: [`${sourceLabel}: workbook has no sheets.`] };
+  }
+
+  const sheet = workbook.Sheets[sheetName];
+  const rows = XLSX.utils.sheet_to_json<unknown[]>(sheet, { header: 1, defval: "" });
+  const result = parseSheetRows(rows, sourceLabel.replace(/\W+/g, "_").slice(0, 12));
+  return { ...result, sheetName };
+}
+
+/** Merge customer lists by referral code (later rows win). */
+export function mergeCustomers(...lists: HyOfferCustomer[][]): HyOfferCustomer[] {
+  const map = new Map<string, HyOfferCustomer>();
+  for (const list of lists) {
+    for (const c of list) {
+      map.set(c.referralCode.toUpperCase(), c);
+    }
+  }
+  return Array.from(map.values());
 }

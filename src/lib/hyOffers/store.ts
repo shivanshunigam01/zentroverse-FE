@@ -1,5 +1,6 @@
 import { DEMO_REFERRAL_CUSTOMERS } from "./demoSeed";
 import { branchFromReferralCode, parseBranchCode, type BranchCode } from "./branches";
+import { BRANCH_SHEET_SOURCES } from "./branchSheets";
 import type { BulkCampaignMeta, HyOfferCustomer, ReferralSubmission } from "./types";
 
 const CUSTOMERS_KEY = "zv_hy_offers_customers";
@@ -8,6 +9,10 @@ const CAMPAIGN_KEY = "zv_hy_offers_campaign";
 
 const REFERRER_OFFER = 500;
 const FRIEND_OFFER = 500;
+
+/** In-memory mirror so large 3-branch lists work even if localStorage quota is exceeded. */
+let memoryCustomers: HyOfferCustomer[] | null = null;
+const bundledByBranch = new Map<BranchCode, HyOfferCustomer[]>();
 
 function uid(prefix: string) {
   return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
@@ -24,20 +29,76 @@ function readJson<T>(key: string, fallback: T): T {
 }
 
 function writeJson(key: string, value: unknown) {
-  localStorage.setItem(key, JSON.stringify(value));
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    if (/quota|exceeded/i.test(message)) {
+      throw new Error("Browser storage quota exceeded while saving HY Offers list.");
+    }
+    throw err;
+  }
 }
 
 export function getCustomers(): HyOfferCustomer[] {
-  return readJson<HyOfferCustomer[]>(CUSTOMERS_KEY, []);
+  if (memoryCustomers) return memoryCustomers;
+  const stored = readJson<HyOfferCustomer[]>(CUSTOMERS_KEY, []);
+  if (stored.length) memoryCustomers = stored;
+  return stored;
 }
 
 export function setCustomers(customers: HyOfferCustomer[]) {
-  writeJson(CUSTOMERS_KEY, customers);
+  memoryCustomers = customers;
+  try {
+    writeJson(CUSTOMERS_KEY, customers);
+  } catch {
+    // Keep the full list in memory for this session; landing lookups can use bundled sheets.
+    try {
+      localStorage.removeItem(CUSTOMERS_KEY);
+    } catch {
+      /* ignore */
+    }
+  }
 }
 
 export function clearCustomers() {
+  memoryCustomers = null;
   localStorage.removeItem(CUSTOMERS_KEY);
   localStorage.removeItem(CAMPAIGN_KEY);
+}
+
+async function loadBundledBranch(branch: BranchCode): Promise<HyOfferCustomer[]> {
+  const cached = bundledByBranch.get(branch);
+  if (cached) return cached;
+  const src = BRANCH_SHEET_SOURCES.find((s) => s.branch === branch);
+  if (!src) return [];
+  const res = await fetch(src.jsonUrl);
+  if (!res.ok) return [];
+  const rows = (await res.json()) as HyOfferCustomer[];
+  if (!Array.isArray(rows)) return [];
+  bundledByBranch.set(branch, rows);
+  return rows;
+}
+
+/** Resolve a referral code from memory, localStorage, demo seed, or bundled branch sheets. */
+export async function resolveCustomerByCode(code: string): Promise<HyOfferCustomer | undefined> {
+  const normalized = code.trim().toUpperCase();
+  if (!normalized) return undefined;
+
+  const fromStore = ensureCustomerInStore(normalized);
+  if (fromStore) return fromStore;
+
+  const branch = branchFromReferralCode(normalized);
+  if (!branch) return undefined;
+
+  const rows = await loadBundledBranch(branch);
+  const found = rows.find((c) => c.referralCode.toUpperCase() === normalized);
+  if (!found) return undefined;
+
+  const list = getCustomers();
+  const next = [...list, { ...found }];
+  setCustomers(next);
+  return found;
 }
 
 /** Ensures demo referral codes resolve even before Excel import (for shareable /r links). */

@@ -16,10 +16,10 @@ import {
 import {
   OFFER_AMOUNTS,
   addReferralSubmission,
-  getCustomerByCode,
   getSubmissionsForCode,
   markLinkClicked,
   publicReferralPath,
+  resolveCustomerByCode,
 } from "@/lib/hyOffers/store";
 import type { HyOfferCustomer, ReferralSubmission } from "@/lib/hyOffers/types";
 
@@ -56,13 +56,22 @@ const ReferralLandingPage = () => {
   const branchInfo = BRANCHES[branch];
 
   useEffect(() => {
-    const c = getCustomerByCode(resolvedCode);
-    setCustomer(c);
-    if (c) {
-      markLinkClicked(c.referralCode);
-      setCustomer(getCustomerByCode(c.referralCode));
-      setSubmissions(getSubmissionsForCode(c.referralCode));
-    }
+    let cancelled = false;
+    void (async () => {
+      const c = await resolveCustomerByCode(resolvedCode);
+      if (cancelled) return;
+      setCustomer(c);
+      if (c) {
+        markLinkClicked(c.referralCode);
+        const refreshed = await resolveCustomerByCode(c.referralCode);
+        if (cancelled) return;
+        setCustomer(refreshed);
+        setSubmissions(getSubmissionsForCode(c.referralCode));
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [resolvedCode]);
 
   const shareUrl = useMemo(() => {

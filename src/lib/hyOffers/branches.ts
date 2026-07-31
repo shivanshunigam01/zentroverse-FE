@@ -18,7 +18,7 @@ export const BRANCHES: Record<BranchCode, BranchInfo> = {
   },
   TR: {
     code: "TR",
-    name: "Tirhut",
+    name: "Tirhut Bajaj",
     shortLabel: "Tirhut",
     cityHint: "Authorized Bajaj dealer",
     accent: "#1B4F9C",

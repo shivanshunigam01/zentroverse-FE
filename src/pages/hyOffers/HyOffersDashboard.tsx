@@ -29,7 +29,11 @@ import {
 import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { hyOffersLogout, isHyOffersAuthed } from "@/lib/hyOffers/auth";
-import { parseHyOffersExcel } from "@/lib/hyOffers/parseExcel";
+import { mergeCustomers, parseHyOffersExcel } from "@/lib/hyOffers/parseExcel";
+import {
+  BRANCH_SHEET_SOURCES,
+  loadBundledBranchSheets,
+} from "@/lib/hyOffers/branchSheets";
 import {
   clearCustomers,
   getCustomers,
@@ -59,6 +63,8 @@ const statusBadge = (status: HyOfferCustomer["deliveryStatus"]) => {
   }
 };
 
+const TABLE_PAGE_SIZE = 100;
+
 const HyOffersDashboard = () => {
   const navigate = useNavigate();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -68,6 +74,8 @@ const HyOffersDashboard = () => {
   const [sendProgress, setSendProgress] = useState({ done: 0, total: 0 });
   const [report, setReport] = useState<HyOffersReport | null>(null);
   const [reportLoading, setReportLoading] = useState(false);
+  const [tableBranch, setTableBranch] = useState<"ALL" | "BR" | "TR" | "HY">("ALL");
+  const [tablePage, setTablePage] = useState(0);
 
   const refresh = useCallback(() => {
     setCustomersState(getCustomers());
@@ -90,12 +98,52 @@ const HyOffersDashboard = () => {
     return { total, delivered, failed, clicked, submitted };
   }, [customers]);
 
-  const onPickFile = async (file: File | null) => {
-    if (!file) return;
+  const filteredCustomers = useMemo(() => {
+    if (tableBranch === "ALL") return customers;
+    return customers.filter((c) => branchFromReferralCode(c.referralCode) === tableBranch);
+  }, [customers, tableBranch]);
+
+  const tablePageCount = Math.max(1, Math.ceil(filteredCustomers.length / TABLE_PAGE_SIZE));
+  const pagedCustomers = useMemo(() => {
+    const page = Math.min(tablePage, tablePageCount - 1);
+    const start = page * TABLE_PAGE_SIZE;
+    return filteredCustomers.slice(start, start + TABLE_PAGE_SIZE);
+  }, [filteredCustomers, tablePage, tablePageCount]);
+
+  const commitCustomers = (parsed: HyOfferCustomer[], description: string, errors: string[]) => {
+    setCustomers(parsed);
+    setCustomersState(parsed);
+    setReport(null);
+    setTableBranch("ALL");
+    setTablePage(0);
+    toast({
+      title: `Loaded ${parsed.length.toLocaleString()} customers`,
+      description: errors.length ? `${errors.length} warning(s). ${description}` : description,
+    });
+    if (errors.length) console.warn("HY Offers import warnings", errors);
+    return true;
+  };
+
+  const onPickFiles = async (fileList: FileList | null) => {
+    if (!fileList?.length) return;
     setImporting(true);
     try {
-      const { customers: parsed, errors } = await parseHyOffersExcel(file);
-      if (!parsed.length) {
+      const files = Array.from(fileList);
+      const lists: HyOfferCustomer[][] = [];
+      const errors: string[] = [];
+      for (const file of files) {
+        const { customers: parsed, errors: fileErrors, sheetName } = await parseHyOffersExcel(file);
+        if (!parsed.length) {
+          errors.push(`${file.name}: ${fileErrors[0] ?? "No rows found."}`);
+          continue;
+        }
+        lists.push(parsed);
+        errors.push(
+          ...fileErrors.map((e) => `${file.name}${sheetName ? ` [${sheetName}]` : ""}: ${e}`),
+        );
+      }
+      const merged = mergeCustomers(...lists);
+      if (!merged.length) {
         toast({
           title: "Import failed",
           description: errors[0] ?? "No rows found.",
@@ -103,20 +151,43 @@ const HyOffersDashboard = () => {
         });
         return;
       }
-      setCustomers(parsed);
-      setCustomersState(parsed);
-      setReport(null);
-      toast({
-        title: `Imported ${parsed.length} customers`,
-        description: errors.length ? `${errors.length} row warning(s).` : "Ready for bulk WhatsApp.",
-      });
-      if (errors.length) console.warn("HY Offers import warnings", errors);
+      commitCustomers(
+        merged,
+        files.length > 1
+          ? `Merged ${files.length} files · Sheet1 of each workbook.`
+          : `From ${files[0].name} · first sheet.`,
+        errors.filter((e) => e.includes("skipped") || e.includes("incomplete") || e.includes("duplicate")),
+      );
     } catch (err) {
       console.error(err);
       toast({ title: "Could not read Excel", variant: "destructive" });
     } finally {
       setImporting(false);
       if (fileRef.current) fileRef.current.value = "";
+    }
+  };
+
+  const onLoadBundledSheets = async () => {
+    setImporting(true);
+    try {
+      const { customers: parsed, perBranch, errors } = await loadBundledBranchSheets();
+      if (!parsed.length) {
+        toast({
+          title: "Load failed",
+          description: errors[0] ?? "No branch sheets found.",
+          variant: "destructive",
+        });
+        return;
+      }
+      const summary = perBranch
+        .map((b) => `${b.branch} ${b.count.toLocaleString()}`)
+        .join(" · ");
+      commitCustomers(parsed, `BR / TR / HY sheets · ${summary}`, errors);
+    } catch (err) {
+      console.error(err);
+      toast({ title: "Could not load branch sheets", variant: "destructive" });
+    } finally {
+      setImporting(false);
     }
   };
 
@@ -159,6 +230,8 @@ const HyOffersDashboard = () => {
     clearCustomers();
     setCustomersState([]);
     setReport(null);
+    setTablePage(0);
+    setTableBranch("ALL");
     toast({ title: "List cleared" });
   };
 
@@ -351,31 +424,67 @@ const HyOffersDashboard = () => {
 
         {/* Import */}
         <section className="rounded-2xl border border-border bg-card shadow-card p-6 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h2 className="text-lg font-bold flex items-center gap-2">
-                <FileSpreadsheet className="h-5 w-5 text-primary" />
-                Step 2 — Upload Excel
-              </h2>
-              <p className="text-sm text-muted-foreground mt-1">
-                Headers: Customer Name, Mobile No, DealerName, ReferralCode, ReferralLink
-              </p>
+          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+            <div className="space-y-3 min-w-0">
+              <div>
+                <h2 className="text-lg font-bold flex items-center gap-2">
+                  <FileSpreadsheet className="h-5 w-5 text-primary" />
+                  Step 2 — Load branch sheets
+                </h2>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Using Sheet1 from each workbook. Headers: Customer / Owner Name, Mobile No,
+                  DealerName, ReferralCode, ReferralLink
+                </p>
+              </div>
+              <ul className="grid sm:grid-cols-3 gap-2 text-xs">
+                {BRANCH_SHEET_SOURCES.map((src) => (
+                  <li
+                    key={src.branch}
+                    className="rounded-xl border border-border bg-muted/40 px-3 py-2.5"
+                  >
+                    <div className="font-bold flex items-center gap-1.5">
+                      <span
+                        className="h-5 w-5 rounded text-white text-[10px] font-extrabold inline-flex items-center justify-center"
+                        style={{ background: BRANCHES[src.branch].accent }}
+                      >
+                        {src.branch}
+                      </span>
+                      {BRANCHES[src.branch].name}
+                    </div>
+                    <div className="text-muted-foreground mt-1 truncate" title={src.excelLabel}>
+                      {src.excelLabel}
+                    </div>
+                    <div className="text-muted-foreground">
+                      ~{src.expectedCount.toLocaleString()} rows · Sheet1
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 shrink-0">
               <input
                 ref={fileRef}
                 type="file"
                 accept=".xlsx,.xls,.csv"
+                multiple
                 className="hidden"
-                onChange={(e) => onPickFile(e.target.files?.[0] ?? null)}
+                onChange={(e) => onPickFiles(e.target.files)}
               />
               <Button
                 variant="hero"
                 disabled={importing || sending}
+                onClick={onLoadBundledSheets}
+              >
+                <Upload className="h-4 w-4" />
+                {importing ? "Loading…" : "Load all 3 branch sheets"}
+              </Button>
+              <Button
+                variant="outline"
+                disabled={importing || sending}
                 onClick={() => fileRef.current?.click()}
               >
                 <Upload className="h-4 w-4" />
-                {importing ? "Importing…" : "Upload Excel"}
+                Upload Excel…
               </Button>
               {customers.length > 0 && (
                 <Button variant="outline" disabled={sending} onClick={onClear}>
@@ -385,6 +494,24 @@ const HyOffersDashboard = () => {
               )}
             </div>
           </div>
+          {customers.length > 0 && (
+            <div className="flex flex-wrap gap-2 text-xs text-muted-foreground border-t border-border pt-3">
+              {BRANCH_ORDER.map((b) => {
+                const count = customers.filter(
+                  (c) => branchFromReferralCode(c.referralCode) === b,
+                ).length;
+                return (
+                  <span
+                    key={b}
+                    className="rounded-full border border-border px-2.5 py-1 bg-background"
+                  >
+                    <strong style={{ color: BRANCHES[b].accent }}>{b}</strong>{" "}
+                    {count.toLocaleString()} loaded
+                  </span>
+                );
+              })}
+            </div>
+          )}
         </section>
 
         {/* Stats + action */}
@@ -437,9 +564,31 @@ const HyOffersDashboard = () => {
             </section>
 
             <section className="rounded-2xl border border-border bg-card shadow-card overflow-hidden">
-              <div className="px-6 py-4 border-b border-border flex items-center justify-between">
-                <h2 className="font-bold">Imported recipients</h2>
-                <span className="text-xs text-muted-foreground">{customers.length} rows</span>
+              <div className="px-6 py-4 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h2 className="font-bold">Imported recipients</h2>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    Showing {pagedCustomers.length.toLocaleString()} of{" "}
+                    {filteredCustomers.length.toLocaleString()}
+                    {tableBranch !== "ALL" ? ` (${tableBranch})` : ""} ·{" "}
+                    {customers.length.toLocaleString()} total
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {(["ALL", ...BRANCH_ORDER] as const).map((b) => (
+                    <Button
+                      key={b}
+                      size="sm"
+                      variant={tableBranch === b ? "default" : "outline"}
+                      onClick={() => {
+                        setTableBranch(b);
+                        setTablePage(0);
+                      }}
+                    >
+                      {b === "ALL" ? "All" : `${b}`}
+                    </Button>
+                  ))}
+                </div>
               </div>
               <Table>
                 <TableHeader>
@@ -455,7 +604,7 @@ const HyOffersDashboard = () => {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {customers.map((c) => (
+                  {pagedCustomers.map((c) => (
                     <TableRow key={c.id}>
                       <TableCell className="font-medium">{c.customerName}</TableCell>
                       <TableCell>{c.mobileNo}</TableCell>
@@ -497,6 +646,29 @@ const HyOffersDashboard = () => {
                   ))}
                 </TableBody>
               </Table>
+              {tablePageCount > 1 && (
+                <div className="px-6 py-3 border-t border-border flex items-center justify-between gap-3">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={tablePage <= 0}
+                    onClick={() => setTablePage((p) => Math.max(0, p - 1))}
+                  >
+                    Previous
+                  </Button>
+                  <span className="text-xs text-muted-foreground">
+                    Page {Math.min(tablePage, tablePageCount - 1) + 1} / {tablePageCount}
+                  </span>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={tablePage >= tablePageCount - 1}
+                    onClick={() => setTablePage((p) => Math.min(tablePageCount - 1, p + 1))}
+                  >
+                    Next
+                  </Button>
+                </div>
+              )}
             </section>
 
             {/* Report */}
