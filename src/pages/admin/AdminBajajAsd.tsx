@@ -56,6 +56,7 @@ const AdminBajajAsd = () => {
         a.mobile,
         a.email,
         a.district,
+        a.districts?.join(" "),
         a.current_town,
         a.target_location_label,
         a.business_type,
@@ -68,8 +69,11 @@ const AdminBajajAsd = () => {
     Mobile: a.mobile,
     Email: a.email,
     Location: a.target_location_label,
-    District: a.district,
+    Districts: a.districts?.join(", ") ?? a.district,
+    Locations: a.locations?.length ?? 0,
     State: a.state,
+    PAN: a.pan,
+    GST: a.gst_number,
     Investment: a.investment_capacity,
     Score: a.lead_score,
     Status: a.status,
@@ -280,9 +284,9 @@ const AdminBajajAsd = () => {
               </SheetHeader>
               <div className="space-y-4 mt-4 text-sm">
                 <Section title="Location">
-                  <Detail label="ASD Location" value={open.target_location_label} />
-                  <Detail label="District" value={open.district} />
                   <Detail label="State" value={open.state} />
+                  <Detail label="Districts" value={open.districts?.join(", ") || open.district || "—"} />
+                  <Detail label="ASD Locations" value={open.target_location_label || "—"} />
                   <Detail label="Current Town" value={open.current_town} />
                 </Section>
 
@@ -298,6 +302,8 @@ const AdminBajajAsd = () => {
                   <Detail label="Business Type" value={open.business_type} />
                   {open.other_business_type && <Detail label="Other Type" value={open.other_business_type} />}
                   {open.years_in_business && <Detail label="Years in Business" value={open.years_in_business} />}
+                  {open.pan && <Detail label="PAN" value={open.pan} />}
+                  {open.gst_number && <Detail label="GST Number" value={open.gst_number} />}
                   <Detail label="Existing OEM" value={open.existing_oem} />
                   {open.oem_brand && <Detail label="OEM Brand" value={open.oem_brand} />}
                 </Section>

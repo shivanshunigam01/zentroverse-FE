@@ -1,20 +1,22 @@
 import {
   AUTOMOTIVE_BUSINESS_TYPES,
   CONSENT_POLICY_VERSION,
-  type AsdLocation,
+  validateLocationSelection,
 } from "./masters";
 
 export type YesNo = "Yes" | "No";
 
 export type BajajAsdApplication = {
-  target_location: string;
-  district: string;
   state: string;
+  districts: string[];
+  locations: string[];
   applicant_name: string;
   mobile: string;
   alternate_mobile: string;
   email: string;
   current_town: string;
+  pan: string;
+  gst_number: string;
   is_existing_business: YesNo;
   business_name: string;
   business_type: string;
@@ -105,6 +107,24 @@ export function isValidEmail(raw: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw.trim());
 }
 
+export function normalizePan(raw: string): string {
+  return raw.replace(/\s/g, "").toUpperCase();
+}
+
+export function normalizeGst(raw: string): string {
+  return raw.replace(/\s/g, "").toUpperCase();
+}
+
+export function isValidPan(raw: string): boolean {
+  if (!raw.trim()) return true;
+  return /^[A-Z]{5}[0-9]{4}[A-Z]$/.test(normalizePan(raw));
+}
+
+export function isValidGst(raw: string): boolean {
+  if (!raw.trim()) return true;
+  return /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(normalizeGst(raw));
+}
+
 export type ValidationResult = { ok: true } | { ok: false; message: string };
 
 /** In-progress form (radio fields may be unset). */
@@ -128,15 +148,10 @@ export const FORM_STEP_LABELS = [
 ] as const;
 
 /** Validate a single wizard step before advancing. */
-export function validateStep(step: number, form: FormDraft, location?: AsdLocation): ValidationResult {
+export function validateStep(step: number, form: FormDraft): ValidationResult {
   switch (step) {
     case 0: {
-      if (!form.target_location || !location) {
-        return { ok: false, message: "Please select a Sub-Dealership location." };
-      }
-      if (!form.district.trim()) return { ok: false, message: "Please select a district." };
-      if (!form.state.trim()) return { ok: false, message: "Please select a state." };
-      return { ok: true };
+      return validateLocationSelection(form.state, form.districts, form.locations);
     }
     case 1: {
       const name = form.applicant_name.trim();
@@ -195,6 +210,12 @@ export function validateStep(step: number, form: FormDraft, location?: AsdLocati
           return { ok: false, message: "Brand name must be 2–100 characters." };
         }
       }
+      if (!isValidPan(form.pan)) {
+        return { ok: false, message: "Enter a valid PAN (e.g. ABCDE1234F)." };
+      }
+      if (!isValidGst(form.gst_number)) {
+        return { ok: false, message: "Enter a valid 15-character GST number." };
+      }
       return { ok: true };
     }
     case 3: {
@@ -231,13 +252,9 @@ export function validateStep(step: number, form: FormDraft, location?: AsdLocati
 
 export function validateApplication(
   form: Omit<BajajAsdApplication, "lead_score" | "consent_at" | "consent_policy_version">,
-  location?: AsdLocation,
 ): ValidationResult {
-  if (!form.target_location || !location) {
-    return { ok: false, message: "Please select a Sub-Dealership location." };
-  }
-  if (!form.district.trim()) return { ok: false, message: "Please select a district." };
-  if (!form.state.trim()) return { ok: false, message: "Please select a state." };
+  const locationCheck = validateLocationSelection(form.state, form.districts, form.locations);
+  if (!locationCheck.ok) return locationCheck;
 
   const name = form.applicant_name.trim();
   if (name.length < 2 || name.length > 80) {
@@ -304,6 +321,13 @@ export function validateApplication(
     }
   }
 
+  if (!isValidPan(form.pan)) {
+    return { ok: false, message: "Enter a valid PAN (e.g. ABCDE1234F)." };
+  }
+  if (!isValidGst(form.gst_number)) {
+    return { ok: false, message: "Enter a valid 15-character GST number." };
+  }
+
   if (!form.investment_capacity) {
     return { ok: false, message: "Select investment capacity." };
   }
@@ -339,6 +363,10 @@ export function buildApplicationPayload(
     alternate_mobile: form.alternate_mobile.trim() ? normalizeMobile(form.alternate_mobile) : "",
     email: form.email.trim(),
     current_town: form.current_town.trim(),
+    pan: normalizePan(form.pan),
+    gst_number: normalizeGst(form.gst_number),
+    districts: [...form.districts],
+    locations: [...form.locations],
     business_name: form.business_name.trim(),
     other_business_type: form.other_business_type.trim(),
     oem_brand: form.oem_brand.trim(),

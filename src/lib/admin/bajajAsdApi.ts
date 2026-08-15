@@ -4,15 +4,19 @@ import type { LeadStatus } from "./leadsApi";
 
 export type BajajAsdApplicationRecord = {
   id: string;
+  state: string;
+  districts: string[];
+  locations: string[];
   target_location: string;
   target_location_label: string;
   district: string;
-  state: string;
   applicant_name: string;
   mobile: string;
   alternate_mobile: string;
   email: string;
   current_town: string;
+  pan: string;
+  gst_number: string;
   is_existing_business: string;
   business_name: string;
   business_type: string;

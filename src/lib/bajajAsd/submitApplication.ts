@@ -1,10 +1,5 @@
 import { submitBajajAsdToApi, type BajajAsdApplicationPublic } from "./api";
-import { findAsdLocation } from "./masters";
-import {
-  validateApplication,
-  type BajajAsdApplication,
-  type ValidationResult,
-} from "./types";
+import { validateApplication, type BajajAsdApplication, type ValidationResult } from "./types";
 
 const STORAGE_KEY = "zv_bajaj_asd_applications";
 
@@ -28,8 +23,7 @@ function saveStored(items: StoredApplication[]) {
 export async function submitBajajAsdApplication(
   form: Omit<BajajAsdApplication, "lead_score" | "consent_at" | "consent_policy_version">,
 ): Promise<{ ok: true; application: StoredApplication } | { ok: false; message: string }> {
-  const location = findAsdLocation(form.target_location);
-  const validation: ValidationResult = validateApplication(form, location);
+  const validation: ValidationResult = validateApplication(form);
   if (!validation.ok) return validation;
 
   const apiResult = await submitBajajAsdToApi({

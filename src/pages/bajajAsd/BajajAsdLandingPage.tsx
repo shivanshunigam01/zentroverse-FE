@@ -35,17 +35,18 @@ import {
 import { SeoHead } from "@/components/seo/SeoHead";
 import { toast } from "@/hooks/use-toast";
 import {
-  ASD_LOCATIONS,
   BUSINESS_TYPES,
-  DISTRICTS_BY_STATE,
-  findAsdLocation,
+  formatLocationSummary,
   FRONTAGE,
-  getCitiesForDistrict,
+  getDistrictsForState,
+  getLocationOptions,
   INVESTMENT_CAPACITY,
+  parseLocationId,
   resolveLocationFromQuery,
   SPACE_SIZE,
   SPACE_STATUS,
   START_TIMELINE,
+  STATE_CODES,
   STATES,
   YEARS_IN_BUSINESS,
 } from "@/lib/bajajAsd/masters";
@@ -129,14 +130,16 @@ const PRODUCT_ADS = [
 ];
 
 const EMPTY_FORM: FormDraft = {
-  target_location: "",
-  district: "",
   state: "",
+  districts: [],
+  locations: [],
   applicant_name: "",
   mobile: "",
   alternate_mobile: "",
   email: "",
   current_town: "",
+  pan: "",
+  gst_number: "",
   is_existing_business: "",
   business_name: "",
   business_type: "",
@@ -175,21 +178,19 @@ const BajajAsdLandingPage = () => {
   const locationParam = searchParams.get("location");
 
   useEffect(() => {
-    const id = resolveLocationFromQuery(locationParam);
-    if (!id) return;
-    const loc = findAsdLocation(id);
-    if (!loc) return;
+    const resolved = resolveLocationFromQuery(locationParam);
+    if (!resolved) return;
     setForm((prev) => ({
       ...prev,
-      target_location: loc.id,
-      district: loc.district,
-      state: loc.state,
+      state: resolved.state,
+      districts: resolved.districts,
+      locations: resolved.locations,
     }));
   }, [locationParam]);
 
-  const selectedLocation = useMemo(
-    () => findAsdLocation(form.target_location),
-    [form.target_location],
+  const locationSummary = useMemo(
+    () => (form.state && form.locations.length ? formatLocationSummary(form.state, form.districts, form.locations) : ""),
+    [form.state, form.districts, form.locations],
   );
 
   const isExistingBusiness = form.is_existing_business === "Yes";
@@ -197,14 +198,12 @@ const BajajAsdLandingPage = () => {
   const showOtherBusiness = form.business_type === "Other Existing Business";
   const isLastStep = step === FORM_STEP_COUNT - 1;
 
-  const districtOptions = useMemo(() => {
-    if (!form.state) return [];
-    return DISTRICTS_BY_STATE[form.state as (typeof STATES)[number]] ?? [];
-  }, [form.state]);
+  const districtOptions = useMemo(() => getDistrictsForState(form.state), [form.state]);
 
-  const cityOptions = useMemo(() => {
-    return getCitiesForDistrict(form.state, form.district);
-  }, [form.state, form.district]);
+  const locationOptions = useMemo(
+    () => getLocationOptions(form.state, form.districts),
+    [form.state, form.districts],
+  );
 
   const patch = useCallback(<K extends keyof FormDraft>(key: K, value: FormDraft[K]) => {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -214,34 +213,40 @@ const BajajAsdLandingPage = () => {
     formPanelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, []);
 
-  const onLocationChange = (locationId: string) => {
-    const loc = findAsdLocation(locationId);
-    setForm((prev) => ({
-      ...prev,
-      target_location: locationId,
-      district: loc?.district ?? prev.district,
-      state: loc?.state ?? prev.state,
-    }));
-  };
-
   const onStateChange = (state: string) => {
     setForm((prev) => ({
       ...prev,
       state,
-      district: DISTRICTS_BY_STATE[state as (typeof STATES)[number]]?.includes(prev.district)
-        ? prev.district
-        : "",
-      current_town: "",
+      districts: [],
+      locations: [],
     }));
   };
 
-  const onDistrictChange = (district: string) => {
-    patch("district", district);
-    patch("current_town", "");
+  const toggleDistrict = (district: string) => {
+    setForm((prev) => {
+      const districts = prev.districts.includes(district)
+        ? prev.districts.filter((d) => d !== district)
+        : [...prev.districts, district];
+      const districtSet = new Set(districts);
+      const locations = prev.locations.filter((id) => {
+        const parsed = parseLocationId(id);
+        return parsed ? districtSet.has(parsed.district) : false;
+      });
+      return { ...prev, districts, locations };
+    });
+  };
+
+  const toggleLocation = (locationId: string) => {
+    setForm((prev) => ({
+      ...prev,
+      locations: prev.locations.includes(locationId)
+        ? prev.locations.filter((id) => id !== locationId)
+        : [...prev.locations, locationId],
+    }));
   };
 
   const goNext = () => {
-    const result = validateStep(step, form, selectedLocation);
+    const result = validateStep(step, form);
     if (!result.ok) {
       toast({ title: result.message, variant: "destructive" });
       return;
@@ -265,7 +270,7 @@ const BajajAsdLandingPage = () => {
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    const result = validateStep(step, form, selectedLocation);
+    const result = validateStep(step, form);
     if (!result.ok) {
       toast({ title: result.message, variant: "destructive" });
       return;
@@ -458,9 +463,9 @@ const BajajAsdLandingPage = () => {
                   <div className="mt-4">
                     <StepPills current={step} maxReached={maxStepReached} onJump={goToStep} dark />
                   </div>
-                  {selectedLocation ? (
-                    <p className="text-xs text-blue-100 mt-3 truncate">
-                      📍 {selectedLocation.label} · {selectedLocation.district}
+                  {locationSummary ? (
+                    <p className="text-xs text-blue-100 mt-3 line-clamp-2">
+                      📍 {locationSummary}
                     </p>
                   ) : null}
                 </div>
@@ -471,46 +476,45 @@ const BajajAsdLandingPage = () => {
                       <motion.div key={step} {...stepMotion} className="space-y-4">
                         {step === 0 && (
                           <>
-                            <Field label="Sub-Dealership location *" hint="Auto-fills from ?location= in URL">
-                              <Select modal={false} value={form.target_location} onValueChange={onLocationChange}>
+                            <Field label="State *" hint="BH = Bihar · JH = Jharkhand">
+                              <Select modal={false} value={form.state || undefined} onValueChange={onStateChange}>
                                 <SelectTrigger className={inputClass}>
-                                  <SelectValue placeholder="Select location" />
+                                  <SelectValue placeholder="Select state" />
                                 </SelectTrigger>
                                 <SelectContent {...selectMenuProps}>
-                                  {ASD_LOCATIONS.map((loc) => (
-                                    <SelectItem key={loc.id} value={loc.id}>
-                                      {loc.label} — {loc.district}, {loc.state}
+                                  {STATES.map((s) => (
+                                    <SelectItem key={s} value={s}>
+                                      {s} ({STATE_CODES[s]})
                                     </SelectItem>
                                   ))}
                                 </SelectContent>
                               </Select>
                             </Field>
-                            <div className="grid sm:grid-cols-2 gap-3.5">
-                              <Field label="State *">
-                                <Select modal={false} value={form.state} onValueChange={onStateChange}>
-                                  <SelectTrigger className={inputClass}>
-                                    <SelectValue placeholder="Select state" />
-                                  </SelectTrigger>
-                                  <SelectContent {...selectMenuProps}>
-                                    {STATES.map((s) => (
-                                      <SelectItem key={s} value={s}>{s}</SelectItem>
-                                    ))}
-                                  </SelectContent>
-                                </Select>
-                              </Field>
-                              <Field label="District *">
-                                <Select modal={false} value={form.district} onValueChange={onDistrictChange} disabled={!form.state}>
-                                  <SelectTrigger className={inputClass}>
-                                    <SelectValue placeholder="Select district" />
-                                  </SelectTrigger>
-                                  <SelectContent {...selectMenuProps}>
-                                    {districtOptions.map((d) => (
-                                      <SelectItem key={d} value={d}>{d}</SelectItem>
-                                    ))}
-                                  </SelectContent>
-                                </Select>
-                              </Field>
-                            </div>
+
+                            <Field label="District(s) *" hint="Select one or more districts">
+                              <MultiCheckboxPanel
+                                disabled={!form.state}
+                                emptyMessage={form.state ? "No districts available." : "Select a state first."}
+                                options={districtOptions.map((d) => ({ id: d, label: d }))}
+                                selected={form.districts}
+                                onToggle={toggleDistrict}
+                              />
+                            </Field>
+
+                            <Field label="Location(s) *" hint="Select one or more ASD locations">
+                              <MultiCheckboxPanel
+                                disabled={!form.districts.length}
+                                emptyMessage={form.districts.length ? "No locations available." : "Select district(s) first."}
+                                grouped={form.districts.map((district) => ({
+                                  title: district,
+                                  options: locationOptions
+                                    .filter((o) => o.district === district)
+                                    .map((o) => ({ id: o.id, label: o.location })),
+                                }))}
+                                selected={form.locations}
+                                onToggle={toggleLocation}
+                              />
+                            </Field>
                           </>
                         )}
 
@@ -532,16 +536,7 @@ const BajajAsdLandingPage = () => {
                                 <Input type="email" value={form.email} onChange={(e) => patch("email", e.target.value)} placeholder="you@email.com" className={inputClass} />
                               </Field>
                               <Field label="Current city / town *">
-                                <Select modal={false} value={form.current_town || undefined} onValueChange={(v) => patch("current_town", v)} disabled={!form.district}>
-                                  <SelectTrigger className={inputClass}>
-                                    <SelectValue placeholder={form.district ? "Select city / town" : "Select district first"} />
-                                  </SelectTrigger>
-                                  <SelectContent {...selectMenuProps}>
-                                    {cityOptions.map((city) => (
-                                      <SelectItem key={city} value={city}>{city}</SelectItem>
-                                    ))}
-                                  </SelectContent>
-                                </Select>
+                                <Input value={form.current_town} onChange={(e) => patch("current_town", e.target.value)} placeholder="Your current city / town" className={inputClass} maxLength={100} />
                               </Field>
                             </div>
                           </>
@@ -600,6 +595,26 @@ const BajajAsdLandingPage = () => {
                                 <Input value={form.oem_brand} onChange={(e) => patch("oem_brand", e.target.value)} placeholder="Brand name" className={inputClass} maxLength={100} />
                               </Field>
                             ) : null}
+                            <div className="grid sm:grid-cols-2 gap-3.5">
+                              <Field label="PAN" hint="Optional · e.g. ABCDE1234F">
+                                <Input
+                                  value={form.pan}
+                                  onChange={(e) => patch("pan", e.target.value.toUpperCase())}
+                                  placeholder="ABCDE1234F"
+                                  className={`${inputClass} uppercase`}
+                                  maxLength={10}
+                                />
+                              </Field>
+                              <Field label="GST number" hint="Optional · 15 characters">
+                                <Input
+                                  value={form.gst_number}
+                                  onChange={(e) => patch("gst_number", e.target.value.toUpperCase())}
+                                  placeholder="22AAAAA0000A1Z5"
+                                  className={`${inputClass} uppercase`}
+                                  maxLength={15}
+                                />
+                              </Field>
+                            </div>
                           </>
                         )}
 
@@ -836,6 +851,66 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
       <Label className="text-slate-800 font-semibold text-sm leading-snug">{label}</Label>
       {hint ? <p className="text-[11px] text-slate-500 -mt-0.5">{hint}</p> : null}
       {children}
+    </div>
+  );
+}
+
+type MultiOption = { id: string; label: string };
+
+function MultiCheckboxPanel({
+  options,
+  grouped,
+  selected,
+  onToggle,
+  disabled,
+  emptyMessage,
+}: {
+  options?: MultiOption[];
+  grouped?: { title: string; options: MultiOption[] }[];
+  selected: string[];
+  onToggle: (id: string) => void;
+  disabled?: boolean;
+  emptyMessage: string;
+}) {
+  const flatOptions = options ?? grouped?.flatMap((g) => g.options) ?? [];
+  if (disabled || flatOptions.length === 0) {
+    return (
+      <div className="rounded-xl border border-blue-100 bg-slate-50 px-4 py-3 text-sm text-slate-500">
+        {emptyMessage}
+      </div>
+    );
+  }
+
+  const renderOption = (option: MultiOption) => {
+    const checked = selected.includes(option.id);
+    return (
+      <label
+        key={option.id}
+        className={`flex items-center gap-2.5 rounded-lg border px-3 py-2 cursor-pointer transition-colors ${
+          checked ? "border-[#0054A6]/40 bg-blue-50" : "border-blue-100 bg-white hover:bg-slate-50"
+        }`}
+      >
+        <Checkbox checked={checked} onCheckedChange={() => onToggle(option.id)} />
+        <span className="text-sm text-slate-800">{option.label}</span>
+      </label>
+    );
+  };
+
+  return (
+    <div className="rounded-xl border border-blue-100 bg-white p-3 max-h-56 overflow-y-auto space-y-2">
+      {grouped
+        ? grouped.map((group) => (
+            <div key={group.title} className="space-y-2">
+              <p className="text-[11px] font-bold uppercase tracking-wide text-[#0054A6] px-1">{group.title}</p>
+              <div className="grid sm:grid-cols-2 gap-2">{group.options.map(renderOption)}</div>
+            </div>
+          ))
+        : <div className="grid sm:grid-cols-2 gap-2">{options!.map(renderOption)}</div>}
+      {selected.length ? (
+        <p className="text-[11px] text-slate-500 pt-1 border-t border-blue-50">
+          {selected.length} selected
+        </p>
+      ) : null}
     </div>
   );
 }
