@@ -3,7 +3,7 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "env": {
-    "VITE_API_BASE_URL": "https://backendapi.zentroverse.com"
+    "VITE_API_BASE_URL": "https://backend.zentrosure.com"
   },
   "rewrites": [
     {
