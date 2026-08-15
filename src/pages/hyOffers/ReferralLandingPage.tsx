@@ -22,6 +22,7 @@ import {
   publicReferralPath,
   resolveCustomerByCode,
 } from "@/lib/hyOffers/store";
+import { submitReferralApi, trackReferralClickApi } from "@/lib/hyOffers/api";
 import type { HyOfferCustomer, ReferralSubmission } from "@/lib/hyOffers/types";
 
 const HERO = "/images/pulsar/hero.jpg";
@@ -66,6 +67,7 @@ const ReferralLandingPage = () => {
       if (cancelled) return;
       setCustomer(c);
       if (c) {
+        void trackReferralClickApi(c.referralCode);
         markLinkClicked(c.referralCode);
         const refreshed = await resolveCustomerByCode(c.referralCode);
         if (cancelled) return;
@@ -126,24 +128,50 @@ const ReferralLandingPage = () => {
     }
 
     setSubmitting(true);
-    try {
-      const sub = addReferralSubmission({
+    void (async () => {
+      const apiResult = await submitReferralApi({
         referrerCode: customer.referralCode,
         referrerName: customer.customerName,
         referrerMobile: customer.mobileNo,
         friendName,
         friendMobile: mobile,
         friendEmail: friendEmail || undefined,
+        branch: branch ?? "",
       });
-      setSuccess(sub);
+
+      if (apiResult.ok) {
+        setSuccess({
+          id: apiResult.submission.id,
+          referrerCode: apiResult.submission.referrerCode,
+          referrerName: apiResult.submission.referrerName,
+          referrerMobile: apiResult.submission.referrerMobile,
+          friendName: apiResult.submission.friendName,
+          friendMobile: apiResult.submission.friendMobile,
+          friendEmail: apiResult.submission.friendEmail,
+          referrerOffer: apiResult.submission.referrerOffer,
+          friendOffer: apiResult.submission.friendOffer,
+          createdAt: apiResult.submission.createdAt,
+        });
+      } else {
+        const sub = addReferralSubmission({
+          referrerCode: customer.referralCode,
+          referrerName: customer.customerName,
+          referrerMobile: customer.mobileNo,
+          friendName,
+          friendMobile: mobile,
+          friendEmail: friendEmail || undefined,
+        });
+        setSuccess(sub);
+        toast({ title: "Saved locally", description: apiResult.message, variant: "destructive" });
+      }
+
       setSubmissions(getSubmissionsForCode(customer.referralCode));
       setCustomer(getCustomerByCode(customer.referralCode));
       setFriendName("");
       setFriendMobile("");
       setFriendEmail("");
-    } finally {
       setSubmitting(false);
-    }
+    })();
   };
 
   if (loadingCustomer) {

@@ -7,7 +7,6 @@ export type HyOfferCustomer = {
   dealerName: string;
   referralCode: string;
   referralLink: string;
-  /** WhatsApp bulk-send status (stub until API) */
   deliveryStatus: WhatsAppDeliveryStatus;
   linkClicked: boolean;
   formSubmitted: boolean;
@@ -17,19 +16,21 @@ export type HyOfferCustomer = {
   failureReason?: string;
 };
 
+export type ReferralStatus = "new" | "contacted" | "qualified" | "won" | "lost";
+
 export type ReferralSubmission = {
   id: string;
-  /** Code of the person who shared the link */
   referrerCode: string;
   referrerName: string;
   referrerMobile: string;
-  /** Friend who filled the form */
   friendName: string;
   friendMobile: string;
   friendEmail?: string;
-  /** Offer amounts credited in this share */
   referrerOffer: number;
   friendOffer: number;
+  branch?: string;
+  status?: ReferralStatus;
+  admin_notes?: string | null;
   createdAt: string;
 };
 

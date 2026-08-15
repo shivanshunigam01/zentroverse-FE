@@ -1,38 +1,53 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { CheckCircle2, Download, FileSpreadsheet, FileText, Pencil, Plus, Search, Trash2 } from "lucide-react";
-import { loadList, loadObj, newId, saveList } from "@/lib/admin/store";
-import { seedCustomers, seedInvoices, seedReceipts, seedSettings } from "@/lib/admin/seed";
-import type { Customer, DocStatus, Invoice, Receipt, CompanySettings } from "@/lib/admin/types";
+import { CheckCircle2, Download, FileSpreadsheet, FileText, Pencil, Plus, RefreshCw, Search, Trash2 } from "lucide-react";
+import {
+  createInvoice,
+  deleteInvoice,
+  fetchCompanySettings,
+  fetchCustomers,
+  fetchInvoices,
+  markInvoicePaid,
+  updateInvoice,
+} from "@/lib/admin/crmApi";
+import { seedSettings } from "@/lib/admin/seed";
+import type { Customer, DocStatus, Invoice, CompanySettings } from "@/lib/admin/types";
 import { DocumentEditor, computeTotal } from "./DocumentEditor";
 import { downloadDocumentPdf } from "@/lib/admin/documentPdf";
 import { exportListToPdf, exportToExcel } from "@/lib/admin/exporters";
 import { toast } from "@/hooks/use-toast";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const STATUSES: DocStatus[] = ["draft", "sent", "paid", "overdue"];
 
-const empty = (gst: number): Invoice => ({
-  id: newId(), number: "INV-" + Math.floor(Math.random() * 9000 + 1000), customerId: "", date: new Date().toISOString().slice(0, 10),
-  items: [{ id: newId(), description: "", qty: 1, rate: 0 }], gstPercent: gst, status: "draft",
+const empty = (gst: number): Omit<Invoice, "id"> => ({
+  number: "", customerId: "", date: new Date().toISOString().slice(0, 10),
+  items: [{ id: crypto.randomUUID(), description: "", qty: 1, rate: 0 }], gstPercent: gst, status: "draft",
 });
 
 const AdminInvoices = () => {
-  const settings = loadObj<CompanySettings>("settings", seedSettings);
-  const customers = loadList<Customer>("customers", seedCustomers);
-  const [list, setList] = useState<Invoice[]>(() => loadList("invoices", seedInvoices));
+  const [settings, setSettings] = useState<CompanySettings>(seedSettings);
+  const [customers, setCustomers] = useState<Customer[]>([]);
+  const [list, setList] = useState<Invoice[] | null>(null);
   const [q, setQ] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
-  const [editing, setEditing] = useState<Invoice | null>(null);
+  const [editing, setEditing] = useState<(Invoice | Omit<Invoice, "id">) | null>(null);
 
-  const persist = (next: Invoice[]) => { setList(next); saveList("invoices", next); };
+  const load = () => {
+    setList(null);
+    Promise.all([fetchInvoices(), fetchCustomers(), fetchCompanySettings()])
+      .then(([invoices, cust, s]) => { setList(invoices); setCustomers(cust); setSettings(s); })
+      .catch((e) => toast({ title: "Failed to load", description: e.message, variant: "destructive" }));
+  };
+  useEffect(() => { load(); }, []);
 
   const filtered = useMemo(() => {
     const s = q.toLowerCase();
-    return list.filter((d) => {
+    return (list ?? []).filter((d) => {
       if (statusFilter !== "all" && d.status !== statusFilter) return false;
       if (!s) return true;
       const c = customers.find((x) => x.id === d.customerId);
@@ -40,26 +55,41 @@ const AdminInvoices = () => {
     });
   }, [list, q, statusFilter, customers]);
 
-  const save = (d: Invoice) => {
-    const idx = list.findIndex((x) => x.id === d.id);
-    persist(idx >= 0 ? list.map((x) => x.id === d.id ? d : x) : [d, ...list]);
-    setEditing(null);
-    toast({ title: "Invoice saved" });
+  const save = async (d: Invoice | Omit<Invoice, "id">) => {
+    try {
+      if ("id" in d && d.id && list?.some((x) => x.id === d.id)) {
+        const upd = await updateInvoice(d.id, d);
+        setList((ls) => ls?.map((x) => x.id === d.id ? upd : x) ?? null);
+      } else {
+        const { id: _id, ...body } = d as Invoice;
+        const created = await createInvoice(body);
+        setList((ls) => [created, ...(ls ?? [])]);
+      }
+      setEditing(null);
+      toast({ title: "Invoice saved" });
+    } catch (e) {
+      toast({ title: "Failed", description: (e as Error).message, variant: "destructive" });
+    }
   };
 
-  const remove = (id: string) => { persist(list.filter((d) => d.id !== id)); toast({ title: "Deleted" }); };
+  const remove = async (id: string) => {
+    try {
+      await deleteInvoice(id);
+      setList((ls) => ls?.filter((d) => d.id !== id) ?? null);
+      toast({ title: "Deleted" });
+    } catch (e) {
+      toast({ title: "Failed", description: (e as Error).message, variant: "destructive" });
+    }
+  };
 
-  const markPaid = (inv: Invoice) => {
-    const updated: Invoice = { ...inv, status: "paid", paidAt: new Date().toISOString().slice(0, 10) };
-    persist(list.map((x) => x.id === inv.id ? updated : x));
-    // Create receipt
-    const receipts = loadList<Receipt>("receipts", seedReceipts);
-    const r: Receipt = {
-      id: newId(), number: "RC-" + Math.floor(Math.random() * 9000 + 1000), invoiceId: inv.id,
-      customerId: inv.customerId, amount: Math.round(computeTotal(inv)), date: updated.paidAt!, mode: "Bank Transfer",
-    };
-    saveList("receipts", [r, ...receipts]);
-    toast({ title: "Marked as paid", description: "Receipt " + r.number + " generated." });
+  const markPaid = async (inv: Invoice) => {
+    try {
+      const result = await markInvoicePaid(inv.id);
+      setList((ls) => ls?.map((x) => x.id === inv.id ? result.invoice : x) ?? null);
+      toast({ title: "Marked as paid", description: `Receipt ${result.receipt.number} generated.` });
+    } catch (e) {
+      toast({ title: "Failed", description: (e as Error).message, variant: "destructive" });
+    }
   };
 
   const download = async (d: Invoice) => {

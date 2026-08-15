@@ -1,16 +1,23 @@
 import { useEffect, useMemo, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { RefreshCw } from "lucide-react";
-import { fetchLeads, type Lead } from "@/lib/admin/leadsApi";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Textarea } from "@/components/ui/textarea";
+import { RefreshCw, Save } from "lucide-react";
+import { fetchLeads, updateLead, type Lead, type LeadStatus } from "@/lib/admin/leadsApi";
 import { GROWTH_TOOLS } from "@/data/growthHubContent";
 import { Skeleton } from "@/components/ui/skeleton";
+import { toast } from "@/hooks/use-toast";
 
 const GROWTH_FORM_TYPES = new Set(["growth-tool", "ai-assistant", "calculator", "audit"]);
+const STATUSES: LeadStatus[] = ["new", "contacted", "qualified", "won", "lost"];
 
 const AdminGrowthHub = () => {
   const [leads, setLeads] = useState<Lead[] | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [open, setOpen] = useState<Lead | null>(null);
 
   const load = () => {
     setLeads(null);
@@ -69,7 +76,7 @@ const AdminGrowthHub = () => {
               </thead>
               <tbody>
                 {growthLeads.map((l) => (
-                  <tr key={l.id} className="border-t hover:bg-muted/30">
+                  <tr key={l.id} className="border-t hover:bg-muted/30 cursor-pointer" onClick={() => setOpen(l)}>
                     <td className="px-4 py-3 font-medium">{l.name}</td>
                     <td className="px-4 py-3 text-xs"><div>{l.email}</div><div className="text-muted-foreground">{l.phone}</div></td>
                     <td className="px-4 py-3 text-xs">{l.tool_id ?? l.form_type ?? "—"}</td>
@@ -87,12 +94,55 @@ const AdminGrowthHub = () => {
         </CardContent>
       </Card>
 
-      <Card>
-        <CardContent className="p-4 text-sm text-muted-foreground">
-          <p className="font-semibold text-foreground mb-2">Admin CMS</p>
-          <p>Manage homepage content, FAQs and testimonials in <strong>Content CMS</strong>. Tool logic and assessment questions are configured in <code className="text-xs">src/data/growthHubContent.ts</code>. Connect email/WhatsApp notifications via <code className="text-xs">LEAD_WEBHOOK_URL</code> and <code className="text-xs">WHATSAPP_NOTIFY_URL</code> in server .env.</p>
-        </CardContent>
-      </Card>
+      <Sheet open={!!open} onOpenChange={(v) => !v && setOpen(null)}>
+        <SheetContent className="overflow-y-auto">
+          {open && (
+            <>
+              <SheetHeader><SheetTitle>{open.name}</SheetTitle></SheetHeader>
+              <div className="mt-4 space-y-4 text-sm">
+                <p>{open.email} · {open.phone}</p>
+                <p className="text-muted-foreground">{open.report_summary ?? open.message}</p>
+                <div className="space-y-1.5">
+                  <Label>Status</Label>
+                  <Select
+                    value={open.status}
+                    onValueChange={async (v) => {
+                      try {
+                        const upd = await updateLead(open.id, { status: v as LeadStatus });
+                        setLeads((ls) => ls?.map((x) => x.id === open.id ? upd : x) ?? null);
+                        setOpen(upd);
+                        toast({ title: "Status updated" });
+                      } catch (e) {
+                        toast({ title: "Failed", description: (e as Error).message, variant: "destructive" });
+                      }
+                    }}
+                  >
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent>{STATUSES.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent>
+                  </Select>
+                </div>
+                <NotesEditor lead={open} onSave={async (notes) => {
+                  const upd = await updateLead(open.id, { admin_notes: notes });
+                  setLeads((ls) => ls?.map((x) => x.id === open.id ? upd : x) ?? null);
+                  setOpen(upd);
+                  toast({ title: "Notes saved" });
+                }} />
+              </div>
+            </>
+          )}
+        </SheetContent>
+      </Sheet>
+    </div>
+  );
+};
+
+const NotesEditor = ({ lead, onSave }: { lead: Lead; onSave: (n: string) => Promise<void> }) => {
+  const [notes, setNotes] = useState(lead.admin_notes ?? "");
+  return (
+    <div className="space-y-1.5">
+      <Label>Admin notes</Label>
+      <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={4} />
+      <Button size="sm" onClick={() => onSave(notes)}><Save className="h-4 w-4" /> Save notes</Button>
     </div>
   );
 };

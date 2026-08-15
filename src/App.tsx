@@ -46,6 +46,8 @@ import AdminCompany from "./pages/admin/content/AdminCompany.tsx";
 import AdminHeroSeo from "./pages/admin/content/AdminHeroSeo.tsx";
 import AdminFaqs from "./pages/admin/content/AdminFaqs.tsx";
 import AdminGrowthHub from "./pages/admin/AdminGrowthHub.tsx";
+import AdminSubmissions from "./pages/admin/AdminSubmissions.tsx";
+import AdminPulsarReferrals from "./pages/admin/AdminPulsarReferrals.tsx";
 import GrowthHubIndex from "./pages/GrowthHubIndex.tsx";
 import GrowthHubToolPage from "./pages/GrowthHubToolPage.tsx";
 import AskZentroAI from "./pages/AskZentroAI.tsx";
@@ -102,8 +104,10 @@ const AppRoutes = () => {
         <Route path="/admin/login" element={<AdminLogin />} />
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminDashboard />} />
+          <Route path="submissions" element={<AdminSubmissions />} />
           <Route path="leads" element={<AdminLeads />} />
           <Route path="bajaj-asd" element={<AdminBajajAsd />} />
+          <Route path="pulsar" element={<AdminPulsarReferrals />} />
           <Route path="customers" element={<AdminCustomers />} />
           <Route path="quotations" element={<AdminQuotations />} />
           <Route path="invoices" element={<AdminInvoices />} />

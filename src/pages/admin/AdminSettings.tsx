@@ -1,19 +1,26 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { loadObj, saveObj } from "@/lib/admin/store";
+import { fetchCompanySettings, saveCompanySettings } from "@/lib/admin/crmApi";
 import { seedSettings } from "@/lib/admin/seed";
 import type { CompanySettings } from "@/lib/admin/types";
 import logoFallback from "@/assets/zentroverse-logo.jpg";
 import { notifyContactUpdated } from "@/lib/siteContact";
+import { toast } from "@/hooks/use-toast";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const AdminSettings = () => {
-  const [s, setS] = useState<CompanySettings>(() => loadObj("settings", seedSettings));
+  const [s, setS] = useState<CompanySettings | null>(null);
 
-  const set = <K extends keyof CompanySettings>(k: K, v: CompanySettings[K]) => setS((p) => ({ ...p, [k]: v }));
+  useEffect(() => {
+    fetchCompanySettings().then(setS).catch(() => setS(seedSettings));
+  }, []);
+
+  const set = <K extends keyof CompanySettings>(k: K, v: CompanySettings[K]) =>
+    setS((p) => (p ? { ...p, [k]: v } : p));
 
   const onLogo = (file: File) => {
     const reader = new FileReader();
@@ -21,11 +28,21 @@ const AdminSettings = () => {
     reader.readAsDataURL(file);
   };
 
-  const save = () => {
-    saveObj("settings", s);
-    notifyContactUpdated();
-    toast({ title: "Settings saved" });
+  const save = async () => {
+    if (!s) return;
+    try {
+      const saved = await saveCompanySettings(s);
+      setS(saved);
+      notifyContactUpdated();
+      toast({ title: "Settings saved" });
+    } catch (e) {
+      toast({ title: "Failed", description: (e as Error).message, variant: "destructive" });
+    }
   };
+
+  if (!s) {
+    return <div className="space-y-3">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-24 w-full" />)}</div>;
+  }
 
   return (
     <div className="space-y-5 max-w-3xl">
@@ -54,9 +71,6 @@ const AdminSettings = () => {
           <Field label="Company name"><Input value={s.name} onChange={(e) => set("name", e.target.value)} /></Field>
           <Field label="GSTIN"><Input value={s.gstin} onChange={(e) => set("gstin", e.target.value)} /></Field>
           <Field label="Phone"><Input value={s.phone} onChange={(e) => set("phone", e.target.value)} /></Field>
-          <p className="sm:col-span-2 text-xs text-muted-foreground -mt-1">
-            Used on invoices and as fallback for the header Contact button (if not set in Content CMS).
-          </p>
           <Field label="Email"><Input value={s.email} onChange={(e) => set("email", e.target.value)} /></Field>
           <Field label="Default GST %"><Input type="number" value={s.defaultGstPercent} onChange={(e) => set("defaultGstPercent", Number(e.target.value))} /></Field>
           <Field label="Address" full><Textarea rows={2} value={s.address} onChange={(e) => set("address", e.target.value)} /></Field>

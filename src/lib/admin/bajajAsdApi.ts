@@ -1,5 +1,5 @@
 import { apiUrl, API_ROUTES } from "@/config/api";
-import { ADMIN_TOKEN } from "./auth";
+import { adminHeaders } from "./auth";
 import type { LeadStatus } from "./leadsApi";
 
 export type BajajAsdApplicationRecord = {
@@ -45,10 +45,7 @@ export type BajajAsdApplicationRecord = {
   updated_at: string;
 };
 
-const headers = () => ({
-  "Content-Type": "application/json",
-  "x-admin-token": ADMIN_TOKEN,
-});
+const headers = () => adminHeaders();
 
 const call = async (path: string, init: RequestInit = {}) => {
   let res: Response;

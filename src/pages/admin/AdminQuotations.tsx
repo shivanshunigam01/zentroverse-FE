@@ -1,60 +1,89 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Download, FileSpreadsheet, FileText, Pencil, Plus, Search, Trash2, ArrowRight } from "lucide-react";
-import { loadList, newId, saveList } from "@/lib/admin/store";
-import { seedCustomers, seedInvoices, seedQuotations, seedSettings } from "@/lib/admin/seed";
-import type { Customer, DocStatus, Invoice, Quotation, CompanySettings } from "@/lib/admin/types";
+import { Download, FileSpreadsheet, FileText, Pencil, Plus, RefreshCw, Search, Trash2, ArrowRight } from "lucide-react";
+import {
+  convertQuotationToInvoice,
+  createQuotation,
+  deleteQuotation,
+  fetchCompanySettings,
+  fetchCustomers,
+  fetchQuotations,
+  updateQuotation,
+} from "@/lib/admin/crmApi";
+import { seedSettings } from "@/lib/admin/seed";
+import type { Customer, Quotation, CompanySettings } from "@/lib/admin/types";
 import { DocumentEditor, computeTotal } from "./DocumentEditor";
 import { downloadDocumentPdf } from "@/lib/admin/documentPdf";
 import { exportListToPdf, exportToExcel } from "@/lib/admin/exporters";
 import { toast } from "@/hooks/use-toast";
-import { loadObj } from "@/lib/admin/store";
+import { Skeleton } from "@/components/ui/skeleton";
 
-const STATUSES: DocStatus[] = ["draft", "sent", "accepted", "expired"];
-
-const empty = (gst: number): Quotation => ({
-  id: newId(), number: "QT-" + Math.floor(Math.random() * 9000 + 1000), customerId: "", date: new Date().toISOString().slice(0, 10),
-  items: [{ id: newId(), description: "", qty: 1, rate: 0 }], gstPercent: gst, status: "draft",
+const empty = (gst: number): Omit<Quotation, "id"> => ({
+  number: "", customerId: "", date: new Date().toISOString().slice(0, 10),
+  items: [{ id: crypto.randomUUID(), description: "", qty: 1, rate: 0 }], gstPercent: gst, status: "draft",
 });
 
 const AdminQuotations = () => {
-  const settings = loadObj<CompanySettings>("settings", seedSettings);
-  const customers = loadList<Customer>("customers", seedCustomers);
-  const [list, setList] = useState<Quotation[]>(() => loadList("quotations", seedQuotations));
+  const [settings, setSettings] = useState<CompanySettings>(seedSettings);
+  const [customers, setCustomers] = useState<Customer[]>([]);
+  const [list, setList] = useState<Quotation[] | null>(null);
   const [q, setQ] = useState("");
-  const [editing, setEditing] = useState<Quotation | null>(null);
+  const [editing, setEditing] = useState<(Quotation | Omit<Quotation, "id">) | null>(null);
 
-  const persist = (next: Quotation[]) => { setList(next); saveList("quotations", next); };
+  const load = () => {
+    setList(null);
+    Promise.all([fetchQuotations(), fetchCustomers(), fetchCompanySettings()])
+      .then(([qts, cust, s]) => { setList(qts); setCustomers(cust); setSettings(s); })
+      .catch((e) => toast({ title: "Failed to load", description: e.message, variant: "destructive" }));
+  };
+  useEffect(() => { load(); }, []);
 
   const filtered = useMemo(() => {
     const s = q.toLowerCase();
-    return list.filter((d) => {
+    return (list ?? []).filter((d) => {
       if (!s) return true;
       const c = customers.find((x) => x.id === d.customerId);
       return [d.number, c?.name, c?.company].filter(Boolean).some((v) => v!.toLowerCase().includes(s));
     });
   }, [list, q, customers]);
 
-  const save = (d: Quotation) => {
-    const idx = list.findIndex((x) => x.id === d.id);
-    persist(idx >= 0 ? list.map((x) => x.id === d.id ? d : x) : [d, ...list]);
-    setEditing(null);
-    toast({ title: "Quotation saved" });
+  const save = async (d: Quotation | Omit<Quotation, "id">) => {
+    try {
+      if ("id" in d && d.id && list?.some((x) => x.id === d.id)) {
+        const upd = await updateQuotation(d.id, d);
+        setList((ls) => ls?.map((x) => x.id === d.id ? upd : x) ?? null);
+      } else {
+        const { id: _id, ...body } = d as Quotation;
+        const created = await createQuotation(body);
+        setList((ls) => [created, ...(ls ?? [])]);
+      }
+      setEditing(null);
+      toast({ title: "Quotation saved" });
+    } catch (e) {
+      toast({ title: "Failed", description: (e as Error).message, variant: "destructive" });
+    }
   };
 
-  const remove = (id: string) => { persist(list.filter((d) => d.id !== id)); toast({ title: "Deleted" }); };
+  const remove = async (id: string) => {
+    try {
+      await deleteQuotation(id);
+      setList((ls) => ls?.filter((d) => d.id !== id) ?? null);
+      toast({ title: "Deleted" });
+    } catch (e) {
+      toast({ title: "Failed", description: (e as Error).message, variant: "destructive" });
+    }
+  };
 
-  const convert = (qt: Quotation) => {
-    const invoices = loadList<Invoice>("invoices", seedInvoices);
-    const inv: Invoice = {
-      ...qt, id: newId(), number: "INV-" + Math.floor(Math.random() * 9000 + 1000), status: "sent", quotationId: qt.id,
-      date: new Date().toISOString().slice(0, 10),
-    };
-    saveList("invoices", [inv, ...invoices]);
-    toast({ title: "Converted to invoice", description: inv.number });
+  const convert = async (qt: Quotation) => {
+    try {
+      const inv = await convertQuotationToInvoice(qt.id);
+      toast({ title: "Converted to invoice", description: inv.number });
+    } catch (e) {
+      toast({ title: "Failed", description: (e as Error).message, variant: "destructive" });
+    }
   };
 
   const download = async (d: Quotation) => {

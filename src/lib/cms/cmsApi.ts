@@ -1,5 +1,5 @@
 import { apiUrl } from "@/config/api";
-import { ADMIN_TOKEN } from "@/lib/admin/auth";
+import { adminHeaders } from "@/lib/admin/auth";
 import type {
   CaseStudy,
   CmsContent,
@@ -15,10 +15,7 @@ import type { CmsArraySectionSlug, CmsScalarSectionSlug, CmsSectionSlug } from "
 
 export type { CmsSectionSlug, CmsArraySectionSlug, CmsScalarSectionSlug };
 
-const adminHeaders = () => ({
-  "Content-Type": "application/json",
-  "x-admin-token": ADMIN_TOKEN,
-});
+const adminHeadersFn = () => adminHeaders();
 
 let cmsFetchInFlight: Promise<CmsContent | null> | null = null;
 
@@ -45,7 +42,7 @@ export async function saveCms(cms: CmsContent): Promise<{ ok: true; cms: CmsCont
   try {
     const res = await fetch(apiUrl("/api/cms"), {
       method: "PUT",
-      headers: adminHeaders(),
+      headers: adminHeadersFn(),
       body: JSON.stringify(cms),
     });
     const data = await res.json().catch(() => ({}));
@@ -91,7 +88,7 @@ export async function saveCmsSection(
 
     const res = await fetch(apiUrl(`/api/cms/sections/${section}`), {
       method: "PUT",
-      headers: adminHeaders(),
+      headers: adminHeadersFn(),
       body: JSON.stringify(body),
     });
     const data = await res.json().catch(() => ({}));
@@ -108,7 +105,7 @@ export async function saveCmsCompany(
   try {
     const res = await fetch(apiUrl("/api/cms/sections/company"), {
       method: "PUT",
-      headers: adminHeaders(),
+      headers: adminHeadersFn(),
       body: JSON.stringify({ company }),
     });
     const data = await res.json().catch(() => ({}));
@@ -126,7 +123,7 @@ export async function saveCmsHeroSeo(
   try {
     const res = await fetch(apiUrl("/api/cms/sections/hero-seo"), {
       method: "PUT",
-      headers: adminHeaders(),
+      headers: adminHeadersFn(),
       body: JSON.stringify({ hero, meta }),
     });
     const data = await res.json().catch(() => ({}));
@@ -144,7 +141,7 @@ export async function uploadMedia(
 ): Promise<MediaUploadResult> {
   const res = await fetch(apiUrl("/api/media/upload"), {
     method: "POST",
-    headers: adminHeaders(),
+    headers: adminHeadersFn(),
     body: JSON.stringify({ file, folder, resourceType }),
   });
   const data = await res.json().catch(() => ({}));
@@ -154,7 +151,7 @@ export async function uploadMedia(
 
 export async function cloudinaryConfigured(): Promise<boolean> {
   try {
-    const res = await fetch(apiUrl("/api/media/status"), { headers: { "x-admin-token": ADMIN_TOKEN } });
+    const res = await fetch(apiUrl("/api/media/status"), { headers: adminHeadersFn() });
     if (!res.ok) return false;
     const data = await res.json();
     return Boolean(data.configured);
