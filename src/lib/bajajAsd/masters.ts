@@ -191,20 +191,33 @@ export const SPACE_STATUS = [
   "Currently not available",
 ] as const;
 
-export const SPACE_SIZE = [
-  "Below 500 sq.ft.",
-  "500–1000 sq.ft.",
-  "1000–1500 sq.ft.",
-  "1500–2500 sq.ft.",
-  "Above 2500 sq.ft.",
+export const SHOWROOM_SPACE = [
+  "1000 sq.ft.",
+  "Below 1000 sq.ft.",
+  "Above 1000 sq.ft.",
   "Not sure",
 ] as const;
 
+export const WORKSHOP_SPACE = [
+  "1000 sq.ft.",
+  "Below 1000 sq.ft.",
+  "Above 1000 sq.ft.",
+  "Not sure",
+] as const;
+
+export const ASD_SPACE_DEFAULTS = {
+  frontage: "25 ft",
+  showroomSpace: "1000 sq.ft.",
+  workshopSpace: "1000 sq.ft.",
+} as const;
+
 export const FRONTAGE = [
-  "Below 10 ft",
-  "10–15 ft",
+  "25 ft",
+  "20–25 ft",
   "15–20 ft",
-  "Above 20 ft",
+  "10–15 ft",
+  "Below 10 ft",
+  "Above 25 ft",
   "Not sure",
 ] as const;
 

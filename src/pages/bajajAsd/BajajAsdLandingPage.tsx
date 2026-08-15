@@ -37,17 +37,19 @@ import { toast } from "@/hooks/use-toast";
 import {
   BUSINESS_TYPES,
   formatLocationSummary,
+  ASD_SPACE_DEFAULTS,
   FRONTAGE,
   getDistrictsForState,
   getLocationOptions,
   INVESTMENT_CAPACITY,
   parseLocationId,
   resolveLocationFromQuery,
-  SPACE_SIZE,
+  SHOWROOM_SPACE,
   SPACE_STATUS,
   START_TIMELINE,
   STATE_CODES,
   STATES,
+  WORKSHOP_SPACE,
   YEARS_IN_BUSINESS,
 } from "@/lib/bajajAsd/masters";
 import { submitBajajAsdApplication } from "@/lib/bajajAsd/submitApplication";
@@ -149,8 +151,9 @@ const EMPTY_FORM: FormDraft = {
   oem_brand: "",
   investment_capacity: "",
   space_status: "",
-  space_size: "",
-  frontage: "",
+  showroom_space: ASD_SPACE_DEFAULTS.showroomSpace,
+  workshop_space: ASD_SPACE_DEFAULTS.workshopSpace,
+  frontage: ASD_SPACE_DEFAULTS.frontage,
   start_timeline: "",
   applicant_remarks: "",
   contact_consent: false,
@@ -523,7 +526,7 @@ const BajajAsdLandingPage = () => {
                             <Field label="Full name *">
                               <Input value={form.applicant_name} onChange={(e) => patch("applicant_name", e.target.value)} placeholder="Full name" className={inputClass} maxLength={80} autoFocus />
                             </Field>
-                            <div className="grid sm:grid-cols-2 gap-3.5">
+                            <div className="grid sm:grid-cols-2 gap-3.5 items-start">
                               <Field label="Mobile / WhatsApp *">
                                 <Input inputMode="numeric" value={form.mobile} onChange={(e) => patch("mobile", e.target.value)} placeholder="9876543210" className={inputClass} maxLength={14} />
                               </Field>
@@ -531,7 +534,7 @@ const BajajAsdLandingPage = () => {
                                 <Input inputMode="numeric" value={form.alternate_mobile} onChange={(e) => patch("alternate_mobile", e.target.value)} placeholder="Alternate" className={inputClass} maxLength={14} />
                               </Field>
                             </div>
-                            <div className="grid sm:grid-cols-2 gap-3.5">
+                            <div className="grid sm:grid-cols-2 gap-3.5 items-start">
                               <Field label="Email" hint="Optional">
                                 <Input type="email" value={form.email} onChange={(e) => patch("email", e.target.value)} placeholder="you@email.com" className={inputClass} />
                               </Field>
@@ -595,7 +598,7 @@ const BajajAsdLandingPage = () => {
                                 <Input value={form.oem_brand} onChange={(e) => patch("oem_brand", e.target.value)} placeholder="Brand name" className={inputClass} maxLength={100} />
                               </Field>
                             ) : null}
-                            <div className="grid sm:grid-cols-2 gap-3.5">
+                            <div className="grid sm:grid-cols-2 gap-3.5 items-start">
                               <Field label="PAN" hint="Optional · e.g. ABCDE1234F">
                                 <Input
                                   value={form.pan}
@@ -636,24 +639,32 @@ const BajajAsdLandingPage = () => {
                                 </SelectContent>
                               </Select>
                             </Field>
-                            <div className="grid sm:grid-cols-2 gap-3.5">
-                              <Field label="Available space" hint="Optional">
-                                <Select modal={false} value={form.space_size || undefined} onValueChange={(v) => patch("space_size", v)}>
-                                  <SelectTrigger className={inputClass}><SelectValue placeholder="Optional" /></SelectTrigger>
+                            <div className="grid sm:grid-cols-2 gap-3.5 items-start">
+                              <Field label="Showroom space *">
+                                <Select modal={false} value={form.showroom_space} onValueChange={(v) => patch("showroom_space", v)}>
+                                  <SelectTrigger className={inputClass}><SelectValue placeholder="Select showroom space" /></SelectTrigger>
                                   <SelectContent {...selectMenuProps}>
-                                    {SPACE_SIZE.map((o) => (<SelectItem key={o} value={o}>{o}</SelectItem>))}
+                                    {SHOWROOM_SPACE.map((o) => (<SelectItem key={o} value={o}>{o}</SelectItem>))}
                                   </SelectContent>
                                 </Select>
                               </Field>
-                              <Field label="Frontage" hint="Optional">
-                                <Select modal={false} value={form.frontage || undefined} onValueChange={(v) => patch("frontage", v)}>
-                                  <SelectTrigger className={inputClass}><SelectValue placeholder="Optional" /></SelectTrigger>
+                              <Field label="Workshop space *">
+                                <Select modal={false} value={form.workshop_space} onValueChange={(v) => patch("workshop_space", v)}>
+                                  <SelectTrigger className={inputClass}><SelectValue placeholder="Select workshop space" /></SelectTrigger>
                                   <SelectContent {...selectMenuProps}>
-                                    {FRONTAGE.map((o) => (<SelectItem key={o} value={o}>{o}</SelectItem>))}
+                                    {WORKSHOP_SPACE.map((o) => (<SelectItem key={o} value={o}>{o}</SelectItem>))}
                                   </SelectContent>
                                 </Select>
                               </Field>
                             </div>
+                            <Field label="Frontage *">
+                              <Select modal={false} value={form.frontage} onValueChange={(v) => patch("frontage", v)}>
+                                <SelectTrigger className={inputClass}><SelectValue placeholder="Select frontage" /></SelectTrigger>
+                                <SelectContent {...selectMenuProps}>
+                                  {FRONTAGE.map((o) => (<SelectItem key={o} value={o}>{o}</SelectItem>))}
+                                </SelectContent>
+                              </Select>
+                            </Field>
                           </>
                         )}
 
@@ -847,9 +858,11 @@ function StepPills({
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
-    <div className="space-y-1.5">
-      <Label className="text-slate-800 font-semibold text-sm leading-snug">{label}</Label>
-      {hint ? <p className="text-[11px] text-slate-500 -mt-0.5">{hint}</p> : null}
+    <div className="flex h-full flex-col gap-1.5">
+      <div className="min-h-[3rem]">
+        <Label className="text-slate-800 font-semibold text-sm leading-snug block">{label}</Label>
+        <p className="mt-0.5 min-h-[1rem] text-[11px] leading-snug text-slate-500">{hint ?? "\u00a0"}</p>
+      </div>
       {children}
     </div>
   );

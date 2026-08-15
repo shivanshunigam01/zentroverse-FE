@@ -311,8 +311,9 @@ const AdminBajajAsd = () => {
                 <Section title="Investment & Space">
                   <Detail label="Investment Capacity" value={open.investment_capacity} />
                   <Detail label="Space Status" value={open.space_status} />
-                  {open.space_size && <Detail label="Space Size" value={open.space_size} />}
-                  {open.frontage && <Detail label="Frontage" value={open.frontage} />}
+                  <Detail label="Showroom Space" value={open.showroom_space || "—"} />
+                  <Detail label="Workshop Space" value={open.workshop_space || "—"} />
+                  <Detail label="Frontage" value={open.frontage || "—"} />
                   <Detail label="Start Timeline" value={open.start_timeline} />
                   <Detail label="Lead Score" value={String(open.lead_score)} />
                 </Section>

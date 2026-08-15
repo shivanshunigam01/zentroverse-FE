@@ -26,7 +26,8 @@ export type BajajAsdApplication = {
   oem_brand: string;
   investment_capacity: string;
   space_status: string;
-  space_size: string;
+  showroom_space: string;
+  workshop_space: string;
   frontage: string;
   start_timeline: string;
   applicant_remarks: string;
@@ -43,7 +44,8 @@ export function computeLeadScore(form: Pick<
   | "years_in_business"
   | "investment_capacity"
   | "space_status"
-  | "space_size"
+  | "showroom_space"
+  | "workshop_space"
   | "frontage"
   | "start_timeline"
 >): number {
@@ -78,8 +80,9 @@ export function computeLeadScore(form: Pick<
   };
   if (form.space_status) score += spaceScore[form.space_status] ?? 0;
 
-  if (form.space_size && form.space_size !== "Not sure") score += 5;
-  if (form.frontage && form.frontage !== "Not sure") score += 5;
+  if (form.showroom_space && form.showroom_space !== "Not sure") score += 3;
+  if (form.workshop_space && form.workshop_space !== "Not sure") score += 3;
+  if (form.frontage && form.frontage !== "Not sure") score += 4;
 
   const timelineScore: Record<string, number> = {
     Immediately: 20,
@@ -225,6 +228,15 @@ export function validateStep(step: number, form: FormDraft): ValidationResult {
       if (!form.space_status) {
         return { ok: false, message: "Select commercial space availability." };
       }
+      if (!form.showroom_space) {
+        return { ok: false, message: "Select showroom space." };
+      }
+      if (!form.workshop_space) {
+        return { ok: false, message: "Select workshop space." };
+      }
+      if (!form.frontage) {
+        return { ok: false, message: "Select frontage." };
+      }
       return { ok: true };
     }
     case 4: {
@@ -333,6 +345,15 @@ export function validateApplication(
   }
   if (!form.space_status) {
     return { ok: false, message: "Select commercial space availability." };
+  }
+  if (!form.showroom_space) {
+    return { ok: false, message: "Select showroom space." };
+  }
+  if (!form.workshop_space) {
+    return { ok: false, message: "Select workshop space." };
+  }
+  if (!form.frontage) {
+    return { ok: false, message: "Select frontage." };
   }
   if (!form.start_timeline) {
     return { ok: false, message: "Select when you can start." };

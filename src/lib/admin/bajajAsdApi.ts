@@ -26,6 +26,8 @@ export type BajajAsdApplicationRecord = {
   oem_brand: string;
   investment_capacity: string;
   space_status: string;
+  showroom_space: string;
+  workshop_space: string;
   space_size: string;
   frontage: string;
   start_timeline: string;
