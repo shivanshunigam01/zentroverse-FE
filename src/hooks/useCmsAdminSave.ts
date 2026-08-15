@@ -14,6 +14,7 @@ export function useCmsAdminSave() {
       writeCmsCache(merged);
       notifyContactUpdated();
       window.dispatchEvent(new Event(CMS_UPDATED_EVENT));
+      // Single explicit refetch after admin save (event listener only syncs cache).
       await refresh();
     },
     [refresh],

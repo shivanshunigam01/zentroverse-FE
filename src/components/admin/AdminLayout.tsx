@@ -12,6 +12,7 @@ import {
   Menu,
   X,
   Brain,
+  Bike,
 } from "lucide-react";
 import { adminLogout, isAdminAuthed } from "@/lib/admin/auth";
 import { Button } from "@/components/ui/button";
@@ -23,6 +24,7 @@ import { CMS_NAV } from "@/lib/cms/sections";
 const mainNav = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, end: true },
   { to: "/admin/leads", label: "Enquiries", icon: Inbox },
+  { to: "/admin/bajaj-asd", label: "Bajaj ASD", icon: Bike },
   { to: "/admin/growth-hub", label: "Growth Hub", icon: Brain },
   { to: "/admin/customers", label: "Customers", icon: Users },
   { to: "/admin/quotations", label: "Quotations", icon: ClipboardList },

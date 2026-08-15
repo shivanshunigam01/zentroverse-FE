@@ -26,21 +26,24 @@ export function CmsProvider({ children }: { children: ReactNode }) {
     const merged = mergeCms(remote ?? readCmsCache());
     setCms(merged);
     writeCmsCache(merged);
-    window.dispatchEvent(new Event(CMS_UPDATED_EVENT));
+    setLoading(false);
+  }, []);
+
+  const syncFromCache = useCallback(() => {
+    setCms(mergeCms(readCmsCache()));
     setLoading(false);
   }, []);
 
   useEffect(() => {
-    refresh();
+    void refresh();
   }, [refresh]);
 
+  // Sync from localStorage when admin publishes — do NOT re-fetch /api/cms here
+  // (refresh() used to dispatch CMS_UPDATED_EVENT, which re-triggered refresh → infinite loop).
   useEffect(() => {
-    const onUpdated = () => {
-      void refresh();
-    };
-    window.addEventListener(CMS_UPDATED_EVENT, onUpdated);
-    return () => window.removeEventListener(CMS_UPDATED_EVENT, onUpdated);
-  }, [refresh]);
+    window.addEventListener(CMS_UPDATED_EVENT, syncFromCache);
+    return () => window.removeEventListener(CMS_UPDATED_EVENT, syncFromCache);
+  }, [syncFromCache]);
 
   const value = useMemo(() => ({ cms, loading, refresh }), [cms, loading, refresh]);
 

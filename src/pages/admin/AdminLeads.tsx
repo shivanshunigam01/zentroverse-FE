@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -28,6 +29,7 @@ const AdminLeads = () => {
   const [q, setQ] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [bizFilter, setBizFilter] = useState<string>("all");
+  const [formFilter, setFormFilter] = useState<string>("all");
   const [open, setOpen] = useState<Lead | null>(null);
 
   const load = () => {
@@ -44,12 +46,22 @@ const AdminLeads = () => {
     return leads.filter((l) => {
       if (statusFilter !== "all" && l.status !== statusFilter) return false;
       if (bizFilter !== "all" && l.business_type !== bizFilter) return false;
+      if (formFilter !== "all" && (l.form_type ?? "contact") !== formFilter) return false;
       if (!s) return true;
-      return [l.name, l.email, l.phone, l.city, l.product_interest, l.message, l.source].some((v) =>
+      return [l.name, l.email, l.phone, l.city, l.product_interest, l.message, l.source, l.report_summary].some((v) =>
         v?.toLowerCase().includes(s),
       );
     });
-  }, [leads, q, statusFilter, bizFilter]);
+  }, [leads, q, statusFilter, bizFilter, formFilter]);
+
+  const parseBajajAsd = (lead: Lead) => {
+    if (!lead.report_data) return null;
+    try {
+      return JSON.parse(lead.report_data) as Record<string, string | number | boolean | null>;
+    } catch {
+      return null;
+    }
+  };
 
   const rows = filtered.map((l) => ({
     Name: l.name, Phone: l.phone, Email: l.email, City: l.city ?? "", Business: l.business_type ?? "",
@@ -102,7 +114,7 @@ const AdminLeads = () => {
       </div>
 
       <Card>
-        <CardContent className="p-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <CardContent className="p-4 grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <div className="relative">
             <Search className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <Input placeholder="Search name, email, phone…" value={q} onChange={(e) => setQ(e.target.value)} className="pl-9" />
@@ -112,6 +124,14 @@ const AdminLeads = () => {
             <SelectContent>
               <SelectItem value="all">All statuses</SelectItem>
               {STATUSES.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}
+            </SelectContent>
+          </Select>
+          <Select value={formFilter} onValueChange={setFormFilter}>
+            <SelectTrigger><SelectValue placeholder="Form type" /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All forms</SelectItem>
+              <SelectItem value="contact">Contact</SelectItem>
+              <SelectItem value="bajaj_asd">Bajaj ASD</SelectItem>
             </SelectContent>
           </Select>
           <Select value={bizFilter} onValueChange={setBizFilter}>
@@ -156,6 +176,9 @@ const AdminLeads = () => {
                       <div className="truncate text-muted-foreground" title={l.message ?? undefined}>
                         {l.message?.split("\n")[0] ?? l.product_interest ?? "—"}
                       </div>
+                      {l.form_type === "bajaj_asd" && l.score != null && (
+                        <div className="text-[10px] font-bold text-[#0054A6] mt-0.5">Score {l.score}</div>
+                      )}
                       {l.source && <div className="text-[10px] uppercase tracking-wide text-muted-foreground/80 mt-0.5">{l.source}</div>}
                     </td>
                     <td className="px-4 py-3 text-xs">{l.city ?? "—"}</td>
@@ -205,6 +228,32 @@ const AdminLeads = () => {
                 <Detail label="Product Interest" value={open.product_interest ?? "—"} />
                 <Detail label="Source" value={open.source ?? "website"} />
                 <Detail label="Created" value={new Date(open.created_at).toLocaleString()} />
+                {open.report_summary && <Detail label="Summary" value={open.report_summary} />}
+                {open.score != null && <Detail label="Lead Score" value={String(open.score)} />}
+                {open.form_type === "bajaj_asd" && parseBajajAsd(open) && (
+                  <div className="space-y-2">
+                    <Label className="text-xs uppercase text-muted-foreground">Bajaj ASD Application</Label>
+                    <div className="bg-muted/40 p-3 rounded-lg space-y-1 text-xs">
+                      {[
+                        ["ASD Location", parseBajajAsd(open)?.target_location_label],
+                        ["Investment", parseBajajAsd(open)?.investment_capacity],
+                        ["Space", parseBajajAsd(open)?.space_status],
+                        ["Timeline", parseBajajAsd(open)?.start_timeline],
+                        ["Existing OEM", parseBajajAsd(open)?.existing_oem],
+                      ].map(([label, val]) =>
+                        val ? (
+                          <div key={String(label)} className="flex justify-between gap-2">
+                            <span className="text-muted-foreground">{label}</span>
+                            <span className="font-medium text-right">{String(val)}</span>
+                          </div>
+                        ) : null,
+                      )}
+                    </div>
+                    <Button size="sm" variant="outline" asChild>
+                      <Link to="/admin/bajaj-asd">View full application in Bajaj ASD →</Link>
+                    </Button>
+                  </div>
+                )}
                 {open.message && (
                   <div>
                     <Label className="text-xs uppercase text-muted-foreground">Message</Label>

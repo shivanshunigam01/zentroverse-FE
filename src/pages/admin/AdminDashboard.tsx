@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Inbox, Users, FileText, IndianRupee } from "lucide-react";
+import { Inbox, Users, FileText, IndianRupee, Bike } from "lucide-react";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { fetchLeads, type Lead } from "@/lib/admin/leadsApi";
+import { fetchBajajAsdApplications } from "@/lib/admin/bajajAsdApi";
 import { loadList } from "@/lib/admin/store";
 import { seedCustomers, seedInvoices } from "@/lib/admin/seed";
 import type { Customer, Invoice } from "@/lib/admin/types";
@@ -19,16 +21,21 @@ const monthly = [
 
 const AdminDashboard = () => {
   const [leads, setLeads] = useState<Lead[] | null>(null);
+  const [asdCount, setAsdCount] = useState<number | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const customers = loadList<Customer>("customers", seedCustomers);
   const invoices = loadList<Invoice>("invoices", seedInvoices);
 
   useEffect(() => {
     fetchLeads().then(setLeads).catch((e) => setErr(e.message));
+    fetchBajajAsdApplications()
+      .then((apps) => setAsdCount(apps.length))
+      .catch(() => setAsdCount(null));
   }, []);
 
   const weekAgo = Date.now() - 7 * 86400000;
   const newThisWeek = (leads ?? []).filter((l) => new Date(l.created_at).getTime() > weekAgo).length;
+  const bajajAsdLeads = (leads ?? []).filter((l) => l.form_type === "bajaj_asd").length;
   const pendingInv = invoices.filter((i) => i.status !== "paid").length;
   const revenue = invoices
     .filter((i) => i.status === "paid")
@@ -48,7 +55,7 @@ const AdminDashboard = () => {
         <p className="text-sm text-muted-foreground">Overview of leads, customers and revenue.</p>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 md:gap-4">
         {stats.map((s) => (
           <Card key={s.label}>
             <CardContent className="p-4 md:p-5">
@@ -61,6 +68,18 @@ const AdminDashboard = () => {
             </CardContent>
           </Card>
         ))}
+        <Card>
+          <CardContent className="p-4 md:p-5">
+            <div className="flex items-start justify-between">
+              <div className="text-xs text-muted-foreground">Bajaj ASD</div>
+              <Bike className="h-4 w-4 text-[#0054A6]" />
+            </div>
+            <div className="text-xl md:text-2xl font-extrabold mt-2">{asdCount ?? bajajAsdLeads}</div>
+            <Link to="/admin/bajaj-asd" className="text-[11px] text-[#0054A6] hover:underline mt-1 inline-block">
+              Manage applications →
+            </Link>
+          </CardContent>
+        </Card>
       </div>
 
       <div className="grid lg:grid-cols-3 gap-4">

@@ -20,15 +20,25 @@ const adminHeaders = () => ({
   "x-admin-token": ADMIN_TOKEN,
 });
 
+let cmsFetchInFlight: Promise<CmsContent | null> | null = null;
+
 export async function fetchCms(): Promise<CmsContent | null> {
-  try {
-    const res = await fetch(apiUrl("/api/cms"));
-    if (!res.ok) return null;
-    const data = await res.json();
-    return data.cms as CmsContent;
-  } catch {
-    return null;
-  }
+  if (cmsFetchInFlight) return cmsFetchInFlight;
+
+  cmsFetchInFlight = (async () => {
+    try {
+      const res = await fetch(apiUrl("/api/cms"));
+      if (!res.ok) return null;
+      const data = await res.json();
+      return data.cms as CmsContent;
+    } catch {
+      return null;
+    } finally {
+      cmsFetchInFlight = null;
+    }
+  })();
+
+  return cmsFetchInFlight;
 }
 
 export async function saveCms(cms: CmsContent): Promise<{ ok: true; cms: CmsContent } | { ok: false; error: string }> {

@@ -16,6 +16,7 @@ import AdminLogin from "./pages/admin/AdminLogin.tsx";
 import AdminLayout from "./components/admin/AdminLayout.tsx";
 import AdminDashboard from "./pages/admin/AdminDashboard.tsx";
 import AdminLeads from "./pages/admin/AdminLeads.tsx";
+import AdminBajajAsd from "./pages/admin/AdminBajajAsd.tsx";
 import AdminCustomers from "./pages/admin/AdminCustomers.tsx";
 import AdminQuotations from "./pages/admin/AdminQuotations.tsx";
 import AdminInvoices from "./pages/admin/AdminInvoices.tsx";
@@ -56,6 +57,7 @@ import ContactPage from "./pages/ContactPage.tsx";
 import HyOffersLogin from "./pages/hyOffers/HyOffersLogin.tsx";
 import HyOffersDashboard from "./pages/hyOffers/HyOffersDashboard.tsx";
 import ReferralLandingPage from "./pages/hyOffers/ReferralLandingPage.tsx";
+import BajajAsdLandingPage from "./pages/bajajAsd/BajajAsdLandingPage.tsx";
 
 const queryClient = new QueryClient();
 
@@ -101,6 +103,7 @@ const AppRoutes = () => {
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminDashboard />} />
           <Route path="leads" element={<AdminLeads />} />
+          <Route path="bajaj-asd" element={<AdminBajajAsd />} />
           <Route path="customers" element={<AdminCustomers />} />
           <Route path="quotations" element={<AdminQuotations />} />
           <Route path="invoices" element={<AdminInvoices />} />
@@ -122,6 +125,7 @@ const AppRoutes = () => {
         <Route path="/hy_offers" element={<HyOffersDashboard />} />
         <Route path="/pulsar/:branch/:code" element={<ReferralLandingPage />} />
         <Route path="/pulsar/:code" element={<ReferralLandingPage />} />
+        <Route path="/bajaj_asd" element={<BajajAsdLandingPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
 
