@@ -58,7 +58,7 @@ import {
   type YesNo,
 } from "@/lib/bajajAsd/types";
 
-const HERO = "/images/bajaj-asd/hero-header.png";
+const HERO = "/images/bajaj-asd/hero-header.png?v=2";
 const BAJAJ_LOGO = "/images/pulsar/bajaj-logo.png";
 const LINEUP = "/images/pulsar/bajaj-lineup.png";
 
@@ -335,29 +335,39 @@ const BajajAsdLandingPage = () => {
           </div>
         </header>
 
-        <section className="relative h-[280px] sm:h-[320px] md:h-[400px] lg:h-[420px] w-full overflow-hidden bg-[#eef5fb]">
+        <section className="relative w-full overflow-hidden bg-white">
           <img
             src={HERO}
             alt="Partner with Bajaj — Grow with India's #1 brand. CT, Platina, Pulsar, Avenger, Dominar and Chetak."
-            className="absolute inset-0 h-full w-full object-cover object-[center_45%] sm:object-center pointer-events-none select-none"
+            width={1920}
+            height={960}
+            loading="eager"
+            fetchPriority="high"
+            decoding="sync"
+            className="block w-full h-auto max-w-[1920px] mx-auto object-contain contrast-[1.04] saturate-[1.05] [image-rendering:auto] [-webkit-backface-visibility:hidden] pointer-events-none select-none"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#f0f6fc]/80 via-transparent to-transparent pointer-events-none" />
 
           {!submitted ? (
-            <button
-              type="button"
-              onClick={scrollToForm}
-              aria-label="Start application"
-              className="absolute z-10 left-[5%] sm:left-[6%] bottom-[14%] sm:bottom-[16%] md:bottom-[18%] w-[38%] max-w-[11rem] sm:max-w-[12.5rem] h-[2.25rem] sm:h-[2.5rem] rounded-full opacity-0 cursor-pointer"
-            />
+            <div className="flex justify-center px-4 py-4 sm:py-5 bg-white border-b border-blue-100/80">
+              <Button
+                type="button"
+                size="lg"
+                onClick={scrollToForm}
+                className="h-11 sm:h-12 px-6 font-bold text-white border-0 shadow-lg hover:opacity-95 hover:shadow-xl transition-shadow"
+                style={{ background: `linear-gradient(135deg, ${BAJAJ_BLUE}, ${BAJAJ_BLUE_DARK})` }}
+              >
+                Start application
+                <ArrowRight className="h-4 w-4 ml-1" />
+              </Button>
+            </div>
           ) : null}
 
           {submitted ? (
-            <div className="absolute inset-0 z-20 flex items-center justify-center bg-slate-900/35 px-4">
+            <div className="absolute inset-0 z-20 flex items-center justify-center bg-white/90 px-4">
               <motion.div
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="max-w-xl rounded-2xl border border-emerald-300/40 bg-white/95 backdrop-blur p-5 sm:p-7 shadow-xl space-y-3"
+                className="max-w-xl rounded-2xl border border-emerald-300/40 bg-white p-5 sm:p-7 shadow-xl space-y-3"
               >
                 <div className="flex items-center gap-3 text-emerald-700">
                   <div className="h-11 w-11 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
