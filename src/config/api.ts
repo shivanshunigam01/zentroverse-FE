@@ -2,12 +2,13 @@
  * Backend HTTP API base. Set `VITE_API_BASE_URL` when the UI and API are on different origins
  * (e.g. production). Leave empty in dev: Vite proxies `/api` → backend (see vite.config.ts).
  */
-/** Production API host when `VITE_API_BASE_URL` is unset at build time. */
+/** Production API host — always used for production builds. */
 const PRODUCTION_API_BASE = "https://backend.zentrosure.com";
 
-const raw =
-  (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() ||
-  (import.meta.env.PROD ? PRODUCTION_API_BASE : "");
+const envBase = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() ?? "";
+
+/** Dev: `.env` or Vite proxy. Production: always EC2 backend (ignores stale Vercel env). */
+const raw = import.meta.env.PROD ? PRODUCTION_API_BASE : envBase;
 
 export const API_BASE_URL = raw.replace(/\/$/, "");
 
