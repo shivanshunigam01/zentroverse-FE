@@ -23,7 +23,7 @@ export const DEFAULT_CMS: CmsContent = {
     email: "digital@zentroverse.com",
     website: "https://zentroverse.com",
     phone: import.meta.env.VITE_CONTACT_PHONE?.trim() || "+91 99999 99999",
-    whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER?.trim() || "919999999999",
+    whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER?.trim() || "919973045587",
     whatsappMessage: "Hi Zentroverse, I'd like to learn more about your business growth solutions.",
     hours: "Mon–Sat, 10am–7pm IST",
     bankName: "",

@@ -43,7 +43,7 @@ export const CTA = () => {
               Book a 30-minute strategy call. We'll audit your funnel and show you exactly where revenue is leaking.
             </p>
             <div className="space-y-3">
-              <a href="tel:+919999999999" className="flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+              <a href="tel:+919973045587" className="flex items-center gap-3 text-white/90 hover:text-white transition-colors">
                 <div className="h-10 w-10 rounded-full bg-white/15 flex items-center justify-center">
                   <Phone className="h-4 w-4" />
                 </div>

@@ -705,7 +705,7 @@ curl http://localhost:8787/api/cms
 # Submit enquiry
 curl -X POST http://localhost:8787/api/leads \
   -H "Content-Type: application/json" \
-  -d '{"name":"Test","phone":"919999999999","email":"test@test.com","form_type":"contact"}'
+  -d '{"name":"Test","phone":"919973045587","email":"test@test.com","form_type":"contact"}'
 
 # List enquiries (admin)
 curl http://localhost:8787/api/leads -H "x-admin-token: ZV-ADMIN-2026-DEMO"

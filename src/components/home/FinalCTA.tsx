@@ -22,7 +22,7 @@ export const FinalCTA = () => (
         </Button>
         <Button variant="outline" size="lg" className="border-white/30 text-white hover:bg-white/10" asChild>
           <a
-            href="https://wa.me/919999999999?text=Hi%20Zentroverse%2C%20I%27d%20like%20to%20transform%20my%20business"
+            href="https://wa.me/919973045587?text=Hi%20Zentroverse%2C%20I%27d%20like%20to%20transform%20my%20business"
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent("WhatsApp Click", { source: "final-cta" })}
