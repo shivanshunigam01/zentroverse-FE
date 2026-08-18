@@ -1,8 +1,13 @@
 import { Calendar, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
+import { useSiteContact } from "@/hooks/useSiteContact";
+import { whatsAppHref } from "@/lib/siteContact";
 
-export const FinalCTA = () => (
+export const FinalCTA = () => {
+  const contact = useSiteContact();
+
+  return (
   <section className="py-16 md:py-20 bg-gradient-primary text-primary-foreground">
     <div className="container max-w-3xl text-center">
       <h2 className="text-2xl md:text-4xl font-extrabold mb-4">Ready to Transform Your Business?</h2>
@@ -22,7 +27,7 @@ export const FinalCTA = () => (
         </Button>
         <Button variant="outline" size="lg" className="border-white/30 text-white hover:bg-white/10" asChild>
           <a
-            href="https://wa.me/919973045587?text=Hi%20Zentroverse%2C%20I%27d%20like%20to%20transform%20my%20business"
+            href={whatsAppHref(contact)}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent("WhatsApp Click", { source: "final-cta" })}
@@ -33,4 +38,5 @@ export const FinalCTA = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
