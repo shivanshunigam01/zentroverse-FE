@@ -1,11 +1,13 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Check, Zap, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { cn } from "@/lib/utils";
-import { pricingPlans } from "@/data/pricingPlans";
+import { PricingGrid } from "@/components/pricing/PricingGrid";
+import { usePricingPlans } from "@/hooks/usePricingPlans";
 import { ZENTROBOT_FEATURES } from "@/data/zentrobotFeatures";
+import type { BillingCycle } from "@/data/pricingPlans";
 
 const faqs = [
   {
@@ -23,6 +25,8 @@ const faqs = [
 ];
 
 const AutomationHome = () => {
+  const { plans, trial } = usePricingPlans();
+  const [cycle, setCycle] = useState<BillingCycle>("monthly");
   return (
     <main>
       {/* Hero */}
@@ -158,42 +162,10 @@ const AutomationHome = () => {
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <h2 className="text-2xl font-bold md:text-3xl">Pricing</h2>
             <p className="mt-3 text-sm text-muted-foreground md:text-base">
-              Plans scale from bulk messaging through Meta ads and full chatbot automation.
+              Basic and Pro, monthly or yearly. Included features and additional add-ons are labelled on each card.
             </p>
           </div>
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-            {pricingPlans.map((p) => (
-              <div
-                key={p.name}
-                className={cn(
-                  "flex flex-col rounded-2xl border bg-card/80 p-6 backdrop-blur-sm",
-                  p.highlighted
-                    ? "border-primary shadow-[0_0_0_1px_hsl(var(--primary)/0.35)] shadow-elegant xl:-translate-y-1"
-                    : "border-border/80",
-                )}
-              >
-                <div className="mb-4">
-                  <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{p.name}</div>
-                  <div className="mt-2 flex items-baseline gap-1">
-                    <span className="text-3xl font-extrabold tracking-tight text-foreground">{p.price}</span>
-                    {p.period ? <span className="text-sm text-muted-foreground">{p.period}</span> : null}
-                  </div>
-                  <p className="mt-2 text-sm text-muted-foreground">{p.blurb}</p>
-                </div>
-                <Button variant={p.highlighted ? "hero" : "outline"} className="mb-5 w-full border-border/80" asChild>
-                  <Link to="/#contact">{p.cta}</Link>
-                </Button>
-                <ul className="flex-1 space-y-2.5 text-sm">
-                  {p.features.map((f) => (
-                    <li key={f} className="flex gap-2">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                      <span className="text-muted-foreground">{f}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <PricingGrid plans={plans} trial={trial} cycle={cycle} onCycleChange={setCycle} />
         </div>
       </section>
 

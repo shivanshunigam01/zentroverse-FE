@@ -13,7 +13,9 @@ import { fetchAuthExists, registerAccountApi } from "@/lib/authApi";
 import { parseGoogleJwtPayload } from "@/lib/googleJwt";
 import { openRazorpayCheckoutForPlan } from "@/lib/razorpayCheckout";
 import { cn } from "@/lib/utils";
-import { pricingPlans, type PricingPlanId } from "@/data/pricingPlans";
+import { findPlanByIdOrSlug, isPaidPlan, type PricingPlanId } from "@/data/pricingPlans";
+import { usePricingPlans } from "@/hooks/usePricingPlans";
+import { startFreeTrial } from "@/lib/plans/plansApi";
 import { toast } from "sonner";
 import { createAisensyBusiness } from "@/lib/aisensyApi";
 import { rememberAisensyBusinessId } from "@/lib/aisensyStore";
@@ -76,6 +78,8 @@ const Register = ({ isPopup = false }: RegisterProps) => {
   const [error, setError] = useState("");
   const [planPaymentBusy, setPlanPaymentBusy] = useState(false);
   const [processingPlanId, setProcessingPlanId] = useState<PricingPlanId | null>(null);
+  const [trialBusy, setTrialBusy] = useState(false);
+  const { plans, trial } = usePricingPlans();
 
   useEffect(() => {
     const draft = (location.state as RegisterLocationState | null)?.googleDraft;
@@ -215,14 +219,16 @@ const Register = ({ isPopup = false }: RegisterProps) => {
   };
 
   const handlePlanSelect = async (planId: PricingPlanId, planName: string) => {
-    const def = pricingPlans.find((p) => p.id === planId);
+    const def = findPlanByIdOrSlug(plans, planId);
     if (!def) return;
 
-    if (def.amountInPaise == null) {
-      saveSelectedPlanForSession(planId);
+    if (!isPaidPlan(def)) {
+      saveSelectedPlanForSession(def.slug || planId);
       setPhase("done");
       setMessage(
-        "Thanks — we saved Enterprise on your profile. Our team will contact you for scoping, volume pricing, and architecture.",
+        def.amountInPaise === null
+          ? `Thanks — we saved ${planName} on your profile. Our team will contact you for scoping and pricing.`
+          : `Your workspace is on the ${planName} plan.`,
       );
       return;
     }
@@ -230,13 +236,13 @@ const Register = ({ isPopup = false }: RegisterProps) => {
     setProcessingPlanId(planId);
     setPlanPaymentBusy(true);
     await openRazorpayCheckoutForPlan({
-      planId,
+      planId: def.slug || planId,
       planName,
       email: email.trim(),
       name: fullName.trim(),
       contact: `${PHONE_DIAL_OPTIONS.find((o) => o.label === phoneDial)?.code ?? ""}${phoneNational}`,
       onPaid: (paymentId) => {
-        saveSelectedPlanForSession(planId, paymentId);
+        saveSelectedPlanForSession(def.slug || planId, paymentId);
         setPhase("done");
         setMessage(`Payment received. Your workspace is on the ${planName} plan.`);
         toast.success("Payment successful");
@@ -257,9 +263,19 @@ const Register = ({ isPopup = false }: RegisterProps) => {
     });
   };
 
+  const handleStartTrial = async () => {
+    setTrialBusy(true);
+    const result = await startFreeTrial(email.trim(), "basic-monthly");
+    saveSelectedPlanForSession("free-trial");
+    setTrialBusy(false);
+    setPhase("done");
+    setMessage(`Your ${trial.days}-day free trial is active. Upgrade anytime from Pricing.`);
+    if (result.ok) toast.success("Free trial started");
+  };
+
   const onPlanSkip = () => {
     setPhase("done");
-    setMessage("Account created. You can pick a plan anytime from the Zentrobot pricing page.");
+    setMessage("Account created. You can pick a plan anytime from the pricing page.");
   };
 
   const formCard = (
@@ -585,8 +601,10 @@ const Register = ({ isPopup = false }: RegisterProps) => {
               <PostRegisterPlanPicker
                 onSelectPlan={handlePlanSelect}
                 onSkip={onPlanSkip}
+                onStartTrial={handleStartTrial}
                 isProcessing={planPaymentBusy}
                 processingPlanId={processingPlanId}
+                trialProcessing={trialBusy}
               />
             </>
           ) : (
@@ -627,8 +645,10 @@ const Register = ({ isPopup = false }: RegisterProps) => {
             <PostRegisterPlanPicker
               onSelectPlan={handlePlanSelect}
               onSkip={onPlanSkip}
+              onStartTrial={handleStartTrial}
               isProcessing={planPaymentBusy}
               processingPlanId={processingPlanId}
+              trialProcessing={trialBusy}
             />
           </DialogContent>
         </Dialog>

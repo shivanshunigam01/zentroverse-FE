@@ -32,6 +32,11 @@ export const API_ROUTES = {
   BAJAJ_ASD_UPDATE: "/api/bajaj-asd/update",
   CMS: "/api/cms",
   CMS_SECTION: (section: string) => `/api/cms/sections/${section}`,
+  PLANS: "/api/plans",
+  PLANS_CATALOG: "/api/plans/catalog",
+  PLANS_TRIAL: "/api/plans/trial",
+  PLANS_TRIAL_START: "/api/plans/trial/start",
+  PLAN: (id: string) => `/api/plans/${id}`,
   MEDIA_UPLOAD: "/api/media/upload",
   MEDIA_STATUS: "/api/media/status",
 } as const;

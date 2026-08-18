@@ -56,6 +56,8 @@ import AboutPage from "./pages/AboutPage.tsx";
 import IndustriesPage from "./pages/IndustriesPage.tsx";
 import ResourcesPage from "./pages/ResourcesPage.tsx";
 import ContactPage from "./pages/ContactPage.tsx";
+import PricingPage from "./pages/PricingPage.tsx";
+import AdminPlans from "./pages/admin/content/AdminPlans.tsx";
 import HyOffersLogin from "./pages/hyOffers/HyOffersLogin.tsx";
 import HyOffersDashboard from "./pages/hyOffers/HyOffersDashboard.tsx";
 import ReferralLandingPage from "./pages/hyOffers/ReferralLandingPage.tsx";
@@ -81,6 +83,7 @@ const AppRoutes = () => {
         <Route path="/industries" element={<IndustriesPage />} />
         <Route path="/resources" element={<ResourcesPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/pricing" element={<PricingPage />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/products" element={<ProductsIndex />} />
@@ -122,6 +125,7 @@ const AppRoutes = () => {
           <Route path="content/company" element={<AdminCompany />} />
           <Route path="content/hero-seo" element={<AdminHeroSeo />} />
           <Route path="content/faqs" element={<AdminFaqs />} />
+          <Route path="content/plans" element={<AdminPlans />} />
           <Route path="growth-hub" element={<AdminGrowthHub />} />
         </Route>
         <Route path="/business" element={<BusinessSettings />} />
