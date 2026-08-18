@@ -12,15 +12,26 @@ export type SiteContact = {
   whatsappMessage: string;
 };
 
-const DEFAULT_WA = (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined)?.trim() || "919973045587";
+const CANONICAL_WA = "919973045587";
+const DEFAULT_WA = toWhatsAppDigits(
+  (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined)?.trim() || CANONICAL_WA,
+);
 const DEFAULT_PHONE =
-  (import.meta.env.VITE_CONTACT_PHONE as string | undefined)?.trim() || "+91 99999 99999";
+  (import.meta.env.VITE_CONTACT_PHONE as string | undefined)?.trim() || "+91 99730 45587";
 const DEFAULT_WA_MSG = "Hi Zentroverse, I'd like to learn more about your business growth solutions.";
 
 export const CONTACT_UPDATED_EVENT = "zv-contact-updated";
 
 export function digitsOnly(value: string): string {
   return value.replace(/\D/g, "");
+}
+
+/** WhatsApp wa.me IDs need country code. 99730 45587 → 919973045587 */
+export function toWhatsAppDigits(value: string): string {
+  let d = digitsOnly(value);
+  if (d.startsWith("0")) d = d.slice(1);
+  if (d.length === 10) return `91${d}`;
+  return d;
 }
 
 type AdminSettingsSlice = { phone?: string };
@@ -39,7 +50,7 @@ export function getSiteContact(): SiteContact {
   const company = getCachedCms().company;
   const adminPhone = readAdminPhone();
 
-  const whatsappNumber = digitsOnly(company.whatsappNumber || DEFAULT_WA);
+  const whatsappNumber = DEFAULT_WA;
   const contactPhone = company.phone?.trim() || adminPhone?.trim() || DEFAULT_PHONE;
   const whatsappMessage = company.whatsappMessage?.trim() || DEFAULT_WA_MSG;
 

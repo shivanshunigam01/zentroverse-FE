@@ -1,8 +1,13 @@
 import { Calendar, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
+import { useSiteContact } from "@/hooks/useSiteContact";
+import { telHref, whatsAppHref } from "@/lib/siteContact";
 
-export const ContactCTA = () => (
+export const ContactCTA = () => {
+  const contact = useSiteContact();
+
+  return (
   <section id="contact" className="py-16 md:py-24 lg:py-32 bg-background">
     <div className="container">
       <motion.div
@@ -27,14 +32,15 @@ export const ContactCTA = () => (
               <a href="#enquiry"><Calendar /> Schedule Demo</a>
             </Button>
             <Button size="xl" variant="outline-brand" asChild className="bg-white/10 border-white/30 text-white hover:bg-white/20 hover:text-white">
-              <a href="https://wa.me/" target="_blank" rel="noreferrer"><MessageCircle /> WhatsApp Us</a>
+              <a href={whatsAppHref(contact)} target="_blank" rel="noreferrer"><MessageCircle /> WhatsApp Us</a>
             </Button>
             <Button size="xl" variant="outline-brand" asChild className="bg-white/10 border-white/30 text-white hover:bg-white/20 hover:text-white">
-              <a href="tel:+91"><Phone /> Request Callback</a>
+              <a href={telHref(contact)}><Phone /> Request Callback</a>
             </Button>
           </div>
         </div>
       </motion.div>
     </div>
   </section>
-);
+  );
+};
