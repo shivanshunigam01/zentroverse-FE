@@ -42,9 +42,11 @@ VITE_API_BASE_URL=https://api.zentroverse.com
 |--------|------|-------------------|
 | GET | `/health` | Health checks |
 | GET | `/api/cms` | `CmsContext`, homepage, footer, gallery |
+| GET | `/api/plans` | `/pricing`, register plan picker, automation pricing |
 | POST | `/api/leads` | All contact/audit/calculator forms |
-| POST | `/api/razorpay/create-order` | Register checkout |
+| POST | `/api/razorpay/create-order` | Register checkout (`planId` = plan **slug**) |
 | POST | `/api/razorpay/verify-payment` | Register checkout |
+| POST | `/api/plans/trial/start` | Register “Start free trial” |
 
 ### Admin (`x-admin-token` header)
 
@@ -54,6 +56,11 @@ VITE_API_BASE_URL=https://api.zentroverse.com
 | POST | `/api/leads/update` | AdminLeads status/notes |
 | POST | `/api/leads/delete` | AdminLeads delete |
 | PUT | `/api/cms` | `/admin/content` Save all |
+| PUT | `/api/plans/catalog` | `/admin/content/plans` Save & publish |
+| POST | `/api/plans` | `/admin/content/plans` Add plan |
+| PUT | `/api/plans/:id` | `/admin/content/plans` Update plan |
+| DELETE | `/api/plans/:id` | `/admin/content/plans` Delete plan |
+| PUT | `/api/plans/trial` | `/admin/content/plans` Free trial settings |
 | POST | `/api/media/upload` | AdminContent Cloudinary upload |
 | GET | `/api/media/status` | AdminContent upload status |
 
@@ -66,6 +73,7 @@ VITE_API_BASE_URL=https://api.zentroverse.com
 | Dashboard | `/admin` | `GET /api/leads` |
 | Enquiries | `/admin/leads` | `GET/POST /api/leads/*` |
 | Content CMS | `/admin/content` | `GET/PUT /api/cms`, `POST /api/media/upload` |
+| Pricing plans | `/admin/content/plans` | `GET/PUT /api/plans*`, `DELETE /api/plans/:id` |
 | Growth Hub | `/admin/growth-hub` | `GET /api/leads` (filtered) |
 | Customers | `/admin/customers` | localStorage (Phase 2) |
 | Quotations/Invoices | `/admin/*` | localStorage (Phase 2) |
@@ -112,6 +120,23 @@ Admin save → PUT /api/cms → refresh cache
 
 ---
 
+## 6b. Pricing plans → `/pricing`
+
+Admin CRUD at `/admin/content/plans` is the source of truth. Public pages read `GET /api/plans`.
+
+| Field | Renders in |
+|-------|------------|
+| `trial` | Free-trial banner on `/pricing`, `/automation#pricing`, post-register picker |
+| `plans[]` | Basic/Pro Monthly/Yearly cards — features tagged **included** vs **addon** |
+
+**Auth:** Public GET. Admin writes use `Authorization: Bearer <admin token>` (same as CMS).
+
+**Register `planId`:** send plan **slug** (`basic-monthly`, `basic-yearly`, `pro-monthly`, `pro-yearly`) to Razorpay create-order. Amounts must come from the Plan document, not a hardcoded map.
+
+**Client:** `src/lib/plans/plansApi.ts` · **Hook:** `src/hooks/usePricingPlans.ts`
+
+---
+
 ## 7. Media upload flow
 
 ```
@@ -136,6 +161,8 @@ Admin picks file → base64 in browser
 - [ ] CORS allows frontend domain
 - [ ] Test: submit contact form → appears in `/admin/leads`
 - [ ] Test: save CMS in admin → homepage updates after refresh
+- [ ] Test: save plans in `/admin/content/plans` → `/pricing` updates
+- [ ] Test: start free trial after register
 - [ ] Test: upload gallery image → shows on homepage Gallery
 
 ---

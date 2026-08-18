@@ -12,6 +12,7 @@ const quickLinks = [
   { label: "Our Work", href: "/works" },
   { label: "Growth Hub", href: "/growth-hub" },
   { label: "Resources", href: "/resources" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Gallery", href: "/#gallery" },
   { label: "Contact Us", href: "/contact" },
 ];
