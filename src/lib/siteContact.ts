@@ -14,7 +14,7 @@ export type SiteContact = {
 
 const DEFAULT_WA = (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined)?.trim() || "919973045587";
 const DEFAULT_PHONE =
-  (import.meta.env.VITE_CONTACT_PHONE as string | undefined)?.trim() || "+91 99999 99999";
+  (import.meta.env.VITE_CONTACT_PHONE as string | undefined)?.trim() || "+91 99730 45587";
 const DEFAULT_WA_MSG = "Hi Zentroverse, I'd like to learn more about your business growth solutions.";
 
 export const CONTACT_UPDATED_EVENT = "zv-contact-updated";

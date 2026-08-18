@@ -22,7 +22,7 @@ export const DEFAULT_CMS: CmsContent = {
     gstin: "10AACCZ7470L1Z3",
     email: "digital@zentroverse.com",
     website: "https://zentroverse.com",
-    phone: import.meta.env.VITE_CONTACT_PHONE?.trim() || "+91 99999 99999",
+    phone: import.meta.env.VITE_CONTACT_PHONE?.trim() || "+91 99730 45587",
     whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER?.trim() || "919973045587",
     whatsappMessage: "Hi Zentroverse, I'd like to learn more about your business growth solutions.",
     hours: "Mon–Sat, 10am–7pm IST",

@@ -47,7 +47,7 @@ export const CTA = () => {
                 <div className="h-10 w-10 rounded-full bg-white/15 flex items-center justify-center">
                   <Phone className="h-4 w-4" />
                 </div>
-                <span className="font-medium">+91 99999 99999</span>
+                <span className="font-medium">+91 99730 45587</span>
               </a>
               <a href="mailto:hello@zentroverse.com" className="flex items-center gap-3 text-white/90 hover:text-white transition-colors">
                 <div className="h-10 w-10 rounded-full bg-white/15 flex items-center justify-center">
