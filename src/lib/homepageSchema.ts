@@ -7,7 +7,7 @@ const ORG = {
   legalName: "Zentroverse Global Pvt. Ltd.",
   url: SITE_URL,
   email: "digital@zentroverse.com",
-  phone: "+919999999999",
+  phone: "+919973045587",
   gstin: "10AACCZ7470L1Z3",
   logo: `${SITE_URL}/favicon.jpg`,
   foundingDate: "2025-09-12",
