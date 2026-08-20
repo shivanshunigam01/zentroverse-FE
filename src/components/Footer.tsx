@@ -4,30 +4,7 @@ import logo from "@/assets/zentroverse-logo.jpg";
 import { useCompanySection } from "@/hooks/useCmsSections";
 import { telHref, whatsAppHref } from "@/lib/siteContact";
 import { useSiteContact } from "@/hooks/useSiteContact";
-
-const quickLinks = [
-  { label: "About Us", href: "/about" },
-  { label: "Solutions", href: "/products" },
-  { label: "Industries", href: "/industries" },
-  { label: "Our Work", href: "/works" },
-  { label: "Growth Hub", href: "/growth-hub" },
-  { label: "Resources", href: "/resources" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "Gallery", href: "/#gallery" },
-  { label: "Contact Us", href: "/contact" },
-];
-
-const products = [
-  "ZentroADS™️",
-  "ZentroOS™️",
-  "ZentroBOT™️",
-  "ZentroDIAL™️",
-  "ZentroFLOW™️",
-  "ZentroSIGHT™️",
-  "ZentroTRACK™️",
-  "ZentroDEAL™️",
-  "ZentroSURE™️",
-];
+import { ECOSYSTEM_PRODUCTS, FOOTER_QUICK_LINKS } from "@/data/navConfig";
 
 const socialIcons = {
   linkedin: Linkedin,
@@ -79,7 +56,7 @@ export const Footer = () => {
           <div className="lg:col-span-2">
             <div className="font-semibold mb-4 text-sm uppercase tracking-wider">Quick Links</div>
             <ul className="space-y-2.5">
-              {quickLinks.map((l) => (
+              {FOOTER_QUICK_LINKS.map((l) => (
                 <li key={l.label}>
                   <Link to={l.href} className="text-sm text-secondary-foreground/70 hover:text-primary transition-colors">{l.label}</Link>
                 </li>
@@ -88,20 +65,13 @@ export const Footer = () => {
           </div>
 
           <div className="lg:col-span-3">
-            <div className="font-semibold mb-4 text-sm uppercase tracking-wider">Products</div>
+            <div className="font-semibold mb-4 text-sm uppercase tracking-wider">Ecosystem</div>
             <ul className="space-y-2.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-x-4">
-              {products.map((p) => {
-                const slugMap: Record<string, string> = {
-                  "ZentroADS™️": "zentroads", "ZentroOS™️": "zentroos", "ZentroBOT™️": "zentrobot",
-                  "ZentroDIAL™️": "zentrodial", "ZentroFLOW™️": "zentroflow", "ZentroSIGHT™️": "zentrosight",
-                  "ZentroTRACK™️": "zentrotrack", "ZentroDEAL™️": "zentrodeal", "ZentroSURE™️": "zentrosure",
-                };
-                return (
-                  <li key={p}>
-                    <a href={`/products/${slugMap[p] ?? ""}`} className="text-sm text-secondary-foreground/70 hover:text-primary transition-colors">{p}</a>
-                  </li>
-                );
-              })}
+              {ECOSYSTEM_PRODUCTS.map((p) => (
+                <li key={p.href}>
+                  <Link to={p.href} className="text-sm text-secondary-foreground/70 hover:text-primary transition-colors">{p.label}</Link>
+                </li>
+              ))}
             </ul>
           </div>
 

@@ -80,12 +80,56 @@ export const WHAT_WE_DO = [
 ];
 
 export const OUTCOME_CARDS = [
-  { title: "Generate More Leads", poweredBy: "ZentroADS™", href: "/products/zentroads", icon: Megaphone, color: "from-rose-500 to-brand-pink" },
-  { title: "Convert More Customers", poweredBy: "ZentroFLOW™ + ZentroBOT™", href: "/products/zentroflow", icon: Workflow, color: "from-orange-500 to-emerald-500" },
-  { title: "Automate Operations", poweredBy: "ZentroOS™", href: "/products/zentroos", icon: LayoutDashboard, color: "from-slate-600 to-primary" },
-  { title: "Improve Communication", poweredBy: "ZentroDIAL™", href: "/products/zentrodial", icon: PhoneCall, color: "from-sky-500 to-brand-blue" },
-  { title: "Track Field Teams", poweredBy: "ZentroTRACK™", href: "/products/zentrotrack", icon: MapPin, color: "from-violet-500 to-brand-purple" },
-  { title: "Expand Your Network", poweredBy: "Network Expansion Consulting", href: "/services/network-expansion", icon: Target, color: "from-brand-purple to-brand-pink" },
+  {
+    step: "01",
+    stage: "Attract",
+    title: "Generate More Leads",
+    poweredBy: "ZentroADS™",
+    href: "/products/zentroads",
+    icon: Megaphone,
+    color: "from-rose-500 to-brand-pink",
+    detail: "Performance marketing that brings qualified demand into your funnel.",
+  },
+  {
+    step: "02",
+    stage: "Engage",
+    title: "Convert More Customers",
+    poweredBy: "ZentroFLOW™ + ZentroBOT™",
+    href: "/products/zentroflow",
+    icon: Workflow,
+    color: "from-orange-500 to-emerald-500",
+    detail: "Nurture, follow up and convert faster — with calling support from ZentroDIAL™.",
+  },
+  {
+    step: "03",
+    stage: "Automate",
+    title: "Streamline Operations",
+    poweredBy: "ZentroOS™",
+    href: "/products/zentroos",
+    icon: LayoutDashboard,
+    color: "from-slate-600 to-primary",
+    detail: "ERP, CRM and process automation so teams stop working in silos.",
+  },
+  {
+    step: "04",
+    stage: "Analyze",
+    title: "Understand Performance",
+    poweredBy: "ZentroSIGHT™ + ZentroTRACK™",
+    href: "/products/zentrosight",
+    icon: BarChart3,
+    color: "from-sky-500 to-brand-blue",
+    detail: "Dashboards, MIS and field-team visibility to track what actually drives growth.",
+  },
+  {
+    step: "05",
+    stage: "Scale",
+    title: "Expand Your Business",
+    poweredBy: "Network Expansion Consulting",
+    href: "/services/network-expansion",
+    icon: Target,
+    color: "from-brand-purple to-brand-pink",
+    detail: "Dealer, distributor and franchise growth with a repeatable playbook.",
+  },
 ];
 
 export const AUDIT_TYPES = [
@@ -372,15 +416,15 @@ export const KNOWLEDGE_CATEGORIES = [
 export const BLOG_CATEGORIES = KNOWLEDGE_CATEGORIES;
 
 export const CALCULATORS = [
-  { id: "lead-conversion", title: "Lead Conversion Calculator", desc: "Estimate conversion rate improvements from better follow-up." },
-  { id: "marketing-roi", title: "Digital Marketing ROI Calculator", desc: "Project returns from Meta & Google ad spend." },
-  { id: "funnel-leakage", title: "Sales Funnel Leakage Calculator", desc: "Find revenue lost at each funnel stage." },
-  { id: "network-roi", title: "Network Expansion ROI Calculator", desc: "Model dealer onboarding vs revenue impact." },
-  { id: "whatsapp-savings", title: "WhatsApp Automation Savings Calculator", desc: "Calculate time & cost saved with automation." },
-  { id: "marketing-budget", title: "Marketing Budget Planner", desc: "Allocate monthly budget across channels with projected leads." },
-  { id: "crm-roi", title: "CRM ROI Calculator", desc: "Estimate revenue lift from CRM-driven follow-up and pipeline visibility." },
-  { id: "erp-roi", title: "ERP ROI Calculator", desc: "Project savings from ERP-led inventory, billing and operations efficiency." },
-  { id: "dealer-expansion-roi", title: "Dealer Expansion ROI Calculator", desc: "Model ROI from new dealer appointments and territory growth." },
+  { id: "lead-conversion", title: "Lead Conversion Calculator", desc: "See how small improvements can increase revenue." },
+  { id: "marketing-roi", title: "Digital Marketing ROI Calculator", desc: "Understand the potential return on your campaigns." },
+  { id: "funnel-leakage", title: "Sales Funnel Leakage Calculator", desc: "Find where potential customers are dropping off." },
+  { id: "network-roi", title: "Network Expansion ROI Calculator", desc: "Model the revenue impact of adding new dealers." },
+  { id: "whatsapp-savings", title: "WhatsApp Automation Savings Calculator", desc: "See how much time and cost automation can save." },
+  { id: "marketing-budget", title: "Marketing Budget Planner", desc: "Plan spend across channels and projected lead volume." },
+  { id: "crm-roi", title: "CRM ROI Calculator", desc: "Estimate the revenue lift from better follow-up." },
+  { id: "erp-roi", title: "ERP ROI Calculator", desc: "Quantify savings from faster, cleaner operations." },
+  { id: "dealer-expansion-roi", title: "Dealer Expansion ROI Calculator", desc: "See year-one return from new dealer appointments." },
 ];
 
 export const BLOG_POSTS = [

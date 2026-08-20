@@ -1,23 +1,86 @@
 import { useState } from "react";
 import { z } from "zod";
 import { motion } from "framer-motion";
-import { Calculator, Loader2 } from "lucide-react";
+import {
+  ArrowRight,
+  Building2,
+  Filter,
+  IndianRupee,
+  LayoutDashboard,
+  Loader2,
+  MessageCircle,
+  Network,
+  PieChart,
+  TrendingUp,
+  Workflow,
+  type LucideIcon,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { toast } from "@/hooks/use-toast";
 import { submitLead } from "@/lib/leadsApi";
 import { trackEvent } from "@/lib/analytics";
 import { CALCULATORS } from "@/data/homeContent";
 import { SectionHeader } from "./SectionHeader";
+import { cn } from "@/lib/utils";
 
 type CalcId = (typeof CALCULATORS)[number]["id"];
 
 type CalcField = { key: string; label: string; default: number; min?: number; max?: number };
 
 type CalcResult = { summary: string; value: number };
+
+const CALC_UI: Record<CalcId, { Icon: LucideIcon; accent: string; hint: string }> = {
+  "lead-conversion": { Icon: TrendingUp, accent: "from-rose-500 to-brand-pink", hint: "Conversion lift" },
+  "marketing-roi": { Icon: IndianRupee, accent: "from-brand-blue to-primary", hint: "Campaign return" },
+  "funnel-leakage": { Icon: Filter, accent: "from-orange-500 to-amber-500", hint: "Drop-off map" },
+  "network-roi": { Icon: Network, accent: "from-brand-purple to-brand-pink", hint: "Dealer growth" },
+  "whatsapp-savings": { Icon: MessageCircle, accent: "from-emerald-500 to-primary", hint: "Time saved" },
+  "marketing-budget": { Icon: PieChart, accent: "from-sky-500 to-brand-blue", hint: "Channel mix" },
+  "crm-roi": { Icon: Workflow, accent: "from-violet-500 to-brand-purple", hint: "Pipeline lift" },
+  "erp-roi": { Icon: LayoutDashboard, accent: "from-slate-600 to-primary", hint: "Ops savings" },
+  "dealer-expansion-roi": { Icon: Building2, accent: "from-primary to-brand-purple", hint: "Year-1 ROI" },
+};
+
+function MiniPreview({ id }: { id: CalcId }) {
+  if (id === "funnel-leakage") {
+    return (
+      <div className="flex flex-col items-center gap-[3px] w-14" aria-hidden>
+        <span className="h-1.5 w-14 rounded-sm bg-primary/35 group-hover:bg-primary/55 transition-colors" />
+        <span className="h-1.5 w-10 rounded-sm bg-primary/25 group-hover:bg-primary/45 transition-colors" />
+        <span className="h-1.5 w-6 rounded-sm bg-primary/15 group-hover:bg-primary/35 transition-colors" />
+      </div>
+    );
+  }
+  if (id === "marketing-budget") {
+    return (
+      <div className="flex h-9 w-9 overflow-hidden rounded-full ring-1 ring-border" aria-hidden>
+        <span className="w-[40%] bg-primary/50 group-hover:bg-primary/70 transition-colors" />
+        <span className="w-[35%] bg-primary/30" />
+        <span className="w-[25%] bg-primary/15" />
+      </div>
+    );
+  }
+  const bars =
+    id === "lead-conversion" || id === "crm-roi" || id === "dealer-expansion-roi"
+      ? [40, 55, 48, 72, 88]
+      : id === "whatsapp-savings" || id === "erp-roi"
+        ? [70, 58, 44, 32, 22]
+        : [45, 62, 50, 78, 64];
+  return (
+    <div className="flex items-end gap-[3px] h-9" aria-hidden>
+      {bars.map((h, i) => (
+        <span
+          key={i}
+          className="w-1.5 rounded-sm bg-primary/25 group-hover:bg-primary/55 transition-all duration-300"
+          style={{ height: `${h}%` }}
+        />
+      ))}
+    </div>
+  );
+}
 
 const CALC_FIELDS: Record<CalcId, CalcField[]> = {
   "lead-conversion": [
@@ -243,21 +306,57 @@ export const CalculatorsSection = () => {
       <div className="container">
         <SectionHeader
           eyebrow="Tools"
-          title="Business Growth Calculators"
+          title="Discover Your Growth Potential"
           subtitle="Run a quick estimate — then submit your details to receive the full report from our team."
         />
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {CALCULATORS.map((c, i) => (
-            <motion.div key={c.id} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}>
-              <Card className="h-full hover:shadow-elegant transition-shadow cursor-pointer" onClick={() => openCalc(c.id as CalcId)}>
-                <CardHeader>
-                  <Calculator className="h-8 w-8 text-primary mb-2" />
-                  <CardTitle className="text-lg">{c.title}</CardTitle>
-                </CardHeader>
-                <CardContent><p className="text-sm text-muted-foreground">{c.desc}</p></CardContent>
-              </Card>
-            </motion.div>
-          ))}
+        <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-5 md:gap-6">
+          {CALCULATORS.map((c, i) => {
+            const id = c.id as CalcId;
+            const ui = CALC_UI[id];
+            const Icon = ui.Icon;
+            return (
+              <motion.div
+                key={c.id}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.04 }}
+              >
+                <button
+                  type="button"
+                  onClick={() => openCalc(id)}
+                  className={cn(
+                    "group flex h-full w-full min-h-[15.5rem] flex-col rounded-2xl border border-border bg-card p-5 md:p-6 text-left shadow-card",
+                    "transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-elegant",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
+                  )}
+                >
+                  <div className="mb-5 flex items-start justify-between gap-3">
+                    <span
+                      className={cn(
+                        "inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-soft transition-transform duration-300 group-hover:scale-105",
+                        ui.accent,
+                      )}
+                    >
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <div className="flex flex-col items-end gap-1">
+                      <MiniPreview id={id} />
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        {ui.hint}
+                      </span>
+                    </div>
+                  </div>
+                  <h3 className="text-lg font-extrabold leading-snug mb-2">{c.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-5">{c.desc}</p>
+                  <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-bold text-primary group-hover:gap-2.5 transition-all">
+                    Calculate now
+                    <ArrowRight className="h-4 w-4" />
+                  </span>
+                </button>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
 

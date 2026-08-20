@@ -20,12 +20,12 @@ export const FinalCTA = () => {
             <Phone className="h-4 w-4" /> Talk to Expert
           </a>
         </Button>
-        <Button variant="outline" size="lg" className="border-white/30 text-white hover:bg-white/10" asChild>
+        <Button variant="outline" size="lg" className="border-white/30 text-primary hover:bg-white/10 hover:text-primary-foreground" asChild>
           <a href="#contact" onClick={() => trackEvent("Demo Requested", { source: "schedule-demo" })}>
             <Calendar className="h-4 w-4" /> Schedule Demo
           </a>
         </Button>
-        <Button variant="outline" size="lg" className="border-white/30 text-white hover:bg-white/10" asChild>
+        <Button variant="outline" size="lg" className="border-white/30 text-primary hover:bg-white/10 hover:text-primary-foreground" asChild>
           <a
             href={whatsAppHref(contact)}
             target="_blank"
