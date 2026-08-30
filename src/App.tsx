@@ -60,6 +60,16 @@ import HyOffersLogin from "./pages/hyOffers/HyOffersLogin.tsx";
 import HyOffersDashboard from "./pages/hyOffers/HyOffersDashboard.tsx";
 import ReferralLandingPage from "./pages/hyOffers/ReferralLandingPage.tsx";
 import BajajAsdLandingPage from "./pages/bajajAsd/BajajAsdLandingPage.tsx";
+import AdminZentroFlow from "./pages/admin/AdminZentroFlow.tsx";
+import ZentroFlowLayout from "./pages/zentroflow/ZentroFlowLayout.tsx";
+import ZentroFlowLogin from "./pages/zentroflow/ZentroFlowLogin.tsx";
+import ZentroFlowDashboard from "./pages/zentroflow/ZentroFlowDashboard.tsx";
+import ZentroFlowLeads from "./pages/zentroflow/ZentroFlowLeads.tsx";
+import ZentroFlowLeadDetail from "./pages/zentroflow/ZentroFlowLeadDetail.tsx";
+import ZentroFlowVerification from "./pages/zentroflow/ZentroFlowVerification.tsx";
+import ZentroFlowIntegrations from "./pages/zentroflow/ZentroFlowIntegrations.tsx";
+import ZentroFlowJobs from "./pages/zentroflow/ZentroFlowJobs.tsx";
+import ZentroFlowSettings, { ZentroFlowAutomations } from "./pages/zentroflow/ZentroFlowSettings.tsx";
 
 const queryClient = new QueryClient();
 
@@ -123,6 +133,18 @@ const AppRoutes = () => {
           <Route path="content/hero-seo" element={<AdminHeroSeo />} />
           <Route path="content/faqs" element={<AdminFaqs />} />
           <Route path="growth-hub" element={<AdminGrowthHub />} />
+          <Route path="zentroflow" element={<AdminZentroFlow />} />
+        </Route>
+        <Route path="/zentroflow/login" element={<ZentroFlowLogin />} />
+        <Route path="/zentroflow" element={<ZentroFlowLayout />}>
+          <Route index element={<ZentroFlowDashboard />} />
+          <Route path="leads" element={<ZentroFlowLeads />} />
+          <Route path="leads/:id" element={<ZentroFlowLeadDetail />} />
+          <Route path="verification" element={<ZentroFlowVerification />} />
+          <Route path="integrations" element={<ZentroFlowIntegrations />} />
+          <Route path="automations" element={<ZentroFlowAutomations />} />
+          <Route path="jobs" element={<ZentroFlowJobs />} />
+          <Route path="settings" element={<ZentroFlowSettings />} />
         </Route>
         <Route path="/business" element={<BusinessSettings />} />
         <Route path="/hy_offers/login" element={<HyOffersLogin />} />
