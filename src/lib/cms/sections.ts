@@ -8,6 +8,7 @@ import {
   LayoutTemplate,
   PlayCircle,
   Star,
+  Tag,
 } from "lucide-react";
 
 export type CmsArraySectionSlug =
@@ -23,7 +24,7 @@ export type CmsScalarSectionSlug = "company" | "hero-seo";
 export type CmsSectionSlug = CmsArraySectionSlug | CmsScalarSectionSlug;
 
 export type CmsNavItem = {
-  slug: CmsSectionSlug;
+  slug: CmsSectionSlug | "plans";
   to: string;
   label: string;
   icon: LucideIcon;
@@ -86,6 +87,13 @@ export const CMS_NAV: CmsNavItem[] = [
     label: "FAQs",
     icon: HelpCircle,
     description: "Frequently asked questions — homepage FAQ section (#faq).",
+  },
+  {
+    slug: "plans",
+    to: "/admin/content/plans",
+    label: "Pricing plans",
+    icon: Tag,
+    description: "Basic/Pro monthly & yearly plans, add-ons, and free trial — live on /pricing.",
   },
 ];
 

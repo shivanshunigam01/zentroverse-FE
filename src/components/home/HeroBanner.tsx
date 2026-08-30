@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, Calendar, ClipboardCheck } from "lucide-react";
+import { ArrowRight, Calendar, ClipboardCheck, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HERO } from "@/data/homeContent";
 import { trackEvent } from "@/lib/analytics";
@@ -57,13 +57,14 @@ export const HeroBanner = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="flex flex-col sm:flex-row gap-3 justify-center"
+          className="flex flex-col sm:flex-row flex-wrap gap-3 justify-center"
         >
           {ctas.map((cta) => {
             const icon =
               cta.label === "Book Free Consultation" ? <Calendar className="h-4 w-4" /> :
               cta.label === "Request Demo" ? <ArrowRight className="h-4 w-4" /> :
               cta.label === "Get Free Business Audit" ? <ClipboardCheck className="h-4 w-4" /> :
+              cta.label === "Free Trial" ? <Sparkles className="h-4 w-4" /> :
               null;
             const onClick = () => cta.event && trackEvent(cta.event, { source: "hero", cta: cta.label });
             const isRoute = cta.href.startsWith("/");

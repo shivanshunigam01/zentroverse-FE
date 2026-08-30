@@ -65,16 +65,34 @@ Duplicate email on register: **409** `{ "error": "An account with this email alr
 
 ### 1.4 Plan → amount (server source of truth)
 
-Amounts are fixed **only** in `backend/src/constants/planAmounts.js` (`PLAN_AMOUNTS_PAISE`). The client must **not** send `amount`; sending a different `planId` is the only selector.
+Amounts come from **Plan documents** (`slug` = `planId`). Fallback map in `backend/src/constants/planAmounts.js` if DB empty.
 
-| `planId` (string) | Amount (INR, paise) | Human INR |
-|-------------------|---------------------|-----------|
-| `starter` | `499900` | ₹4,999 |
-| `growth` | `1299900` | ₹12,999 |
-| `pro` | `2499900` | ₹24,999 |
-| `enterprise` | — | **Not billable via this API** (no order creation). |
+| `planId` (slug) | Amount (INR, paise) | Human INR |
+|-----------------|---------------------|-----------|
+| `basic-monthly` | `499900` | ₹4,999 |
+| `basic-yearly` | `4999000` | ₹49,990 |
+| `pro-monthly` | `1299900` | ₹12,999 |
+| `pro-yearly` | `12999000` | ₹1,29,990 |
 
-`enterprise` and any other value **must** be rejected by `create-order` with **400**.
+`free-trial` and any other value **must** be rejected by `create-order` with **400**.
+
+---
+
+### 1.8 Pricing plans (`/api/plans`)
+
+Public catalog for `/pricing`. Admin CRUD at `/admin/content/plans`.
+
+| Method | Path | Auth | Purpose |
+|--------|------|------|---------|
+| GET | `/api/plans` | Public | `{ trial, plans, updatedAt }` |
+| PUT | `/api/plans/catalog` | Admin Bearer | Replace catalog |
+| POST | `/api/plans` | Admin Bearer | Create plan |
+| PUT | `/api/plans/:id` | Admin Bearer | Update plan |
+| DELETE | `/api/plans/:id` | Admin Bearer | Delete plan |
+| PUT | `/api/plans/trial` | Admin Bearer | Update free trial |
+| POST | `/api/plans/trial/start` | Public | `{ email, planSlug }` start trial |
+
+Each plan feature has `kind`: `"included"` (part of plan) or `"addon"` (additional). Frontend: `src/lib/plans/plansApi.ts`.
 
 ---
 
@@ -86,7 +104,7 @@ Creates a Razorpay **Order** (server-side). Returns data needed to open Razorpay
 
 | Field | Type | Required | Constraints |
 |-------|------|----------|----------------|
-| `planId` | `string` | **Yes** | Must be exactly `"starter"` \| `"growth"` \| `"pro"`. |
+| `planId` | `string` | **Yes** | Must match an active paid plan **slug** (`basic-monthly`, `basic-yearly`, `pro-monthly`, `pro-yearly`, or a slug created in admin). |
 | `email` | `string` | No | If not a string, treated as `""`. Stored in order `notes`, max **120** chars (server slices). |
 
 #### Success response
@@ -113,7 +131,7 @@ Creates a Razorpay **Order** (server-side). Returns data needed to open Razorpay
 
 | Status | Body | When |
 |--------|------|------|
-| `400` | `{ "error": "Invalid or unpaid plan." }` | Unknown `planId`, `enterprise`, or missing mapping. |
+| `400` | `{ "error": "Invalid or unpaid plan." }` | Unknown `planId`, free-trial, inactive, or `amountInPaise` missing/0. |
 | `503` | `{ "error": "Razorpay is not configured on the server." }` | Missing `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` or Razorpay client not created. |
 | `500` | `{ "error": "<message>" }` | Razorpay API / internal error. |
 
@@ -258,6 +276,7 @@ Not a REST API; listed for completeness.
 | Path | Purpose |
 |------|---------|
 | `/` | Marketing site |
+| `/pricing` | Public pricing (Basic/Pro monthly & yearly, free trial) |
 | `/automation`, `/automation/:category/:slug` | Automation area |
 | `/login`, `/register` | Auth UI (modal stack via `location.state.backgroundLocation`) |
 

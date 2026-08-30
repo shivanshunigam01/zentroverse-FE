@@ -273,6 +273,79 @@ Store as **one MongoDB document** (`Cms.findOne()` / upsert). On first boot, see
 
 ---
 
+### Pricing plans (catalog + CRUD)
+
+Frontend: `/pricing`, `/admin/content/plans`, register plan picker. Client: `src/lib/plans/plansApi.ts`.
+
+**Auth:** `GET /api/plans` is public. All writes and `DELETE` require admin `Authorization: Bearer <token>` (same middleware as CMS).
+
+**Route order:** register `/catalog`, `/trial`, `/trial/start` **before** `/:id`.
+
+| Method | Path | Auth | Description |
+|--------|------|------|-------------|
+| GET | `/api/plans` | Public | Catalog `{ trial, plans, updatedAt }` |
+| PUT | `/api/plans/catalog` | Admin | Replace entire catalog |
+| POST | `/api/plans` | Admin | Create one plan (body = `PricingPlan`) |
+| GET | `/api/plans/:id` | Public | One plan by Mongo `_id` or `slug` |
+| PUT | `/api/plans/:id` | Admin | Update one plan |
+| DELETE | `/api/plans/:id` | Admin | Delete one plan |
+| PUT | `/api/plans/trial` | Admin | Update free-trial settings only |
+| POST | `/api/plans/trial/start` | Public | Start trial for `{ email, planSlug? }` |
+
+**GET `/api/plans` response:**
+```json
+{
+  "trial": {
+    "enabled": true,
+    "days": 14,
+    "title": "14-day free trial",
+    "blurb": "Try Basic features with no credit card.",
+    "cta": "Start free trial",
+    "features": ["Full Basic plan access for 14 days"]
+  },
+  "plans": [ { "...PricingPlan..." } ],
+  "updatedAt": "2026-08-18T12:00:00.000Z"
+}
+```
+
+**`PricingPlan` schema (exact frontend shape):**
+```javascript
+{
+  id: String,                 // uuid — also store as Mongo id string on create if missing
+  slug: String,               // unique, used as Razorpay planId: basic-monthly | basic-yearly | pro-monthly | pro-yearly
+  name: String,               // "Basic Monthly"
+  tier: "basic" | "pro",
+  billingCycle: "monthly" | "yearly",
+  priceLabel: String,         // "₹4,999"
+  periodLabel: String,        // "/month" | "/year"
+  amountInPaise: Number | null, // integer paise; null = custom; 0 = free
+  blurb: String,
+  cta: String,
+  highlighted: Boolean,
+  isActive: Boolean,
+  sortOrder: Number,
+  trialDays: Number,          // complimentary days bundled with paid plan
+  features: [{
+    id: String,
+    label: String,
+    kind: "included" | "addon",  // included = part of plan; addon = additional
+    extraLabel: String           // optional, e.g. "Additional"
+  }]
+}
+```
+
+**Seed four plans** if collection empty: `basic-monthly` (₹4,999 / 499900), `basic-yearly` (₹49,990 / 4999000), `pro-monthly` (₹12,999 / 1299900), `pro-yearly` (₹1,29,990 / 12999000). Copy feature lists from frontend `src/data/pricingPlans.ts`.
+
+**POST `/api/plans/trial/start` body:** `{ "email": "user@example.com", "planSlug": "basic-monthly" }`
+
+**Response:** `{ "ok": true, "trial": { "planSlug": "basic-monthly", "days": 14, "startsAt": "...", "endsAt": "..." } }`
+
+Persist on the User: `subscriptionPlan: "free-trial"`, `trialEndsAt`. Reject if user already used a trial. 400 if trial disabled.
+
+**Razorpay:** `POST /api/razorpay/create-order` must load the plan by **slug**, require `isActive` and `amountInPaise > 0`, and charge **that** paise amount. Do not trust a client-sent amount. Update `PLAN_AMOUNTS_PAISE` to a DB lookup (keep a fallback map of the four slugs).
+
+---
+
 ### CMS content schema (`CmsContent`)
 
 This is the exact shape the frontend expects (`src/lib/cms/types.ts`).
@@ -458,18 +531,23 @@ export async function uploadToCloudinary({ file, folder, resourceType = "auto" }
 | POST | `/api/razorpay/create-order` | Public | Create payment order |
 | POST | `/api/razorpay/verify-payment` | Public | Verify payment signature |
 
-#### Plan amounts (paise)
+#### Plan amounts (paise) — source of truth is Plan documents
 
-| planId | Amount (INR) | Paise |
-|--------|--------------|-------|
-| starter | ₹4,999 | 499900 |
-| growth | ₹12,999 | 1299900 |
-| pro | ₹24,999 | 2499900 |
+`create-order` looks up `slug` in the pricing catalog. Fallback map if DB empty:
+
+| planId (slug) | Amount (INR) | Paise |
+|---------------|--------------|-------|
+| basic-monthly | ₹4,999 | 499900 |
+| basic-yearly | ₹49,990 | 4999000 |
+| pro-monthly | ₹12,999 | 1299900 |
+| pro-yearly | ₹1,29,990 | 12999000 |
+
+`free-trial` and any plan with `amountInPaise` null/0 **must** be rejected by `create-order` with **400**.
 
 #### POST `/api/razorpay/create-order`
 
 ```json
-{ "planId": "starter", "email": "user@example.com" }
+{ "planId": "basic-monthly", "email": "user@example.com" }
 ```
 
 **Response:**
@@ -619,6 +697,7 @@ app.get("/health", (_req, res) => {
 
 app.use("/api/leads", leadRoutes);
 app.use("/api/cms", cmsRoutes);
+app.use("/api/plans", planRoutes);
 app.use("/api/media", mediaRoutes);
 app.use("/api/razorpay", razorpayRoutes);
 
@@ -641,6 +720,7 @@ VITE_API_BASE_URL=https://your-api-domain.com
 | `src/lib/leadsApi.ts` | `POST /api/leads` |
 | `src/lib/admin/leadsApi.ts` | `GET/POST /api/leads/*` + `x-admin-token` |
 | `src/lib/cms/cmsApi.ts` | `GET/PUT /api/cms`, `POST /api/media/upload` |
+| `src/lib/plans/plansApi.ts` | `GET/PUT /api/plans*`, `DELETE /api/plans/:id` |
 | `src/contexts/CmsContext.tsx` | `GET /api/cms` on load |
 | `src/pages/admin/AdminContent.tsx` | `PUT /api/cms`, media upload |
 | `src/config/api.ts` | `apiUrl()` helper |
@@ -705,7 +785,7 @@ curl http://localhost:8787/api/cms
 # Submit enquiry
 curl -X POST http://localhost:8787/api/leads \
   -H "Content-Type: application/json" \
-  -d '{"name":"Test","phone":"919999999999","email":"test@test.com","form_type":"contact"}'
+  -d '{"name":"Test","phone":"919973045587","email":"test@test.com","form_type":"contact"}'
 
 # List enquiries (admin)
 curl http://localhost:8787/api/leads -H "x-admin-token: ZV-ADMIN-2026-DEMO"
