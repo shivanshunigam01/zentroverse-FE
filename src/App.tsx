@@ -63,6 +63,7 @@ import HyOffersDashboard from "./pages/hyOffers/HyOffersDashboard.tsx";
 import ReferralLandingPage from "./pages/hyOffers/ReferralLandingPage.tsx";
 import BajajAsdLandingPage from "./pages/bajajAsd/BajajAsdLandingPage.tsx";
 import AdminZentroFlow from "./pages/admin/AdminZentroFlow.tsx";
+import AdminHr from "./pages/admin/AdminHr.tsx";
 import ZentroFlowLayout from "./pages/zentroflow/ZentroFlowLayout.tsx";
 import ZentroFlowLogin from "./pages/zentroflow/ZentroFlowLogin.tsx";
 import ZentroFlowDashboard from "./pages/zentroflow/ZentroFlowDashboard.tsx";
@@ -72,6 +73,15 @@ import ZentroFlowVerification from "./pages/zentroflow/ZentroFlowVerification.ts
 import ZentroFlowIntegrations from "./pages/zentroflow/ZentroFlowIntegrations.tsx";
 import ZentroFlowJobs from "./pages/zentroflow/ZentroFlowJobs.tsx";
 import ZentroFlowSettings, { ZentroFlowAutomations } from "./pages/zentroflow/ZentroFlowSettings.tsx";
+import HrLayout from "./pages/hr/HrLayout.tsx";
+import HrLogin from "./pages/hr/HrLogin.tsx";
+import HrRegister from "./pages/hr/HrRegister.tsx";
+import HrDashboard from "./pages/hr/HrDashboard.tsx";
+import HrEmployees from "./pages/hr/HrEmployees.tsx";
+import HrAttendance from "./pages/hr/HrAttendance.tsx";
+import HrLeave from "./pages/hr/HrLeave.tsx";
+import HrOrganizationPage from "./pages/hr/HrOrganization.tsx";
+import HrProfile from "./pages/hr/HrProfile.tsx";
 
 const queryClient = new QueryClient();
 
@@ -138,6 +148,7 @@ const AppRoutes = () => {
           <Route path="content/plans" element={<AdminPlans />} />
           <Route path="growth-hub" element={<AdminGrowthHub />} />
           <Route path="zentroflow" element={<AdminZentroFlow />} />
+          <Route path="hr" element={<AdminHr />} />
         </Route>
         <Route path="/zentroflow/login" element={<ZentroFlowLogin />} />
         <Route path="/zentroflow" element={<ZentroFlowLayout />}>
@@ -149,6 +160,16 @@ const AppRoutes = () => {
           <Route path="automations" element={<ZentroFlowAutomations />} />
           <Route path="jobs" element={<ZentroFlowJobs />} />
           <Route path="settings" element={<ZentroFlowSettings />} />
+        </Route>
+        <Route path="/hr/login" element={<HrLogin />} />
+        <Route path="/hr/register" element={<HrRegister />} />
+        <Route path="/hr" element={<HrLayout />}>
+          <Route index element={<HrDashboard />} />
+          <Route path="employees" element={<HrEmployees />} />
+          <Route path="attendance" element={<HrAttendance />} />
+          <Route path="leave" element={<HrLeave />} />
+          <Route path="organization" element={<HrOrganizationPage />} />
+          <Route path="profile" element={<HrProfile />} />
         </Route>
         <Route path="/business" element={<BusinessSettings />} />
         <Route path="/hy_offers/login" element={<HyOffersLogin />} />

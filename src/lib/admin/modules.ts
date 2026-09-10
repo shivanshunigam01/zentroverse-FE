@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Bike, Brain, FileText, Inbox, LayoutDashboard, ReceiptText, Share2, Users, ClipboardList, Workflow } from "lucide-react";
+import { Bike, Brain, FileText, Inbox, LayoutDashboard, ReceiptText, Share2, Users, ClipboardList, Workflow, UserCog } from "lucide-react";
 
 export type AdminModuleKey =
   | "dashboard"
@@ -9,6 +9,7 @@ export type AdminModuleKey =
   | "growth_hub"
   | "pulsar"
   | "zentroflow"
+  | "hr"
   | "customers"
   | "quotations"
   | "invoices"
@@ -40,6 +41,7 @@ export const ADMIN_MODULES: AdminModuleDef[] = [
   { key: "dashboard", label: "Dashboard", to: "/admin", icon: LayoutDashboard, group: "command", description: "Command center overview" },
   { key: "submissions", label: "All Submissions", to: "/admin/submissions", icon: Inbox, group: "command", description: "Unified inbox across all public forms" },
   { key: "zentroflow", label: "ZentroFlow", to: "/admin/zentroflow", icon: Workflow, group: "command", description: "Multi-tenant lead CRM & Meta automation" },
+  { key: "hr", label: "HR Module", to: "/admin/hr", icon: UserCog, group: "command", description: "People, attendance, leave & org profiles" },
   { key: "leads", label: "Enquiries", to: "/admin/leads", icon: Inbox, group: "submissions", overviewKey: "leads", formTypes: ["contact", "solution", "audit", "calculator"] },
   { key: "bajaj_asd", label: "Bajaj ASD", to: "/admin/bajaj-asd", icon: Bike, group: "submissions", overviewKey: "bajaj_asd", formTypes: ["bajaj_asd"] },
   { key: "growth_hub", label: "Growth Hub", to: "/admin/growth-hub", icon: Brain, group: "submissions", overviewKey: "growth_hub", formTypes: ["growth-tool", "ai-assistant", "calculator", "audit"] },

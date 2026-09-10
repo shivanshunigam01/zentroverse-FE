@@ -48,7 +48,9 @@ const AdminSettings = () => {
     <div className="space-y-5 max-w-3xl">
       <div>
         <h1 className="text-2xl md:text-3xl font-extrabold">Company Settings</h1>
-        <p className="text-sm text-muted-foreground">Used on invoices, quotations and receipts.</p>
+        <p className="text-sm text-muted-foreground">
+          Used on quotations, invoices and receipts. Leave logo empty to use the default Zentroverse logo on PDFs.
+        </p>
       </div>
 
       <Card>
