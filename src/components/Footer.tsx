@@ -116,10 +116,12 @@ export const Footer = () => {
 
         <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row gap-3 justify-between items-center text-xs text-secondary-foreground/60">
           <div>© {new Date().getFullYear()} Zentroverse Global Private Limited. All rights reserved.</div>
-          <div className="flex gap-5">
-            <a href="#" className="hover:text-primary">Privacy</a>
-            <a href="#" className="hover:text-primary">Terms</a>
-            <a href="#" className="hover:text-primary">Cookies</a>
+          <div className="flex flex-wrap gap-x-5 gap-y-1 justify-center md:justify-end">
+            <Link to="/privacy-policy" className="hover:text-primary">Privacy Policy</Link>
+            <Link to="/terms-and-conditions" className="hover:text-primary">Terms & Conditions</Link>
+            <Link to="/privacy-policy#5-cookies-and-analytics" className="hover:text-primary">
+              Cookies
+            </Link>
           </div>
         </div>
       </div>

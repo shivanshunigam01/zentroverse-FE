@@ -12,10 +12,10 @@ const ORG = {
   logo: `${SITE_URL}/favicon.jpg`,
   foundingDate: "2025-09-12",
   address: {
-    streetAddress: "405, B-Block, Shyam Yash Enclave, Sheikhpura, Phulwari",
+    streetAddress: "2nd Floor, Bihar State Financial Corporation, Fraser Rd, Old Jakkanpur, Indira Nagar",
     addressLocality: "Patna",
     addressRegion: "Bihar",
-    postalCode: "800014",
+    postalCode: "800001",
     addressCountry: "IN",
   },
 };

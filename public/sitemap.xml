@@ -53,4 +53,6 @@
   <url><loc>https://zentroverse.com/field-force-tracking</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://zentroverse.com/business-analytics-dashboard</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://zentroverse.com/inspection-verification-services</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zentroverse.com/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://zentroverse.com/terms-and-conditions</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
 </urlset>

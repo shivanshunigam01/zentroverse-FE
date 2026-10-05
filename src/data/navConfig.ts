@@ -206,7 +206,17 @@ const ECOSYSTEM_EXACT = [
   "/business-analytics-dashboard",
   "/inspection-verification-services",
 ];
-const RESOURCE_PREFIXES = ["/resources", "/about", "/works", "/blogs", "/growth-hub", "/contact", "/locations"];
+const RESOURCE_PREFIXES = [
+  "/resources",
+  "/about",
+  "/works",
+  "/blogs",
+  "/growth-hub",
+  "/contact",
+  "/locations",
+  "/privacy-policy",
+  "/terms-and-conditions",
+];
 
 function matchesPrefix(pathname: string, prefixes: string[]) {
   return prefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));

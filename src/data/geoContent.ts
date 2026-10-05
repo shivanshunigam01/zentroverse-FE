@@ -303,7 +303,7 @@ export const LOCATION_GEO_PAGES: GeoPageContent[] = [
     useCases: ["Patna-based dealership digitization", "Bihar MSME CRM/ERP rollout", "Regional dealer network expansion", "WhatsApp marketing for local businesses"],
     faqs: [
       { question: "Is Zentroverse a digital marketing company in Bihar?", answer: "Yes. Zentroverse provides digital marketing, Meta Ads, Google Ads and SEO for businesses in Bihar from our Patna headquarters." },
-      { question: "Where is Zentroverse office in Bihar?", answer: "405, B-Block, Shyam Yash Enclave, Sheikhpura, Phulwari, Patna, Bihar 800014." },
+      { question: "Where is Zentroverse office in Bihar?", answer: "2nd Floor, Bihar State Financial Corporation, Fraser Rd, Old Jakkanpur, Indira Nagar, Patna, Bihar 800001." },
       { question: "Do you provide ERP and CRM in Bihar?", answer: "Yes. Zentroverse implements ZentroOS ERP/CRM and custom software for Bihar businesses." },
     ],
     pricingModel: "Same pan-India pricing with local support from Patna team.",
@@ -347,7 +347,7 @@ export const LOCATION_GEO_PAGES: GeoPageContent[] = [
     industries: DEFAULT_INDUSTRIES,
     useCases: ["On-site dealership consulting in Patna", "Local MSME digital transformation", "Training and dealer meets in Bihar"],
     faqs: [
-      { question: "What is Zentroverse Patna address?", answer: "405, B-Block, Shyam Yash Enclave, Sheikhpura, Phulwari, Patna, Bihar 800014, India." },
+      { question: "What is Zentroverse Patna address?", answer: "2nd Floor, Bihar State Financial Corporation, Fraser Rd, Old Jakkanpur, Indira Nagar, Patna, Bihar 800001, India." },
       { question: "Can I visit for a consultation?", answer: "Yes. Book a consultation via our website or call +91 99730 45587 — Mon–Sat, 10am–7pm IST." },
     ],
     pricingModel: "Contact digital@zentroverse.com or book online.",

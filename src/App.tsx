@@ -56,6 +56,8 @@ import AboutPage from "./pages/AboutPage.tsx";
 import IndustriesPage from "./pages/IndustriesPage.tsx";
 import ResourcesPage from "./pages/ResourcesPage.tsx";
 import ContactPage from "./pages/ContactPage.tsx";
+import PrivacyPolicyPage from "./pages/PrivacyPolicyPage.tsx";
+import TermsAndConditionsPage from "./pages/TermsAndConditionsPage.tsx";
 import PricingPage from "./pages/PricingPage.tsx";
 import AdminPlans from "./pages/admin/content/AdminPlans.tsx";
 import HyOffersLogin from "./pages/hyOffers/HyOffersLogin.tsx";
@@ -103,6 +105,8 @@ const AppRoutes = () => {
         <Route path="/industries" element={<IndustriesPage />} />
         <Route path="/resources" element={<ResourcesPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+        <Route path="/terms-and-conditions" element={<TermsAndConditionsPage />} />
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />

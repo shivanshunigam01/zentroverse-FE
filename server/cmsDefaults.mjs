@@ -15,7 +15,7 @@ export const DEFAULT_CMS = {
   company: {
     legalName: "Zentroverse Global Pvt. Ltd.",
     tagline: "Where Business Growth Meets Intelligent Automation",
-    address: "405, B-Block, Shyam Yash Enclave,\nSheikhpura, Phulwari,\nPatna, Bihar 800014, India",
+    address: "2nd Floor, Bihar State Financial Corporation, Fraser Rd,\nOld Jakkanpur, Indira Nagar,\nPatna, Bihar 800001, India",
     gstin: "10AACCZ7470L1Z3",
     email: "digital@zentroverse.com",
     website: "https://zentroverse.com",

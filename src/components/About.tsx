@@ -64,9 +64,9 @@ export const About = () => {
               <div className="brand-wordmark text-lg text-foreground mb-2">Zentroverse</div>
               <div className="text-sm text-muted-foreground mb-6">AI-Powered Growth Systems</div>
               <div className="text-xs text-muted-foreground border-t border-border pt-4 w-full">
-                405, B-Block, Shyam Yash Enclave,<br />
-                Sheikhpura, Phulwari, Patna,<br />
-                Bihar 800014, India
+                2nd Floor, Bihar State Financial Corporation,<br />
+                Fraser Rd, Old Jakkanpur, Indira Nagar,<br />
+                Patna, Bihar 800001, India
               </div>
             </div>
           </motion.div>
