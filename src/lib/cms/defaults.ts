@@ -1,6 +1,7 @@
 import { DEFAULT_WORKS } from "@/data/defaultWorks";
 import { HERO } from "@/data/homeContent";
 import { FAQ_ITEMS, META, BRAND_TAGLINE } from "@/data/seoContent";
+import { GOOGLE_BUSINESS_PROFILE_URL } from "@/lib/googleBusiness";
 import type { CmsContent } from "./types";
 
 export const CMS_CACHE_KEY = "zv_cms_cache";
@@ -31,6 +32,8 @@ export const DEFAULT_CMS: CmsContent = {
     accountNumber: "",
     ifsc: "",
     upi: "",
+    googleBusinessUrl:
+      import.meta.env.VITE_GOOGLE_BUSINESS_URL?.trim() || GOOGLE_BUSINESS_PROFILE_URL,
     social: [
       { platform: "linkedin", url: "" },
       { platform: "instagram", url: "" },

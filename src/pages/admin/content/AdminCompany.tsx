@@ -60,6 +60,17 @@ const AdminCompany = () => {
           <div className="space-y-1.5"><Label>WhatsApp number (no +)</Label><Input value={company.whatsappNumber} onChange={(e) => patch({ whatsappNumber: e.target.value })} /></div>
           <div className="space-y-1.5 sm:col-span-2"><Label>WhatsApp message</Label><Textarea rows={2} value={company.whatsappMessage} onChange={(e) => patch({ whatsappMessage: e.target.value })} /></div>
           <div className="space-y-1.5"><Label>Business hours</Label><Input value={company.hours} onChange={(e) => patch({ hours: e.target.value })} /></div>
+          <div className="space-y-1.5 sm:col-span-2">
+            <Label>Google Business Profile URL</Label>
+            <Input
+              placeholder="https://maps.app.goo.gl/... or g.page/..."
+              value={company.googleBusinessUrl ?? ""}
+              onChange={(e) => patch({ googleBusinessUrl: e.target.value })}
+            />
+            <p className="text-xs text-muted-foreground">
+              Paste the share link from Google Business Profile. Used in footer, contact map, and SEO schema (sameAs).
+            </p>
+          </div>
         </CardContent>
       </Card>
 

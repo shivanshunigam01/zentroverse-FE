@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { Linkedin, Instagram, Twitter, Facebook, Youtube } from "lucide-react";
+import { Linkedin, Instagram, Twitter, Facebook, Youtube, MapPin } from "lucide-react";
+import { getGoogleMapsPlaceUrl } from "@/lib/googleBusiness";
 import logo from "@/assets/zentroverse-logo.jpg";
 import { useCompanySection } from "@/hooks/useCmsSections";
 import { telHref, whatsAppHref } from "@/lib/siteContact";
@@ -101,6 +102,17 @@ export const Footer = () => {
                 </a>
               </li>
               {company.hours && <li>{company.hours}</li>}
+              <li>
+                <a
+                  href={getGoogleMapsPlaceUrl(company.googleBusinessUrl)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-primary transition-colors"
+                >
+                  <MapPin className="h-3.5 w-3.5 shrink-0" />
+                  Google Business Profile
+                </a>
+              </li>
               {(company.bankName || company.accountNumber) && (
                 <li className="pt-2 border-t border-white/10 mt-2 text-xs">
                   {company.bankName && <div>{company.bankName}</div>}

@@ -21,6 +21,8 @@ export type CompanyProfile = {
   accountNumber: string;
   ifsc: string;
   upi: string;
+  /** Share link from Google Business Profile */
+  googleBusinessUrl: string;
   social: SocialLink[];
 };
 

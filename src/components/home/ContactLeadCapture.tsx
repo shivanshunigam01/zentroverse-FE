@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { z } from "zod";
 import { motion } from "framer-motion";
-import { Calendar, Loader2, MessageCircle, Phone, Send, CheckCircle2 } from "lucide-react";
+import { Calendar, Loader2, MessageCircle, Phone, Send, CheckCircle2, MapPin } from "lucide-react";
+import { useCompanySection } from "@/hooks/useCmsSections";
+import { getGoogleMapsEmbedUrl, getGoogleMapsPlaceUrl } from "@/lib/googleBusiness";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -21,8 +23,16 @@ const schema = z.object({
   requirement: z.string().max(2000).optional().or(z.literal("")),
 });
 
-export const ContactLeadCapture = () => {
+type ContactLeadCaptureProps = {
+  /** Full-width Google Maps embed (contact page). */
+  showMapEmbed?: boolean;
+};
+
+export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureProps) => {
   const contact = useSiteContact();
+  const { company } = useCompanySection();
+  const mapsUrl = getGoogleMapsPlaceUrl(company.googleBusinessUrl);
+  const mapsEmbedUrl = getGoogleMapsEmbedUrl(company.googleBusinessUrl);
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
   const [form, setForm] = useState({
@@ -101,6 +111,11 @@ export const ContactLeadCapture = () => {
                 </li>
               ))}
             </ul>
+            <Button variant="outline" size="lg" className="w-full mt-2" asChild>
+              <a href={mapsUrl} target="_blank" rel="noreferrer">
+                <MapPin /> Google Business / Maps
+              </a>
+            </Button>
           </div>
 
           <motion.form
@@ -162,6 +177,19 @@ export const ContactLeadCapture = () => {
             )}
           </motion.form>
         </div>
+
+        {showMapEmbed && (
+          <div className="max-w-5xl mx-auto mt-10 rounded-2xl border border-border overflow-hidden shadow-card bg-card">
+            <iframe
+              title="Zentroverse office location on Google Maps"
+              src={mapsEmbedUrl}
+              className="w-full h-64 sm:h-80 md:h-96 border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+        )}
       </div>
     </section>
   );

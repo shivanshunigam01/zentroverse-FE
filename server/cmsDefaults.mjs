@@ -28,6 +28,7 @@ export const DEFAULT_CMS = {
     accountNumber: "",
     ifsc: "",
     upi: "",
+    googleBusinessUrl: "https://maps.app.goo.gl/y6KdZPWyEvbJBhvN7",
     social: [
       { platform: "linkedin", url: "" },
       { platform: "instagram", url: "" },

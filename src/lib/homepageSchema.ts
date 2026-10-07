@@ -1,4 +1,5 @@
 import { FAQ_ITEMS, META, SITE_URL, PRODUCT_SEO } from "@/data/seoContent";
+import { getGoogleBusinessProfileUrl, getGoogleMapsPlaceUrl } from "@/lib/googleBusiness";
 import { SOLUTION_BRANDS, TESTIMONIALS } from "@/data/homeContent";
 import { BLOG_POSTS } from "@/data/blogPosts";
 
@@ -21,6 +22,15 @@ const ORG = {
 };
 
 export function buildHomepageSchemas() {
+  const googleBusinessUrl = getGoogleBusinessProfileUrl();
+  const googleMapsUrl = getGoogleMapsPlaceUrl();
+  const sameAs = [
+    "https://www.linkedin.com/company/zentroverse",
+    "https://www.instagram.com/zentroverse",
+    "https://www.youtube.com/@zentroverse",
+    ...(googleBusinessUrl ? [googleBusinessUrl] : []),
+  ];
+
   const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -35,11 +45,7 @@ export function buildHomepageSchemas() {
     foundingDate: ORG.foundingDate,
     founder: { "@type": "Person", name: "Manmohan Jha" },
     address: { "@type": "PostalAddress", ...ORG.address },
-    sameAs: [
-      "https://www.linkedin.com/company/zentroverse",
-      "https://www.instagram.com/zentroverse",
-      "https://www.youtube.com/@zentroverse",
-    ],
+    sameAs,
     description: META.description,
     areaServed: ["IN", "Bihar", "Jharkhand"],
     knowsAbout: [
@@ -75,6 +81,8 @@ export function buildHomepageSchemas() {
       opens: "10:00",
       closes: "19:00",
     },
+    hasMap: googleMapsUrl,
+    ...(googleBusinessUrl ? { sameAs: [googleBusinessUrl] } : {}),
     parentOrganization: { "@id": `${SITE_URL}/#organization` },
   };
 

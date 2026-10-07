@@ -12,6 +12,8 @@ interface ImportMetaEnv {
   readonly VITE_WHATSAPP_NUMBER?: string;
   readonly VITE_CONTACT_PHONE?: string;
   readonly VITE_LINKEDIN_PARTNER_ID?: string;
+  readonly VITE_GOOGLE_BUSINESS_URL?: string;
+  readonly VITE_GOOGLE_MAPS_EMBED_URL?: string;
 }
 
 interface ImportMeta {
