@@ -32,7 +32,7 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
   const contact = useSiteContact();
   const { company } = useCompanySection();
   const mapsUrl = getGoogleMapsPlaceUrl(company.googleBusinessUrl);
-  const mapsEmbedUrl = getGoogleMapsEmbedUrl(company.googleBusinessUrl);
+  const mapsEmbedUrl = getGoogleMapsEmbedUrl();
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
   const [form, setForm] = useState({

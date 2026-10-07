@@ -5,7 +5,7 @@ import { useCompanySection } from "@/hooks/useCmsSections";
 export const FooterGoogleMap = () => {
   const { company } = useCompanySection();
   const mapsUrl = getGoogleMapsPlaceUrl(company.googleBusinessUrl);
-  const embedUrl = getGoogleMapsEmbedUrl(company.googleBusinessUrl);
+  const embedUrl = getGoogleMapsEmbedUrl();
 
   return (
     <div className="relative rounded-xl overflow-hidden border border-white/10 bg-black/20 aspect-square max-h-[280px] w-full">
