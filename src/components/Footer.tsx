@@ -6,6 +6,7 @@ import { useCompanySection } from "@/hooks/useCmsSections";
 import { telHref, whatsAppHref } from "@/lib/siteContact";
 import { useSiteContact } from "@/hooks/useSiteContact";
 import { ECOSYSTEM_PRODUCTS, FOOTER_QUICK_LINKS } from "@/data/navConfig";
+import { FooterGmbStrip } from "@/components/footer/FooterGmbStrip";
 
 const socialIcons = {
   linkedin: Linkedin,
@@ -22,6 +23,8 @@ export const Footer = () => {
   return (
     <footer className="bg-secondary text-secondary-foreground pt-16 pb-8">
       <div className="container">
+        <FooterGmbStrip />
+
         <div className="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 mb-12">
           <div className="sm:col-span-2 lg:col-span-4">
             <div className="flex items-center gap-2.5 mb-5">
@@ -77,25 +80,9 @@ export const Footer = () => {
           </div>
 
           <div className="lg:col-span-3">
-            <div className="font-semibold mb-4 text-sm uppercase tracking-wider">Contact</div>
+            <div className="font-semibold mb-4 text-sm uppercase tracking-wider">Get in touch</div>
             <ul className="space-y-2.5 text-sm text-secondary-foreground/70">
-              <li className="font-medium text-secondary-foreground">{company.legalName}</li>
               {company.gstin && <li>GSTIN: {company.gstin}</li>}
-              <li>
-                <a href={`mailto:${company.email}`} className="hover:text-primary transition-colors">
-                  {company.email}
-                </a>
-              </li>
-              <li>
-                <a href={company.website} className="hover:text-primary transition-colors" target="_blank" rel="noreferrer">
-                  {company.website.replace(/^https?:\/\//, "")}
-                </a>
-              </li>
-              <li>
-                <a href={telHref(contact)} className="hover:text-primary transition-colors">
-                  {company.phone}
-                </a>
-              </li>
               <li>
                 <a href={whatsAppHref(contact)} target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">
                   WhatsApp

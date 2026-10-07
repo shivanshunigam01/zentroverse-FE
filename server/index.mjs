@@ -11,6 +11,7 @@ import { createLead, readLeads, updateLead, deleteLead } from "./leadsStore.mjs"
 import { notifyNewLead } from "./notify.mjs";
 import { readCms, writeCms } from "./cmsStore.mjs";
 import { isCloudinaryConfigured, uploadToCloudinary } from "./cloudinary.mjs";
+import { fetchGoogleReviewsData } from "./googleReviews.mjs";
 
 const ADMIN_TOKEN = process.env.ADMIN_PANEL_TOKEN ?? "ZV-ADMIN-2026-DEMO";
 
@@ -123,6 +124,26 @@ app.get("/health", (_req, res) => {
     cms: true,
     cloudinary: isCloudinaryConfigured(),
   });
+});
+
+app.get("/api/google-reviews", async (_req, res) => {
+  try {
+    const data = await fetchGoogleReviewsData({
+      apiKey: process.env.GOOGLE_PLACES_API_KEY,
+      placeId: process.env.GOOGLE_PLACE_ID,
+    });
+    res.setHeader("Cache-Control", "public, max-age=3600");
+    return res.json(data);
+  } catch (e) {
+    console.error("[google-reviews]", e);
+    return res.status(500).json({
+      ok: false,
+      configured: false,
+      profileUrl: "https://maps.app.goo.gl/y6KdZPWyEvbJBhvN7",
+      reviews: [],
+      error: e?.message ?? "fetch_failed",
+    });
+  }
 });
 
 // --- CMS (public read, admin write) ---
