@@ -1,3 +1,5 @@
+import { getAdminToken } from "@/lib/admin/auth";
+
 const HR_TOKEN_KEY = "zv_hr_token";
 const HR_USER_KEY = "zv_hr_user";
 const HR_ORG_KEY = "zv_hr_org";
@@ -67,11 +69,11 @@ export const hrHeaders = (): HeadersInit => {
   };
 };
 
-/** Prefer HR token; fall back to main admin token for platform hub. */
+/** Prefer HR token; fall back to main admin token (sessionStorage) for /admin/hr hub. */
 export const hrOrAdminHeaders = (): HeadersInit => {
   const hr = getHrToken();
   if (hr) return hrHeaders();
-  const admin = localStorage.getItem("zv_admin_token") || "";
+  const admin = getAdminToken() || "";
   return {
     "Content-Type": "application/json",
     ...(admin ? { Authorization: `Bearer ${admin}` } : {}),
