@@ -3,7 +3,8 @@ import { z } from "zod";
 import { motion } from "framer-motion";
 import { Calendar, Loader2, MessageCircle, Phone, Send, CheckCircle2, MapPin } from "lucide-react";
 import { useCompanySection } from "@/hooks/useCmsSections";
-import { getGoogleMapsEmbedUrl, getGoogleMapsPlaceUrl } from "@/lib/googleBusiness";
+import { getGoogleMapsPlaceUrl } from "@/lib/googleBusiness";
+import { GoogleBusinessMapEmbed } from "@/components/google/GoogleBusinessMapEmbed";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -32,7 +33,6 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
   const contact = useSiteContact();
   const { company } = useCompanySection();
   const mapsUrl = getGoogleMapsPlaceUrl(company.googleBusinessUrl);
-  const mapsEmbedUrl = getGoogleMapsEmbedUrl();
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
   const [form, setForm] = useState({
@@ -179,15 +179,8 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
         </div>
 
         {showMapEmbed && (
-          <div className="max-w-5xl mx-auto mt-10 rounded-2xl border border-border overflow-hidden shadow-card bg-card">
-            <iframe
-              title="Zentroverse office location on Google Maps"
-              src={mapsEmbedUrl}
-              className="w-full h-64 sm:h-80 md:h-96 border-0"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
+          <div className="max-w-5xl mx-auto mt-10">
+            <GoogleBusinessMapEmbed variant="contact" />
           </div>
         )}
       </div>
