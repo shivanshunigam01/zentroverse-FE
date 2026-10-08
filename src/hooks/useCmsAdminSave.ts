@@ -27,7 +27,7 @@ export function useCmsAdminSave() {
       successDescription = "Visible on the homepage now.",
     ) => {
       if (!result.ok) {
-        toast({ title: "Save failed", description: result.error, variant: "destructive" });
+        toast({ title: "Save failed", description: (result as { ok: false; error: string }).error, variant: "destructive" });
         return false;
       }
       await afterSave(result.cms);

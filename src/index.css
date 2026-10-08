@@ -71,6 +71,20 @@
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --navy: 242 47% 34%;
+    --navy-dark: 244 47% 20%;
+    --coral: 258 90% 66%;
+    --coral-foreground: 0 0% 100%;
+    --violet: 258 90% 66%;
+    --violet-foreground: 0 0% 100%;
+    --teal: 173 80% 40%;
+    --teal-foreground: 179 84% 10%;
+    --success: 173 80% 40%;
+    --success-foreground: 179 84% 10%;
+    --warning: 42 90% 65%;
+    --warning-foreground: 43 77% 14%;
+    --danger: 0 82% 65%;
   }
 }
 

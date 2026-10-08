@@ -1,0 +1,148 @@
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&display=swap");
+
+.peopleflow-root {
+  --font-heading: Sora, ui-sans-serif, system-ui, sans-serif;
+  --font-dm-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --navy: 242 47% 34%;
+  --navy-dark: 244 47% 20%;
+  --background: 260 38% 97%;
+  --foreground: 244 47% 20%;
+  --card: 0 0% 100%;
+  --card-foreground: 244 47% 20%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 244 47% 20%;
+  --primary: 245 58% 51%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 167 85% 89%;
+  --secondary-foreground: 176 69% 22%;
+  --muted: 253 39% 95%;
+  --muted-foreground: 248 13% 46%;
+  --accent: 269 100% 95%;
+  --accent-foreground: 263 70% 50%;
+  --destructive: 0 82% 65%;
+  --destructive-foreground: 0 0% 100%;
+  --danger: 0 82% 65%;
+  --border: 257 35% 92%;
+  --input: 257 35% 92%;
+  --ring: 245 58% 51%;
+  --coral: 258 90% 66%;
+  --coral-foreground: 0 0% 100%;
+  --violet: 258 90% 66%;
+  --violet-foreground: 0 0% 100%;
+  --teal: 173 80% 40%;
+  --teal-foreground: 179 84% 10%;
+  --success: 173 80% 40%;
+  --success-foreground: 179 84% 10%;
+  --warning: 42 90% 65%;
+  --warning-foreground: 43 77% 14%;
+  --chart-1: 245 58% 51%;
+  --chart-2: 258 90% 66%;
+  --chart-3: 173 80% 40%;
+  --chart-4: 42 90% 65%;
+  --chart-5: 248 13% 46%;
+  --radius: 0.75rem;
+  --sidebar: 0 0% 100%;
+  --sidebar-background: 0 0% 100%;
+  --sidebar-foreground: 244 47% 20%;
+  --sidebar-primary: 245 58% 51%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 260 38% 97%;
+  --sidebar-accent-foreground: 244 47% 20%;
+  --sidebar-border: 257 35% 92%;
+  --sidebar-ring: 245 58% 51%;
+  --shadow-xs: 0 1px 2px rgb(67 56 202 / 0.06);
+  --shadow-sm: 0 1px 2px rgb(67 56 202 / 0.05), 0 2px 8px rgb(49 46 129 / 0.05);
+  --shadow-card: 0 1px 2px rgb(49 46 129 / 0.04), 0 8px 24px rgb(49 46 129 / 0.06);
+  --shadow-overlay: 0 10px 40px rgb(49 46 129 / 0.14);
+  min-height: 100svh;
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+  font-family: var(--font-dm-sans);
+}
+
+html.dark,
+html.dark .peopleflow-root,
+.peopleflow-root.dark {
+  color-scheme: dark;
+  --navy: 244 47% 20%;
+  --navy-dark: 244 47% 20%;
+  --background: 245 45% 11%;
+  --foreground: 249 100% 97%;
+  --card: 245 45% 17%;
+  --card-foreground: 249 100% 97%;
+  --popover: 245 45% 17%;
+  --popover-foreground: 249 100% 97%;
+  --primary: 230 94% 82%;
+  --primary-foreground: 244 47% 20%;
+  --secondary: 176 61% 19%;
+  --secondary-foreground: 167 85% 89%;
+  --muted: 244 46% 24%;
+  --muted-foreground: 249 31% 76%;
+  --accent: 274 87% 21%;
+  --accent-foreground: 269 100% 92%;
+  --destructive: 0 82% 65%;
+  --destructive-foreground: 0 0% 100%;
+  --danger: 0 82% 65%;
+  --border: 246 37% 26%;
+  --input: 246 37% 26%;
+  --ring: 230 94% 82%;
+  --coral: 258 90% 66%;
+  --coral-foreground: 0 0% 100%;
+  --violet: 258 90% 66%;
+  --violet-foreground: 0 0% 100%;
+  --teal: 173 80% 40%;
+  --teal-foreground: 179 84% 10%;
+  --success: 173 80% 40%;
+  --success-foreground: 179 84% 10%;
+  --warning: 42 90% 65%;
+  --warning-foreground: 43 77% 14%;
+  --chart-1: 230 94% 82%;
+  --chart-2: 252 95% 85%;
+  --chart-3: 171 77% 64%;
+  --chart-4: 42 90% 65%;
+  --chart-5: 249 31% 76%;
+  --sidebar: 245 49% 15%;
+  --sidebar-background: 245 49% 15%;
+  --sidebar-foreground: 249 100% 97%;
+  --sidebar-primary: 258 90% 66%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 244 46% 24%;
+  --sidebar-accent-foreground: 249 100% 97%;
+  --sidebar-border: 246 37% 26%;
+  --sidebar-ring: 230 94% 82%;
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.28);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.24), 0 4px 12px rgb(0 0 0 / 0.2);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.22), 0 10px 28px rgb(0 0 0 / 0.28);
+  --shadow-overlay: 0 16px 48px rgb(0 0 0 / 0.45);
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+}
+
+.peopleflow-root h1,
+.peopleflow-root h2,
+.peopleflow-root h3,
+.peopleflow-root h4,
+.peopleflow-root h5,
+.peopleflow-root h6,
+.peopleflow-root .font-heading {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+.peopleflow-root .font-number {
+  font-family: var(--font-heading);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.peopleflow-root [data-slot="input"]::placeholder,
+.peopleflow-root [data-slot="textarea"]::placeholder {
+  color: hsl(var(--muted-foreground));
+  opacity: 1;
+}
+
+.peopleflow-root [data-slot="input"]:-webkit-autofill {
+  -webkit-text-fill-color: hsl(var(--foreground));
+  box-shadow: 0 0 0 1000px hsl(var(--card)) inset;
+  transition: background-color 9999s ease-out;
+}

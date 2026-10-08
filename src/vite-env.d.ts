@@ -12,6 +12,15 @@ interface ImportMetaEnv {
   readonly VITE_WHATSAPP_NUMBER?: string;
   readonly VITE_CONTACT_PHONE?: string;
   readonly VITE_LINKEDIN_PARTNER_ID?: string;
+<<<<<<< HEAD
+  /** PeopleFlow HR API base, e.g. `/api/v1` or `https://hr.zentroverse.com/api/v1`. */
+  readonly VITE_HR_API_URL?: string;
+  readonly VITE_HR_APP_URL?: string;
+  readonly VITE_HR_ALLOW_REGISTER?: string;
+=======
+  readonly VITE_GOOGLE_BUSINESS_URL?: string;
+  readonly VITE_GOOGLE_MAPS_EMBED_URL?: string;
+>>>>>>> b096fdd7d46b97efc954a7d15c61e6e0de2905b4
   readonly VITE_GOOGLE_BUSINESS_URL?: string;
   readonly VITE_GOOGLE_MAPS_EMBED_URL?: string;
 }

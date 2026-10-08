@@ -12,6 +12,10 @@ export default defineConfig(({ mode }) => ({
       overlay: false,
     },
     proxy: {
+      "/api/v1": {
+        target: "http://localhost:4000",
+        changeOrigin: true,
+      },
       "/api": {
         target: "http://localhost:8787",
         changeOrigin: true,
@@ -26,6 +30,9 @@ export default defineConfig(({ mode }) => ({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
+      "@hr": path.resolve(__dirname, "./src/peopleflow"),
+      "next/link": path.resolve(__dirname, "./src/peopleflow/shims/next-link.tsx"),
+      "next/navigation": path.resolve(__dirname, "./src/peopleflow/shims/next-navigation.ts"),
     },
     dedupe: ["react", "react-dom", "react/jsx-runtime", "react/jsx-dev-runtime", "@tanstack/react-query", "@tanstack/query-core"],
   },

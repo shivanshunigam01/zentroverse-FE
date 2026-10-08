@@ -19,6 +19,15 @@
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      "@hr/*": [
+        "./src/peopleflow/*"
+      ],
+      "next/link": [
+        "./src/peopleflow/shims/next-link.tsx"
+      ],
+      "next/navigation": [
+        "./src/peopleflow/shims/next-navigation.ts"
       ]
     },
     "skipLibCheck": true,

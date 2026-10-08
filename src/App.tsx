@@ -1,4 +1,5 @@
-import { BrowserRouter, Route, Routes, useLocation, type Location } from "react-router-dom";
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Navigate, Route, Routes, useLocation, type Location } from "react-router-dom";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -75,15 +76,8 @@ import ZentroFlowVerification from "./pages/zentroflow/ZentroFlowVerification.ts
 import ZentroFlowIntegrations from "./pages/zentroflow/ZentroFlowIntegrations.tsx";
 import ZentroFlowJobs from "./pages/zentroflow/ZentroFlowJobs.tsx";
 import ZentroFlowSettings, { ZentroFlowAutomations } from "./pages/zentroflow/ZentroFlowSettings.tsx";
-import HrLayout from "./pages/hr/HrLayout.tsx";
-import HrLogin from "./pages/hr/HrLogin.tsx";
-import HrRegister from "./pages/hr/HrRegister.tsx";
-import HrDashboard from "./pages/hr/HrDashboard.tsx";
-import HrEmployees from "./pages/hr/HrEmployees.tsx";
-import HrAttendance from "./pages/hr/HrAttendance.tsx";
-import HrLeave from "./pages/hr/HrLeave.tsx";
-import HrOrganizationPage from "./pages/hr/HrOrganization.tsx";
-import HrProfile from "./pages/hr/HrProfile.tsx";
+
+const PeopleflowRoot = lazy(() => import("./peopleflow/PeopleflowRoot.tsx"));
 
 const queryClient = new QueryClient();
 
@@ -165,16 +159,21 @@ const AppRoutes = () => {
           <Route path="jobs" element={<ZentroFlowJobs />} />
           <Route path="settings" element={<ZentroFlowSettings />} />
         </Route>
-        <Route path="/hr/login" element={<HrLogin />} />
-        <Route path="/hr/register" element={<HrRegister />} />
-        <Route path="/hr" element={<HrLayout />}>
-          <Route index element={<HrDashboard />} />
-          <Route path="employees" element={<HrEmployees />} />
-          <Route path="attendance" element={<HrAttendance />} />
-          <Route path="leave" element={<HrLeave />} />
-          <Route path="organization" element={<HrOrganizationPage />} />
-          <Route path="profile" element={<HrProfile />} />
-        </Route>
+        <Route path="/hr" element={<Navigate to="/hr/dashboard" replace />} />
+        <Route
+          path="/hr/*"
+          element={
+            <Suspense
+              fallback={
+                <div className="flex min-h-screen items-center justify-center bg-background text-sm text-muted-foreground">
+                  Loading HR workspace…
+                </div>
+              }
+            >
+              <PeopleflowRoot />
+            </Suspense>
+          }
+        />
         <Route path="/business" element={<BusinessSettings />} />
         <Route path="/hy_offers/login" element={<HyOffersLogin />} />
         <Route path="/hy_offers" element={<HyOffersDashboard />} />

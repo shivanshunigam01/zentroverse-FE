@@ -22,7 +22,7 @@ export const BusinessOutcomeCards = () => (
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute top-[2.35rem] left-[7%] right-[7%] h-px origin-left bg-gradient-to-r from-primary/20 via-primary/55 to-primary/20"
+          className="absolute top-[2.9rem] left-[7%] right-[7%] h-px origin-left bg-gradient-to-r from-primary/20 via-primary/55 to-primary/20"
         />
 
         <div className="grid grid-cols-5 gap-4 xl:gap-6">

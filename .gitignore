@@ -28,3 +28,7 @@ dist-ssr
 
 # Local lead storage (Node API)
 server/data/leads.json
+
+# PeopleFlow local files
+hr-backend/uploads
+hr-backend/.env
