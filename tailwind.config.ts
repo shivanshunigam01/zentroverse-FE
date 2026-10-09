@@ -139,5 +139,14 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [
+    require("tailwindcss-animate"),
+    require("tailwindcss/plugin")(({ addVariant }: { addVariant: (name: string, spec: string) => void }) => {
+      addVariant("data-horizontal", '&[data-orientation="horizontal"]');
+      addVariant("data-vertical", '&[data-orientation="vertical"]');
+      addVariant("data-active", "&[data-active]");
+      addVariant("data-checked", "&[data-checked]");
+      addVariant("data-unchecked", "&[data-unchecked]");
+    }),
+  ],
 } satisfies Config;

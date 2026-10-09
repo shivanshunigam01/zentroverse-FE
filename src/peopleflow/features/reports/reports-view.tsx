@@ -55,9 +55,10 @@ export function ReportsPageView({
     <PageContainer>
       <PageHeader title={title} description={description} />
 
-      <div className="mb-4 flex flex-col gap-3 lg:flex-row">
+      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <Input
           type="date"
+          className="w-full min-w-0 sm:max-w-[12.5rem]"
           value={from}
           max={to}
           onChange={(event) => setFrom(event.target.value)}
@@ -65,13 +66,14 @@ export function ReportsPageView({
         />
         <Input
           type="date"
+          className="w-full min-w-0 sm:max-w-[12.5rem]"
           value={to}
           min={from}
           onChange={(event) => setTo(event.target.value)}
           aria-label="To date"
         />
         <NativeSelect
-          className="w-full min-w-0 lg:max-w-xs"
+          className="w-full min-w-0 sm:max-w-xs"
           value={departmentId}
           onChange={(event) => setDepartmentId(event.target.value)}
           aria-label="Department"
@@ -91,7 +93,7 @@ export function ReportsPageView({
           if (typeof value === "string") setTab(value as ReportType)
         }}
       >
-        <TabsList variant="line" className="mb-4 w-full flex-wrap justify-start">
+        <TabsList variant="line" className="mb-4 h-auto w-full shrink-0 flex-wrap justify-start gap-x-4 border-b border-border pb-px">
           {availableTabs.map((type) => (
             <TabsTrigger key={type} value={type}>
               {REPORT_LABELS[type]}
@@ -114,7 +116,7 @@ export function ReportsPageView({
                 ) : null}
                 {report ? (
                   <>
-                    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                    <div className="grid min-w-0 gap-4 sm:grid-cols-2 xl:grid-cols-4">
                       {report.metrics.map((item) => (
                         <StatCard
                           key={item.label}
@@ -124,7 +126,7 @@ export function ReportsPageView({
                         />
                       ))}
                     </div>
-                    <div className="grid gap-4 lg:grid-cols-5">
+                    <div className="grid min-w-0 gap-4 lg:grid-cols-5">
                       {report.line ? (
                         <div className={report.pie ? "lg:col-span-3" : "lg:col-span-5"}>
                           <ReportLineChart chart={report.line} />

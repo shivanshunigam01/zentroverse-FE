@@ -167,6 +167,61 @@ app.put("/api/cms", requireAdmin, async (req, res) => {
   }
 });
 
+const CMS_ARRAY_SECTIONS = {
+  works: "works",
+  "case-studies": "caseStudies",
+  testimonials: "testimonials",
+  gallery: "gallery",
+  "product-demos": "productDemos",
+  faqs: "faqs",
+};
+
+app.get("/api/cms/sections/:section", async (req, res) => {
+  try {
+    const { section } = req.params;
+    const cms = await readCms();
+    if (section === "company") {
+      return res.json({ section, company: cms.company });
+    }
+    if (section === "hero-seo") {
+      return res.json({ section, hero: cms.hero, meta: cms.meta });
+    }
+    const key = CMS_ARRAY_SECTIONS[section];
+    if (!key) return res.status(404).json({ error: `Unknown CMS section: ${section}` });
+    const payload = { section, items: cms[key] ?? [] };
+    if (section === "gallery") payload.categories = cms.galleryCategories ?? [];
+    return res.json(payload);
+  } catch (e) {
+    console.error("[cms] section read", e);
+    return res.status(500).json({ error: e?.message ?? "Failed to load CMS section." });
+  }
+});
+
+app.put("/api/cms/sections/:section", requireAdmin, async (req, res) => {
+  try {
+    const { section } = req.params;
+    const cms = await readCms();
+    if (section === "company") {
+      cms.company = req.body?.company ?? cms.company;
+    } else if (section === "hero-seo") {
+      if (req.body?.hero) cms.hero = req.body.hero;
+      if (req.body?.meta) cms.meta = req.body.meta;
+    } else {
+      const key = CMS_ARRAY_SECTIONS[section];
+      if (!key) return res.status(404).json({ error: `Unknown CMS section: ${section}` });
+      if (Array.isArray(req.body?.items)) cms[key] = req.body.items;
+      if (section === "gallery" && Array.isArray(req.body?.categories)) {
+        cms.galleryCategories = req.body.categories;
+      }
+    }
+    const saved = await writeCms(cms);
+    return res.json({ ok: true, cms: saved });
+  } catch (e) {
+    console.error("[cms] section write", e);
+    return res.status(500).json({ error: e?.message ?? "Failed to save CMS section." });
+  }
+});
+
 // --- Media upload (Cloudinary) ---
 app.post("/api/media/upload", requireAdmin, async (req, res) => {
   try {
