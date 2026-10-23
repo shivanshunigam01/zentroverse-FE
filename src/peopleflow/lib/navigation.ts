@@ -68,7 +68,7 @@ export function allKnownRoutes() {
 
 export function isActivePath(pathname: string, href: string) {
   if (href === paths.dashboard) {
-    return pathname === paths.dashboard || pathname === "/"
+    return pathname === paths.dashboard || pathname === "/" || pathname === "/hr" || pathname === "/hr/"
   }
 
   if (pathname === href) {
@@ -100,7 +100,7 @@ function currentNavItem(pathname: string) {
 }
 
 export function getBreadcrumbs(pathname: string): BreadcrumbCrumb[] {
-  if (pathname === paths.dashboard || pathname === "/") {
+  if (pathname === paths.dashboard || pathname === "/" || pathname === "/hr" || pathname === "/hr/") {
     return [{ title: "Dashboard", href: paths.dashboard }]
   }
 

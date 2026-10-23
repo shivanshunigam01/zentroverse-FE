@@ -1,4 +1,6 @@
-export function safeRedirectPath(value: string | null | undefined, fallback = "/dashboard") {
+import { paths } from "@hr/constants/paths"
+
+export function safeRedirectPath(value: string | null | undefined, fallback = paths.dashboard) {
   if (!value) {
     return fallback
   }

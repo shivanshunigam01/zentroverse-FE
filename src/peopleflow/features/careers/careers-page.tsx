@@ -9,6 +9,7 @@ import { EmptyState } from "@hr/components/shared/empty-state"
 import { LoadingSkeleton } from "@hr/components/shared/loading-state"
 import { Button } from "@hr/components/ui/button"
 import { Input } from "@hr/components/ui/input"
+import { paths } from "@hr/constants/paths"
 import { EMPLOYMENT_TYPE_LABELS, EMPLOYMENT_TYPES } from "@hr/constants/employees"
 import { MANDATE_WORK_MODE_LABELS, MANDATE_WORK_MODES } from "@hr/constants/mandates"
 import { CareerJobCard } from "@hr/features/careers/career-job-card"
@@ -170,7 +171,7 @@ export function CareersPage() {
               {query.data ? `${query.data.total} live ${query.data.total === 1 ? "opening" : "openings"}` : "Loading openings"}
             </p>
           </div>
-          <Link href="/login" className="text-sm text-muted-foreground underline-offset-4 hover:underline">
+          <Link href={paths.login} className="text-sm text-muted-foreground underline-offset-4 hover:underline">
             Recruiter sign in
           </Link>
         </div>
