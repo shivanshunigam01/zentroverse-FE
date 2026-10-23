@@ -11,6 +11,14 @@
   },
   "rewrites": [
     {
+      "source": "/api/v1/:path*",
+      "destination": "https://backend.zentrosure.com/api/v1/:path*"
+    },
+    {
+      "source": "/api/hr/:path*",
+      "destination": "https://backend.zentrosure.com/api/hr/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
