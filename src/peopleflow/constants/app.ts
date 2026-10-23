@@ -1,10 +1,12 @@
 function resolveSiteUrl() {
-  const value = process.env.NEXT_PUBLIC_APP_URL?.trim() || "http://localhost:3000"
+  const value =
+    (import.meta.env.VITE_HR_APP_URL as string | undefined)?.trim() ||
+    (typeof window !== "undefined" ? window.location.origin : "http://localhost:8080")
 
   try {
     return new URL(value).origin
   } catch {
-    return "http://localhost:3000"
+    return "http://localhost:8080"
   }
 }
 
@@ -16,4 +18,4 @@ export const appConfig = {
   url: resolveSiteUrl(),
 } as const
 
-export const allowPublicRegister = process.env.NEXT_PUBLIC_ALLOW_REGISTER !== "false"
+export const allowPublicRegister = import.meta.env.VITE_HR_ALLOW_REGISTER !== "false"
