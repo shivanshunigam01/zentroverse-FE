@@ -39,7 +39,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         user: null,
         accessToken: null,
         refreshToken: null,
-        status: "loading",
+        status: "unauthenticated",
       })
       return null
     }

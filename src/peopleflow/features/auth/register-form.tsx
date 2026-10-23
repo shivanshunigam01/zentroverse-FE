@@ -58,6 +58,10 @@ export function RegisterForm() {
     }
   }
 
+  function onInvalid() {
+    setFormError("Check the highlighted fields and try again.")
+  }
+
   return (
     <Card>
       <CardHeader>
@@ -67,7 +71,7 @@ export function RegisterForm() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <form className="space-y-5" onSubmit={form.handleSubmit(onSubmit)} noValidate>
+        <form className="space-y-5" onSubmit={form.handleSubmit(onSubmit, onInvalid)} noValidate>
           {formError ? (
             <Alert variant="destructive">
               <AlertCircle />

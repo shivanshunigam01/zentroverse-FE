@@ -53,6 +53,10 @@ export function LoginForm() {
     }
   }
 
+  function onInvalid() {
+    setFormError("Check the highlighted fields and try again.")
+  }
+
   return (
     <Card>
       <CardHeader>
@@ -60,7 +64,7 @@ export function LoginForm() {
         <CardDescription>Use your work email to continue.</CardDescription>
       </CardHeader>
       <CardContent>
-        <form className="space-y-5" onSubmit={form.handleSubmit(onSubmit)} noValidate>
+        <form className="space-y-5" onSubmit={form.handleSubmit(onSubmit, onInvalid)} noValidate>
           {formError ? (
             <Alert variant="destructive">
               <AlertCircle />

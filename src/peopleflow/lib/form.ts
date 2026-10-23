@@ -17,6 +17,8 @@ export function useAppForm<TValues extends FieldValues>(
   options?: Omit<UseFormProps<TValues>, "resolver">
 ) {
   return useForm<TValues, unknown, TValues>({
+    mode: "onSubmit",
+    reValidateMode: "onChange",
     ...options,
     resolver: zodResolver(schema as never),
   })

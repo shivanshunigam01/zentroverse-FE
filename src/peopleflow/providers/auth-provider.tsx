@@ -17,8 +17,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     let cancelled = false
 
     async function bootstrap() {
-      setStatus("loading")
       const stored = hydrateFromStorage()
+      if (!stored) {
+        setStatus("unauthenticated")
+        return
+      }
+
+      setStatus("loading")
 
       async function restoreFromRefresh() {
         const session = await refreshSessionRequest()
