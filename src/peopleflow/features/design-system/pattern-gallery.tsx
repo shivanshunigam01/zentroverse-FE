@@ -25,7 +25,7 @@ import { useAppForm } from "@hr/lib/form"
 
 const sampleFormSchema = z.object({
   fullName: z.string().min(2, "Enter at least 2 characters"),
-  email: z.email("Enter a valid email"),
+  email: z.string().email("Enter a valid email"),
   notes: z.string().optional(),
 })
 
