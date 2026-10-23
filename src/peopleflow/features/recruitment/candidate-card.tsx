@@ -1,3 +1,4 @@
+"use client"
 
 import { APPLICATION_DRAG_TYPE, formatExperience } from "@hr/constants/recruitment"
 import { Badge } from "@hr/components/ui/badge"

@@ -1,8 +1,9 @@
+"use client"
 
 import { Monitor, Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 
-import { Button, buttonVariants } from "@hr/components/ui/button"
+import { Button } from "@hr/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -27,11 +28,7 @@ export function ThemeToggle() {
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <button
-            type="button"
-            aria-label="Toggle theme"
-            className={buttonVariants({ variant: "ghost", size: "icon" })}
-          />
+          <Button variant="ghost" size="icon" aria-label="Toggle theme" />
         }
       >
         {theme === "dark" ? (

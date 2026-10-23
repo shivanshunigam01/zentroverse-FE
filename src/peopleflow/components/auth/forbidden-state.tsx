@@ -1,3 +1,4 @@
+"use client"
 
 import Link from "next/link"
 import { ShieldOff } from "lucide-react"
@@ -9,7 +10,7 @@ import { paths } from "@hr/constants/paths"
 
 export function ForbiddenState({
   title = "You do not have access",
-  description = "This part of Zentroverse is limited to another role. Ask an administrator if you need it.",
+  description = "This part of PeopleFlow is limited to another role. Ask an administrator if you need it.",
 }: {
   title?: string
   description?: string

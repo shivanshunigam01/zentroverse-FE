@@ -1,5 +1,5 @@
 function resolveSiteUrl() {
-  const value = (import.meta.env.VITE_HR_APP_URL || (typeof window !== "undefined" ? window.location.origin : "http://localhost:8080")).trim() || "http://localhost:8080"
+  const value = process.env.NEXT_PUBLIC_APP_URL?.trim() || "http://localhost:3000"
 
   try {
     return new URL(value).origin
@@ -9,11 +9,11 @@ function resolveSiteUrl() {
 }
 
 export const appConfig = {
-  name: "Zentroverse",
-  tagline: "For Zentroverse employees and management.",
+  name: "PeopleFlow",
+  tagline: "Human resources, made calm.",
   description:
-    "Attendance, leave, payroll, and people tools for the Zentroverse team. Access depends on your role.",
+    "People, attendance, leave, payroll, and talent in one workspace for growing teams.",
   url: resolveSiteUrl(),
 } as const
 
-export const allowPublicRegister = false
+export const allowPublicRegister = process.env.NEXT_PUBLIC_ALLOW_REGISTER !== "false"

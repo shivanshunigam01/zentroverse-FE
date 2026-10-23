@@ -1,3 +1,4 @@
+"use client"
 
 import Link from "next/link"
 import { useQuery } from "@tanstack/react-query"
@@ -73,7 +74,7 @@ export function CareerJobPage({ mandateId }: { mandateId: string }) {
         </div>
         <h1 className="mt-4 font-heading text-3xl font-semibold tracking-tight sm:text-4xl">{job.position}</h1>
         <p className="mt-2 text-white/75">
-          {[job.companyName, job.department].filter(Boolean).join(" · ") || "Zentroverse"}
+          {[job.companyName, job.department].filter(Boolean).join(" · ") || "PeopleFlow"}
         </p>
         <div className="mt-5 flex flex-wrap gap-4 text-sm text-white/80">
           <span className="inline-flex items-center gap-2">

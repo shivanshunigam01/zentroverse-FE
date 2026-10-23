@@ -13,6 +13,7 @@ import { Logo } from "@hr/components/shared/logo";
 import { paths } from "@hr/constants/paths";
 import { ForgotPasswordForm } from "@hr/features/auth/forgot-password-form";
 import { LoginForm } from "@hr/features/auth/login-form";
+import { RegisterForm } from "@hr/features/auth/register-form";
 import { ResetPasswordForm } from "@hr/features/auth/reset-password-form";
 import { AuthShell } from "@hr/features/auth/auth-shell";
 import { AnnouncementDetail } from "@hr/features/announcements/announcement-detail";
@@ -351,7 +352,7 @@ export default function PeopleflowRoot() {
           <Route index element={<Navigate to="dashboard" replace />} />
           <Route element={<AuthLayout />}>
             <Route path="login" element={<LoginForm />} />
-            <Route path="register" element={<Navigate to="/hr/login" replace />} />
+            <Route path="register" element={<RegisterForm />} />
             <Route path="forgot-password" element={<ForgotPasswordForm />} />
             <Route path="reset-password" element={<ResetPasswordPage />} />
           </Route>

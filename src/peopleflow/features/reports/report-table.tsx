@@ -1,3 +1,4 @@
+"use client"
 
 import { BarChart3, Download } from "lucide-react"
 

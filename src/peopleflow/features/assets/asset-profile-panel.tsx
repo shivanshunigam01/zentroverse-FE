@@ -1,3 +1,4 @@
+"use client"
 
 import { AssetsInventory } from "@hr/features/assets/assets-view"
 

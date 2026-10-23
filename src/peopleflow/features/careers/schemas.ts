@@ -4,7 +4,7 @@ export const careerApplySchema = z
   .object({
     firstName: z.string().trim().min(1, "Enter a first name").max(80),
     lastName: z.string().trim().min(1, "Enter a last name").max(80),
-    email: z.string().email("Enter a valid email"),
+    email: z.email("Enter a valid email"),
     phone: z.string().trim().min(7, "Enter a phone number").max(30),
     currentCompany: z.string().trim().max(160),
     currentDesignation: z.string().trim().max(160),

@@ -1,3 +1,4 @@
+"use client"
 
 import type { ReactNode } from "react"
 import { useEffect } from "react"
@@ -22,25 +23,12 @@ export function AppShell({ children }: { children: ReactNode }) {
     }
   }, [isLaptop, isWideDesktop, setSidebarCollapsed])
 
-  useEffect(() => {
-    const html = document.documentElement
-    const body = document.body
-    const previousHtmlOverflow = html.style.overflow
-    const previousBodyOverflow = body.style.overflow
-    html.style.overflow = "hidden"
-    body.style.overflow = "hidden"
-    return () => {
-      html.style.overflow = previousHtmlOverflow
-      body.style.overflow = previousBodyOverflow
-    }
-  }, [])
-
   return (
-    <div className="flex h-svh max-h-svh overflow-hidden bg-background">
+    <div className="flex min-h-svh bg-background">
       <Sidebar />
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+      <div className="flex min-w-0 flex-1 flex-col">
         <Topbar />
-        <main id="main-content" tabIndex={-1} className="min-h-0 flex-1 overflow-y-auto outline-none">
+        <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
           <PageFade>{children}</PageFade>
         </main>
       </div>

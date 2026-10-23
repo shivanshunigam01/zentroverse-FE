@@ -1,3 +1,4 @@
+"use client"
 
 import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
@@ -86,7 +87,7 @@ export function CommandSearch() {
         className="gap-0 p-0 sm:max-w-lg"
       >
         <DialogHeader className="sr-only">
-          <DialogTitle>Search Zentroverse</DialogTitle>
+          <DialogTitle>Search PeopleFlow</DialogTitle>
           <DialogDescription>
             Find pages, people, and quick actions.
           </DialogDescription>
@@ -99,7 +100,7 @@ export function CommandSearch() {
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search people, pages, or actions"
             className="h-12 border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 dark:bg-transparent"
-            aria-label="Search Zentroverse"
+            aria-label="Search PeopleFlow"
           />
           <Kbd>/</Kbd>
         </div>

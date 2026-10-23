@@ -1,3 +1,4 @@
+"use client"
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -311,7 +312,7 @@ export function Sidebar() {
   return (
     <aside
       className={cn(
-        "hidden h-full max-h-svh shrink-0 flex-col overflow-hidden border-r border-sidebar-border bg-sidebar transition-[width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] lg:flex",
+        "sticky top-0 hidden h-svh shrink-0 flex-col border-r border-sidebar-border bg-sidebar transition-[width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] lg:flex",
         collapsed ? "w-[68px]" : "w-56"
       )}
     >

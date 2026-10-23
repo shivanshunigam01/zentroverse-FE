@@ -3,11 +3,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const hrRoot = path.resolve(root, "..", "..", "hr module");
-const frontendSrc = path.join(hrRoot, "frontend", "src");
+const workspaceRoot = path.resolve(root, "..");
+const frontendSrc = path.join(root, "src", "peopleflow");
 const dest = path.join(root, "src", "peopleflow");
-const backendSrc = path.join(hrRoot, "backend");
-const backendDest = path.join(root, "hr-backend");
+const backendSrc = path.join(workspaceRoot, "backend-aisensy", "hr", "src");
+const backendDest = path.join(workspaceRoot, "backend-aisensy", "hr", "src");
 
 const COPY_DIRS = [
   "components",
@@ -140,12 +140,21 @@ function copyBackend() {
     fs.writeFileSync(localEnv, env);
   }
 
-  console.log("Copied PeopleFlow API to hr-backend");
+  console.log("Copied PeopleFlow API to backend-aisensy/hr");
 }
 
 if (!fs.existsSync(frontendSrc)) {
-  throw new Error(`HR frontend not found at ${frontendSrc}`);
+  throw new Error(`PeopleFlow UI not found at ${frontendSrc}`);
 }
 
-copyFrontend();
-copyBackend();
+if (path.resolve(frontendSrc) !== path.resolve(dest)) {
+  copyFrontend();
+} else {
+  console.log("PeopleFlow UI is canonical at src/peopleflow (no copy).");
+}
+
+if (path.resolve(backendSrc) !== path.resolve(backendDest)) {
+  copyBackend();
+} else {
+  console.log("PeopleFlow API is canonical at ../backend-aisensy/hr (no copy).");
+}

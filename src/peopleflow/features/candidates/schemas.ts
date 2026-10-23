@@ -6,7 +6,7 @@ export const candidateFormSchema = z
   .object({
     firstName: z.string().trim().min(1, "Enter a first name").max(80),
     lastName: z.string().trim().min(1, "Enter a last name").max(80),
-    email: z.string().email("Enter a valid email"),
+    email: z.email("Enter a valid email"),
     phone: z.string().trim().max(30).optional(),
     resumeUrl: z
       .string()

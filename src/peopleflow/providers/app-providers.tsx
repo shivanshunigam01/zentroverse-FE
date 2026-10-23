@@ -1,3 +1,4 @@
+"use client"
 
 import { AuthProvider } from "@hr/providers/auth-provider"
 import { QueryProvider } from "@hr/providers/query-provider"

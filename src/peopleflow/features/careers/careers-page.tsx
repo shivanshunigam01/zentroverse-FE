@@ -1,3 +1,4 @@
+"use client"
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
@@ -69,7 +70,7 @@ export function CareersPage() {
         <div className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-violet/40 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-28 left-10 size-72 rounded-full bg-teal/30 blur-3xl" />
         <div className="relative mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20">
-          <p className="text-sm font-medium text-teal">Zentroverse Careers</p>
+          <p className="text-sm font-medium text-teal">PeopleFlow Careers</p>
           <h1 className="mt-3 max-w-3xl font-heading text-4xl font-semibold tracking-tight text-balance text-white sm:text-5xl">
             Find Your Next Opportunity
           </h1>

@@ -1,3 +1,4 @@
+"use client"
 
 import { useEffect, useState } from "react"
 import { Coffee, LogIn, LogOut } from "lucide-react"

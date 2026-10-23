@@ -1,3 +1,4 @@
+"use client"
 
 import { useState } from "react"
 import Link from "next/link"
@@ -17,6 +18,7 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "@hr/components/ui/fie
 import { Input } from "@hr/components/ui/input"
 import { Spinner } from "@hr/components/ui/spinner"
 import { paths } from "@hr/constants/paths"
+import { allowPublicRegister } from "@hr/constants/app"
 import { loginSchema, type LoginValues } from "@hr/features/auth/schemas"
 import { useAppForm } from "@hr/lib/form"
 import { safeRedirectPath } from "@hr/lib/safe-redirect"
@@ -55,9 +57,7 @@ export function LoginForm() {
     <Card>
       <CardHeader>
         <CardTitle>Sign in</CardTitle>
-        <CardDescription>
-          Zentroverse employees and management only. Your role decides whether you see management tools or your own team view.
-        </CardDescription>
+        <CardDescription>Use your work email to continue.</CardDescription>
       </CardHeader>
       <CardContent>
         <form className="space-y-5" onSubmit={form.handleSubmit(onSubmit)} noValidate>
@@ -76,9 +76,9 @@ export function LoginForm() {
                 id="email"
                 type="email"
                 autoComplete="email"
-                placeholder="you@zentroverse.com"
+                placeholder="you@company.com"
+                required
                 aria-invalid={!!form.formState.errors.email}
-                className="h-11 bg-background"
                 {...form.register("email")}
               />
               <FieldError errors={[form.formState.errors.email]} />
@@ -100,20 +100,25 @@ export function LoginForm() {
                 type="password"
                 autoComplete="current-password"
                 placeholder="Enter your password"
+                required
                 aria-invalid={!!form.formState.errors.password}
-                className="h-11 bg-background"
                 {...form.register("password")}
               />
               <FieldError errors={[form.formState.errors.password]} />
             </Field>
           </FieldGroup>
-          <Button type="submit" className="h-11 w-full" disabled={submitting}>
+          <Button type="submit" className="w-full" disabled={submitting}>
             {submitting ? <Spinner data-icon="inline-start" /> : null}
             {submitting ? "Signing in" : "Sign in"}
           </Button>
-          <p className="text-center text-sm text-muted-foreground">
-            Accounts are created by management. Team members cannot open a new organization.
-          </p>
+          {allowPublicRegister ? (
+            <p className="text-center text-sm text-muted-foreground">
+              New organization?{" "}
+              <Link href={paths.register} className="font-medium text-foreground hover:underline">
+                Create an account
+              </Link>
+            </p>
+          ) : null}
         </form>
       </CardContent>
     </Card>

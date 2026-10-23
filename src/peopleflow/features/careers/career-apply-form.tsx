@@ -1,3 +1,4 @@
+"use client"
 
 import { useState } from "react"
 import { AlertCircle, CheckCircle2 } from "lucide-react"
@@ -282,7 +283,7 @@ export function CareerApplyForm({ mandateId, companyName }: { mandateId: string;
                 )}
               />
               <span>
-                I consent to Zentroverse storing and processing my information for recruitment purposes
+                I consent to PeopleFlow storing and processing my information for recruitment purposes
                 {companyName ? ` on behalf of ${companyName}` : ""}.
                 <span className="text-destructive" aria-hidden="true">
                   {" "}

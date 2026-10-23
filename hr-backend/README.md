@@ -1,27 +1,11 @@
-# PeopleFlow API
+# Removed
 
-Express + TypeScript service for PeopleFlow.
+PeopleFlow API moved to [`../backend-aisensy`](../backend-aisensy) and is served at **`/api/v1`**.
 
-Product docs: [setup](../docs/setup.md), [architecture](../docs/architecture.md), [API](../docs/api.md), [deployment](../docs/deployment.md).
-
-## Scripts
-
-| Command | Description |
-|---|---|
-| `npm run dev` | Watch mode (`tsx`) |
-| `npm run build` | Compile to `dist/` |
-| `npm run start` | Run `dist/server.js` |
-| `npm run typecheck` | `tsc --noEmit` |
-| `npm test` | Vitest (auth, employees, attendance, leave) |
-
-## Local
+Run from create-space:
 
 ```bash
-cp .env.example .env
-npm install
-npm run dev
+npm run dev:hr-api
 ```
 
-Health: `GET http://localhost:4000/api/v1/health`
-
-Production template: `.env.production.example`.
+Or from `backend-aisensy/`: `npm run dev` (port 8787).

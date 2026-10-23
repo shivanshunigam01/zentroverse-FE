@@ -13,7 +13,7 @@ export default defineConfig(({ mode }) => ({
     },
     proxy: {
       "/api/v1": {
-        target: "http://localhost:4000",
+        target: "http://localhost:8787",
         changeOrigin: true,
       },
       "/api": {

@@ -50,7 +50,7 @@ export const clientFormSchema = z.object({
       z.object({
         name: z.string().trim().max(120),
         designation: z.string().trim().max(120).optional(),
-        email: z.union([z.string().email("Enter a valid email"), z.literal("")]).optional(),
+        email: z.union([z.email("Enter a valid email"), z.literal("")]).optional(),
         phone: z.string().trim().max(30).optional(),
       })
     )

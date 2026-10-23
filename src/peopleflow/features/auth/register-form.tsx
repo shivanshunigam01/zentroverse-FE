@@ -1,3 +1,4 @@
+"use client"
 
 import { useState } from "react"
 import Link from "next/link"
@@ -82,8 +83,8 @@ export function RegisterForm() {
                 id="organizationName"
                 autoComplete="organization"
                 placeholder="Acme Consulting"
+                required
                 aria-invalid={!!form.formState.errors.organizationName}
-                className="h-11 bg-background"
                 {...form.register("organizationName")}
               />
               <FieldError errors={[form.formState.errors.organizationName]} />
@@ -96,8 +97,8 @@ export function RegisterForm() {
                 id="name"
                 autoComplete="name"
                 placeholder="Jane Doe"
+                required
                 aria-invalid={!!form.formState.errors.name}
-                className="h-11 bg-background"
                 {...form.register("name")}
               />
               <FieldError errors={[form.formState.errors.name]} />
@@ -111,8 +112,8 @@ export function RegisterForm() {
                 type="email"
                 autoComplete="email"
                 placeholder="you@company.com"
+                required
                 aria-invalid={!!form.formState.errors.email}
-                className="h-11 bg-background"
                 {...form.register("email")}
               />
               <FieldError errors={[form.formState.errors.email]} />
@@ -126,8 +127,8 @@ export function RegisterForm() {
                 type="password"
                 autoComplete="new-password"
                 placeholder="At least 8 characters"
+                required
                 aria-invalid={!!form.formState.errors.password}
-                className="h-11 bg-background"
                 {...form.register("password")}
               />
               <FieldDescription>
@@ -144,14 +145,14 @@ export function RegisterForm() {
                 type="password"
                 autoComplete="new-password"
                 placeholder="Re-enter your password"
+                required
                 aria-invalid={!!form.formState.errors.confirmPassword}
-                className="h-11 bg-background"
                 {...form.register("confirmPassword")}
               />
               <FieldError errors={[form.formState.errors.confirmPassword]} />
             </Field>
           </FieldGroup>
-          <Button type="submit" className="h-11 w-full" disabled={submitting}>
+          <Button type="submit" className="w-full" disabled={submitting}>
             {submitting ? <Spinner data-icon="inline-start" /> : null}
             {submitting ? "Creating workspace" : "Create workspace"}
           </Button>

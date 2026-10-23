@@ -1,3 +1,4 @@
+"use client"
 
 import * as React from "react"
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
@@ -30,9 +31,9 @@ function DropdownMenuContent({
     "align" | "alignOffset" | "side" | "sideOffset"
   >) {
   return (
-    <MenuPrimitive.Portal container={typeof document === "undefined" ? undefined : document.body}>
+    <MenuPrimitive.Portal>
       <MenuPrimitive.Positioner
-        className="isolate z-[200] outline-none"
+        className="isolate z-50 outline-none"
         align={align}
         alignOffset={alignOffset}
         side={side}

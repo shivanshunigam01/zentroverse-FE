@@ -68,7 +68,7 @@ export function allKnownRoutes() {
 
 export function isActivePath(pathname: string, href: string) {
   if (href === paths.dashboard) {
-    return pathname === paths.dashboard || pathname === "/hr" || pathname === "/"
+    return pathname === paths.dashboard || pathname === "/"
   }
 
   if (pathname === href) {

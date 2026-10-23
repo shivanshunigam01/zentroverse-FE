@@ -1,3 +1,4 @@
+"use client"
 
 import { Bar, BarChart, Cell, XAxis, YAxis } from "recharts"
 

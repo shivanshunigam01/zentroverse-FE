@@ -1,3 +1,4 @@
+"use client"
 
 import { DocumentsView } from "@hr/features/documents/documents-view"
 

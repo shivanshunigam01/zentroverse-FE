@@ -1,3 +1,4 @@
+"use client"
 
 import { useAuthStore } from "@hr/store/auth-store"
 import { useMounted } from "@hr/hooks/use-mounted"

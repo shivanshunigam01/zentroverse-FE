@@ -1,4 +1,4 @@
-export function safeRedirectPath(value: string | null | undefined, fallback = "/hr/dashboard") {
+export function safeRedirectPath(value: string | null | undefined, fallback = "/dashboard") {
   if (!value) {
     return fallback
   }

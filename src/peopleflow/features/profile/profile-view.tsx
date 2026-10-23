@@ -1,3 +1,4 @@
+"use client"
 
 import Link from "next/link"
 import { useQuery } from "@tanstack/react-query"
@@ -74,7 +75,7 @@ export function ProfileView() {
       <PageHeader
         eyebrow="Account"
         title="My profile"
-        description="Your Zentroverse profile. What you can open depends on your role."
+        description="Your PeopleFlow identity for this workspace."
         actions={
           <div className="flex flex-wrap gap-2">
             <Button nativeButton={false} render={<Link href={paths.profileEdit} />} variant="outline">

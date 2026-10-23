@@ -1,8 +1,8 @@
 export const ROLE_LABELS = {
-  SUPER_ADMIN: "Management",
-  HR_ADMIN: "HR management",
+  SUPER_ADMIN: "Super admin",
+  HR_ADMIN: "HR admin",
   MANAGER: "Manager",
-  EMPLOYEE: "Team",
+  EMPLOYEE: "Employee",
 } as const
 
 export function formatRole(role: keyof typeof ROLE_LABELS | string) {

@@ -1,3 +1,4 @@
+"use client"
 
 import type { ReactNode } from "react"
 import { useEffect } from "react"
@@ -38,7 +39,7 @@ export function AuthGuard({ children }: { children: ReactNode }) {
         description={
           status === "unauthenticated"
             ? "Taking you to sign in."
-            : "Restoring your Zentroverse workspace."
+            : "Restoring your PeopleFlow workspace."
         }
         className="w-full max-w-md border-0 shadow-none"
       />

@@ -1,3 +1,4 @@
+"use client"
 
 import { useEffect, useState } from "react"
 import { Controller } from "react-hook-form"
@@ -195,7 +196,7 @@ export function OrganizationSettings() {
           <Card>
             <CardHeader>
               <CardTitle>Company profile</CardTitle>
-              <CardDescription>Zentroverse company profile. Only management can change this.</CardDescription>
+              <CardDescription>Visible across PeopleFlow for this organization.</CardDescription>
             </CardHeader>
             <CardContent>
               <FieldGroup>
@@ -204,7 +205,7 @@ export function OrganizationSettings() {
                     <FieldLabel htmlFor="org-name" required>
                       Name
                     </FieldLabel>
-                    <Input id="org-name" placeholder="Zentroverse" {...form.register("name")} />
+                    <Input id="org-name" placeholder="PeopleFlow Consulting" {...form.register("name")} />
                     <FieldError errors={[form.formState.errors.name]} />
                   </Field>
                   <Field data-invalid={!!form.formState.errors.industry || undefined}>

@@ -1,3 +1,4 @@
+"use client"
 
 import { CircleCheck, FolderOpen, Info, TriangleAlert } from "lucide-react"
 import { toast } from "sonner"
@@ -116,7 +117,7 @@ export function ComponentGallery() {
           </div>
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
-            <Input id="email" type="email" placeholder="alex@zentroverse.com" />
+            <Input id="email" type="email" placeholder="alex@peopleflow.app" />
           </div>
           <div className="space-y-2">
             <Label htmlFor="disabled-field">Disabled</Label>

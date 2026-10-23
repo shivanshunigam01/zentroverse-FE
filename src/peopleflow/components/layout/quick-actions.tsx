@@ -1,6 +1,7 @@
+"use client"
 
 import { useMemo, useState } from "react"
-import { useRouter } from "next/navigation"
+import Link from "next/link"
 import { Plus, Search } from "lucide-react"
 
 import { Button } from "@hr/components/ui/button"
@@ -33,7 +34,6 @@ function isVisible(
 }
 
 export function QuickActions() {
-  const router = useRouter()
   const { can, role } = useAccess()
   const [query, setQuery] = useState("")
 
@@ -94,18 +94,8 @@ export function QuickActions() {
           ) : (
             actions.map((action) => {
               const Icon = action.icon
-              return (
-                <DropdownMenuItem
-                  key={action.id}
-                  className="items-start gap-2.5 py-2"
-                  onClick={() => {
-                    if (action.external) {
-                      window.open(action.href, "_blank", "noopener,noreferrer")
-                      return
-                    }
-                    router.push(action.href)
-                  }}
-                >
+              const content = (
+                <>
                   <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                     <Icon className="size-4" />
                   </span>
@@ -115,6 +105,32 @@ export function QuickActions() {
                       {action.description}
                     </span>
                   </span>
+                </>
+              )
+
+              if (action.external) {
+                return (
+                  <DropdownMenuItem
+                    key={action.id}
+                    nativeButton={false}
+                    className="items-start gap-2.5 py-2"
+                    render={
+                      <a href={action.href} target="_blank" rel="noopener noreferrer" />
+                    }
+                  >
+                    {content}
+                  </DropdownMenuItem>
+                )
+              }
+
+              return (
+                <DropdownMenuItem
+                  key={action.id}
+                  nativeButton={false}
+                  className="items-start gap-2.5 py-2"
+                  render={<Link href={action.href} />}
+                >
+                  {content}
                 </DropdownMenuItem>
               )
             })

@@ -1,3 +1,4 @@
+"use client"
 
 import Link from "next/link"
 
@@ -20,7 +21,7 @@ export function AccountSettings() {
       <Card>
         <CardHeader>
           <CardTitle>Signed in as</CardTitle>
-          <CardDescription>Your Zentroverse account. Management and team see different tools.</CardDescription>
+          <CardDescription>Your PeopleFlow account for this organization.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3 text-sm">
           <div>

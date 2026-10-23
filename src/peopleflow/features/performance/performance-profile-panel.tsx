@@ -1,3 +1,4 @@
+"use client"
 
 import { PerformancePageView } from "@hr/features/performance/performance-view"
 

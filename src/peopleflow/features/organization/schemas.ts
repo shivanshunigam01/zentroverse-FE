@@ -16,7 +16,7 @@ export const organizationFormSchema = z
       }),
     industry: z.string().trim().max(80),
     companySize: z.union([z.enum(COMPANY_SIZES), z.literal("")]),
-    email: z.union([z.string().email("Enter a valid email"), z.literal("")]),
+    email: z.union([z.email("Enter a valid email"), z.literal("")]),
     phone: z.string().trim().max(30),
     address: z.object({
       line1: z.string().trim().max(160),

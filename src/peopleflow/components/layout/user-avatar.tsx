@@ -1,3 +1,4 @@
+"use client"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@hr/components/ui/avatar"
 import { cn, getInitials } from "@hr/lib/utils"

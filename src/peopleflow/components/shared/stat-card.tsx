@@ -19,9 +19,9 @@ export function StatCard({
   className,
 }: StatCardProps) {
   return (
-    <Card className={cn("min-w-0", className)}>
+    <Card className={cn(className)}>
       <CardContent className="flex items-start justify-between gap-4">
-        <div className="min-w-0 space-y-1.5">
+        <div className="space-y-1.5">
           <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
             {label}
           </p>

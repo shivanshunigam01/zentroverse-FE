@@ -8,14 +8,14 @@ export const passwordSchema = z
   .regex(/[0-9]/, "Include at least one number")
 
 export const loginSchema = z.object({
-  email: z.string().email("Enter a valid email"),
+  email: z.email("Enter a valid email"),
   password: z.string().min(1, "Enter your password"),
 })
 
 export const registerSchema = z
   .object({
     name: z.string().trim().min(2, "Enter your name").max(120),
-    email: z.string().email("Enter a valid email"),
+    email: z.email("Enter a valid email"),
     organizationName: z.string().trim().min(2, "Enter an organization name").max(120),
     password: passwordSchema,
     confirmPassword: z.string().min(1, "Confirm your password"),
@@ -26,7 +26,7 @@ export const registerSchema = z
   })
 
 export const forgotPasswordSchema = z.object({
-  email: z.string().email("Enter a valid email"),
+  email: z.email("Enter a valid email"),
 })
 
 export const resetPasswordSchema = z

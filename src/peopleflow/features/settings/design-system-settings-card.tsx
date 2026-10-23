@@ -1,3 +1,4 @@
+"use client"
 
 import Link from "next/link"
 
@@ -17,7 +18,7 @@ export function DesignSystemSettingsCard() {
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-2">
-          {designSystemNavigation[0]?.items.map((item) => (
+          {designSystemNavigation[0]?.items?.map((item: any) => (
             <Link
               key={item.href}
               href={item.href}

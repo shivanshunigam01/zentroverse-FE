@@ -1,3 +1,4 @@
+"use client"
 
 import { Menu } from "lucide-react"
 
@@ -18,7 +19,7 @@ export function Topbar() {
   const user = useAuthStore((state) => state.user)
 
   return (
-    <header className="z-30 flex h-14 shrink-0 items-center gap-2 border-b bg-background px-3 sm:gap-3 sm:px-4 lg:px-6">
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-background px-3 sm:gap-3 sm:px-4 lg:px-6">
       <Button
         variant="ghost"
         size="icon"

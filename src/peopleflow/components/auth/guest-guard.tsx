@@ -1,3 +1,4 @@
+"use client"
 
 import type { ReactNode } from "react"
 import { useEffect } from "react"
@@ -32,7 +33,7 @@ export function GuestGuard({ children }: { children: ReactNode }) {
         description={
           status === "authenticated"
             ? "You are already signed in."
-            : "Restoring your Zentroverse workspace."
+            : "Restoring your PeopleFlow workspace."
         }
         className="w-full max-w-md border-0 shadow-none"
       />

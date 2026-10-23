@@ -1,3 +1,4 @@
+"use client"
 
 import Link from "next/link"
 import { ArrowRight, Briefcase, MapPin, Wallet } from "lucide-react"
@@ -23,7 +24,7 @@ export function CareerJobCard({ job }: { job: PublicCareerJob }) {
         </div>
         <CardTitle className="font-heading text-xl">{job.position}</CardTitle>
         <p className="text-sm text-muted-foreground">
-          {[job.companyName, job.department].filter(Boolean).join(" · ") || "Zentroverse hiring"}
+          {[job.companyName, job.department].filter(Boolean).join(" · ") || "PeopleFlow hiring"}
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
