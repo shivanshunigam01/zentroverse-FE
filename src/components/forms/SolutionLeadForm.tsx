@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { toast } from "@/hooks/use-toast";
 import { submitLead } from "@/integrations/supabase/client";
-import { trackEvent } from "@/lib/analytics";
+import { trackLeadConversion } from "@/lib/leadConversion";
 
 const schema = z.object({
   name: z.string().trim().min(2),
@@ -49,8 +49,11 @@ export const SolutionLeadForm = ({ productInterest, source = "solution-page", co
       toast({ title: "Could not submit", description: result.message, variant: "destructive" });
       return;
     }
-    trackEvent("Lead Form Submitted", { form_type: "solution", product: productInterest });
-    trackEvent("Demo Requested", { product: productInterest });
+    trackLeadConversion({
+      form_type: "solution",
+      product: productInterest,
+      source,
+    });
     setDone(true);
     setForm({ name: "", phone: "", email: "", message: "" });
   };

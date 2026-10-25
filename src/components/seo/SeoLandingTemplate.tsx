@@ -13,16 +13,25 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { SolutionLeadForm } from "@/components/forms/SolutionLeadForm";
 import type { SeoLandingPage } from "@/data/seoLandingPages";
 import { SITE_URL } from "@/data/seoContent";
+import { resolvePageSeo } from "@/data/pageSeo";
 
 type Props = { page: SeoLandingPage };
 
 export const SeoLandingTemplate = ({ page }: Props) => {
+  const pagePath = `/${page.slug}`;
+  const seo = resolvePageSeo(pagePath, {
+    title: page.metaTitle,
+    description: page.metaDescription,
+    h1: page.h1,
+  });
+  const h1 = seo.h1 ?? page.h1;
+
   const schemas = [
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: page.h1,
-      description: page.metaDescription,
+      name: h1,
+      description: seo.description,
       provider: { "@type": "Organization", name: "Zentroverse Global Private Limited", url: SITE_URL },
       areaServed: "IN",
     },
@@ -40,21 +49,21 @@ export const SeoLandingTemplate = ({ page }: Props) => {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: page.h1, item: `${SITE_URL}/${page.slug}` },
+        { "@type": "ListItem", position: 2, name: h1, item: `${SITE_URL}/${page.slug}` },
       ],
     },
   ];
 
   return (
     <>
-      <SeoHead title={page.metaTitle} description={page.metaDescription} path={`/${page.slug}`} keywords={page.keywords} />
+      <SeoHead title={seo.title} description={seo.description} path={pagePath} keywords={page.keywords} />
       <JsonLd data={schemas} />
       <main className="min-h-screen bg-background">
         <Navbar />
         <section className="pt-24 pb-12 md:pt-28 hero-bg">
           <div className="container max-w-4xl">
             <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
-              <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-4">{page.h1}</h1>
+              <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-4">{h1}</h1>
               <p className="text-lg text-muted-foreground leading-relaxed mb-8">{page.intro}</p>
               <div className="flex flex-wrap gap-3">
                 <Button variant="hero" size="lg" asChild>

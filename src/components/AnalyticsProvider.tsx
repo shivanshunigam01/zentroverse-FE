@@ -1,10 +1,13 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { initAnalytics, trackEvent } from "@/lib/analytics";
+import { getGa4MeasurementId } from "@/config/analytics";
+import { captureUtmFromLocation } from "@/lib/utm";
 
 /** Initializes GA4/GTM/Meta/Clarity and tracks SPA page views */
 export const AnalyticsProvider = ({ children }: { children: React.ReactNode }) => {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const { pathname, search } = location;
   const isFirstPageView = useRef(true);
 
   useEffect(() => {
@@ -12,8 +15,12 @@ export const AnalyticsProvider = ({ children }: { children: React.ReactNode }) =
   }, []);
 
   useEffect(() => {
+    captureUtmFromLocation(search);
+  }, [search]);
+
+  useEffect(() => {
     if (typeof window.gtag === "function") {
-      window.gtag("config", import.meta.env.VITE_GA4_ID, { page_path: pathname });
+      window.gtag("config", getGa4MeasurementId(), { page_path: pathname });
     }
     if (window.dataLayer) {
       window.dataLayer.push({ event: "page_view", page_path: pathname });

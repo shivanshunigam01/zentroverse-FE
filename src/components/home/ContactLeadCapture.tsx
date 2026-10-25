@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { toast } from "@/hooks/use-toast";
 import { submitLead } from "@/integrations/supabase/client";
-import { trackEvent } from "@/lib/analytics";
+import { trackLeadConversion, trackCallClick, trackWhatsAppClick } from "@/lib/leadConversion";
 import { useSiteContact } from "@/hooks/useSiteContact";
 import { telHref, whatsAppHref } from "@/lib/siteContact";
 import { SectionHeader } from "./SectionHeader";
@@ -73,7 +73,7 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
       });
       return;
     }
-    trackEvent("Lead Form Submitted", { form_type: "contact" });
+    trackLeadConversion({ form_type: "contact", source: "website" });
     setDone(true);
     setForm({ name: "", mobile: "", email: "", company: "", requirement: "" });
   };
@@ -96,12 +96,19 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
               <a href="#contact-form"><Send /> Request Demo</a>
             </Button>
             <Button variant="outline" size="lg" className="w-full" asChild>
-              <a href={whatsAppHref(contact)} target="_blank" rel="noreferrer">
+              <a
+                href={whatsAppHref(contact)}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => trackWhatsAppClick("contact-sidebar")}
+              >
                 <MessageCircle /> Talk to Expert
               </a>
             </Button>
             <Button variant="ghost" size="lg" className="w-full text-muted-foreground" asChild>
-              <a href={telHref(contact)}><Phone /> {contact.contactPhone}</a>
+              <a href={telHref(contact)} onClick={() => trackCallClick("contact-sidebar")}>
+                <Phone /> {contact.contactPhone}
+              </a>
             </Button>
             <ul className="pt-4 space-y-2 text-sm text-muted-foreground">
               {["Free consultation", "Tailored demo", "No commitment"].map((t) => (

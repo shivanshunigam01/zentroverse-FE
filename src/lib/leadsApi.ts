@@ -1,13 +1,26 @@
 import { apiUrl } from "@/config/api";
 import { getSupabase, type LeadInsert } from "@/integrations/supabase/client";
+import { formatUtmForLeadMessage, getStoredUtm } from "@/lib/utm";
+
+function withAttribution(payload: LeadInsert): LeadInsert {
+  const utm = getStoredUtm();
+  const utmLine = formatUtmForLeadMessage(utm);
+  const message = [payload.message, utmLine].filter(Boolean).join("\n\n") || null;
+  const source =
+    payload.source ??
+    (utm.utm_source ? `campaign:${utm.utm_source}` : undefined) ??
+    "website";
+  return { ...payload, message, source };
+}
 
 export async function submitLead(payload: LeadInsert): Promise<{ ok: true } | { ok: false; message: string }> {
+  const body = withAttribution(payload);
   // Primary: Node.js API (local file store — works without Supabase)
   try {
     const res = await fetch(apiUrl("/api/leads"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(body),
     });
     const data = await res.json().catch(() => ({}));
     if (res.ok) return { ok: true };
@@ -26,14 +39,14 @@ export async function submitLead(payload: LeadInsert): Promise<{ ok: true } | { 
   }
 
   const { error } = await supabase.from("leads").insert({
-    name: payload.name,
-    phone: payload.phone,
-    email: payload.email,
-    city: payload.city ?? null,
-    business_type: payload.business_type ?? null,
-    product_interest: payload.product_interest ?? null,
-    message: payload.message ?? null,
-    source: payload.source ?? "website",
+    name: body.name,
+    phone: body.phone,
+    email: body.email,
+    city: body.city ?? null,
+    business_type: body.business_type ?? null,
+    product_interest: body.product_interest ?? null,
+    message: body.message ?? null,
+    source: body.source ?? "website",
   });
 
   if (error) return { ok: false, message: error.message };

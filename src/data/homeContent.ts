@@ -7,7 +7,7 @@ import {
 import { BRAND_TAGLINE, BRAND_STATEMENT } from "@/data/seoContent";
 
 export const HERO = {
-  headline: "AI-Powered Business Growth & Digital Transformation Solutions",
+  headline: "AI-Powered Business Growth Solutions",
   tagline: BRAND_TAGLINE,
   subheadline:
     "Zentroverse helps businesses generate leads, automate operations, improve customer engagement, manage sales funnels and expand dealer, distributor and franchise networks.",

@@ -21,13 +21,15 @@ import { FinalCTA } from "@/components/home/FinalCTA";
 import { ContactLeadCapture } from "@/components/home/ContactLeadCapture";
 import { ProductDemosSection } from "@/components/home/ProductDemosSection";
 import { useHeroSeoSection } from "@/hooks/useCmsSections";
+import { resolvePageSeo } from "@/data/pageSeo";
 
 const Index = () => {
   const { meta } = useHeroSeoSection();
+  const seo = resolvePageSeo("/", { title: meta.title, description: meta.description });
 
   return (
     <>
-      <SeoHead title={meta.title} description={meta.description} path="/" keywords={[]} />
+      <SeoHead title={seo.title} description={seo.description} path="/" keywords={[]} />
       <HomepageSchema />
       <main className="min-h-screen bg-background">
         <Navbar />

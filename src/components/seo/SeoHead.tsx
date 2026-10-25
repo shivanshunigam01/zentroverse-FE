@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { SITE_URL } from "@/data/seoContent";
+import { CANONICAL_SITE_URL } from "@/config/site";
 
 type Props = {
   title: string;
@@ -39,7 +39,7 @@ export const SeoHead = ({
   keywords = [],
   noindex = false,
 }: Props) => {
-  const url = `${SITE_URL}${path}`;
+  const url = `${CANONICAL_SITE_URL}${path}`;
   const kw = keywords.join(", ");
 
   useEffect(() => {
@@ -52,11 +52,11 @@ export const SeoHead = ({
     setMeta("og:description", description, true);
     setMeta("og:type", ogType, true);
     setMeta("og:url", url, true);
-    setMeta("og:image", `${SITE_URL}/og-image.jpg`, true);
+    setMeta("og:image", `${CANONICAL_SITE_URL}/og-image.jpg`, true);
     setMeta("twitter:card", "summary_large_image");
     setMeta("twitter:title", title);
     setMeta("twitter:description", description);
-    setMeta("twitter:image", `${SITE_URL}/og-image.jpg`);
+    setMeta("twitter:image", `${CANONICAL_SITE_URL}/og-image.jpg`);
   }, [title, description, url, ogType, kw, noindex]);
 
   return null;

@@ -18,6 +18,7 @@ import { SeoHead } from "@/components/seo/SeoHead";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/schemaBuilders";
 import { BRAND_TAGLINE } from "@/data/seoContent";
+import { resolvePageSeo } from "@/data/pageSeo";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -43,14 +44,15 @@ export default function ServicesIndex() {
   const [featured, ...supporting] = SERVICE_GEO_PAGES;
   const FeaturedIcon = SERVICE_ICONS[featured.slug] ?? Megaphone;
   const featuredTone = SERVICE_TONES[featured.slug];
+  const hubSeo = resolvePageSeo("/services", {
+    title: "Services | Zentroverse Global",
+    description: `Explore Zentroverse services. ${BRAND_TAGLINE}`,
+    h1: "Digital Marketing & Business Growth Services",
+  });
 
   return (
     <>
-      <SeoHead
-        title="Services | Zentroverse Global — Digital Marketing, CRM, ERP & Consulting"
-        description={`Explore Zentroverse services: digital marketing, business automation, lead management, WhatsApp API, consultancy and network expansion. ${BRAND_TAGLINE}`}
-        path="/services"
-      />
+      <SeoHead title={hubSeo.title} description={hubSeo.description} path="/services" />
       <JsonLd data={breadcrumbSchema([
         { name: "Home", path: "/" },
         { name: "Services", path: "/services" },
@@ -59,7 +61,7 @@ export default function ServicesIndex() {
       <main className="min-h-screen bg-background">
         <Navbar />
         <section className="pt-24 pb-16 md:pt-28 md:pb-20 container">
-          <h1 className="text-3xl md:text-5xl font-extrabold mb-4">Our Services</h1>
+          <h1 className="text-3xl md:text-5xl font-extrabold mb-4">{hubSeo.h1 ?? "Our Services"}</h1>
           <p className="text-muted-foreground text-lg max-w-2xl mb-10 md:mb-14">{BRAND_TAGLINE}</p>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-6 lg:gap-7">

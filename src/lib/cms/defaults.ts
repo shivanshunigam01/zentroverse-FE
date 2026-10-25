@@ -22,7 +22,7 @@ export const DEFAULT_CMS: CmsContent = {
     address: "2nd Floor, Bihar State Financial Corporation, Fraser Rd,\nOld Jakkanpur, Indira Nagar,\nPatna, Bihar 800001, India",
     gstin: "10AACCZ7470L1Z3",
     email: "digital@zentroverse.com",
-    website: "https://zentroverse.com",
+    website: "https://www.zentroverse.com",
     phone: import.meta.env.VITE_CONTACT_PHONE?.trim() || "+91 99730 45587",
     whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER?.trim() || "919973045587",
     whatsappMessage: "Hi Zentroverse, I'd like to learn more about your business growth solutions.",

@@ -16,5 +16,9 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /business
+Disallow: /hr/
+Disallow: /zentroflow/
+Disallow: /login
+Disallow: /register
 
-Sitemap: https://zentroverse.com/sitemap.xml
+Sitemap: https://www.zentroverse.com/sitemap.xml

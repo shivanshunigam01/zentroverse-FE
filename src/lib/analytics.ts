@@ -40,9 +40,11 @@ export const trackEvent = (name: TrackEvent, payload: EventPayload = {}) => {
       "Demo Requested": "Schedule",
       "Audit Requested": "Lead",
       "Calculator Completed": "Lead",
+      "WhatsApp Click": "Contact",
+      "Call Button Click": "Contact",
     };
-    const fbEvent = map[name] ?? "Contact";
-    window.fbq("track", fbEvent, params);
+    const fbEvent = map[name];
+    if (fbEvent) window.fbq("track", fbEvent, params);
   }
 
   if (typeof window.lintrk === "function") {
@@ -60,7 +62,11 @@ export const initAnalytics = () => {
   const pixel = import.meta.env.VITE_META_PIXEL_ID as string | undefined;
   const clarity = import.meta.env.VITE_CLARITY_ID as string | undefined;
 
-  if (gtm && !document.getElementById("gtm-script") && !document.querySelector('script[src*="googletagmanager.com/gtm.js"]')) {
+  if (
+    gtm &&
+    !document.getElementById("gtm-script") &&
+    !document.querySelector('script[src*="googletagmanager.com/gtm.js"]')
+  ) {
     window.dataLayer = window.dataLayer ?? [];
     window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
     const s = document.createElement("script");
@@ -70,7 +76,7 @@ export const initAnalytics = () => {
     document.head.appendChild(s);
   }
 
-  if (ga4 && !document.getElementById("ga4-script")) {
+  if (ga4 && !document.getElementById("ga4-script") && !document.querySelector('script[src*="gtag/js?id="]')) {
     const s = document.createElement("script");
     s.id = "ga4-script";
     s.async = true;

@@ -5,13 +5,14 @@ export const BRAND_TAGLINE =
 export const BRAND_STATEMENT =
   "AI-Powered Business Growth, Digital Transformation & Network Expansion Company";
 
-export const SITE_URL = "https://zentroverse.com";
+import { CANONICAL_SITE_URL } from "@/config/site";
+
+export const SITE_URL = CANONICAL_SITE_URL;
 
 export const META = {
-  title:
-    "Zentroverse Global | AI Business Growth, CRM, ERP, WhatsApp API & Network Expansion",
+  title: "AI Business Growth Solutions | Zentroverse Global",
   description:
-    "Zentroverse Global provides digital marketing, CRM, ERP, WhatsApp API, lead management, business automation, analytics, business consultancy and dealer network expansion solutions.",
+    "Zentroverse helps businesses grow with digital marketing, CRM, ERP, WhatsApp automation, analytics and network expansion solutions.",
   ogTitle: "AI Powered Business Growth & Digital Transformation Company",
   ogDescription:
     "Helping Businesses Grow Through Automation, Marketing, CRM, ERP, Lead Management and Network Expansion Solutions.",

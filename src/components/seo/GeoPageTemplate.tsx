@@ -12,6 +12,7 @@ import { SeoHead } from "@/components/seo/SeoHead";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SolutionLeadForm } from "@/components/forms/SolutionLeadForm";
 import { geoPageSchemas } from "@/lib/schemaBuilders";
+import { resolvePageSeo } from "@/data/pageSeo";
 import type { GeoPageContent } from "@/types/geoPage";
 
 type Props = {
@@ -21,14 +22,21 @@ type Props = {
 };
 
 export const GeoPageTemplate = ({ page, breadcrumbs, basePath }: Props) => {
-  const schemas = geoPageSchemas(page, breadcrumbs);
+  const pagePath = `/${basePath}/${page.slug}`;
+  const seo = resolvePageSeo(pagePath, {
+    title: page.metaTitle,
+    description: page.metaDescription,
+    h1: page.h1,
+  });
+  const displayPage = { ...page, h1: seo.h1 ?? page.h1 };
+  const schemas = geoPageSchemas(displayPage, breadcrumbs);
 
   return (
     <>
       <SeoHead
-        title={page.metaTitle}
-        description={page.metaDescription}
-        path={`/${basePath}/${page.slug}`}
+        title={seo.title}
+        description={seo.description}
+        path={pagePath}
         keywords={page.keywords}
       />
       <JsonLd data={schemas} />
@@ -53,7 +61,7 @@ export const GeoPageTemplate = ({ page, breadcrumbs, basePath }: Props) => {
             </nav>
             <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
               <div className="text-xs font-bold uppercase tracking-widest text-primary mb-3">{page.tagline}</div>
-              <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-4">{page.h1}</h1>
+              <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-4">{displayPage.h1}</h1>
               <p className="text-lg text-muted-foreground leading-relaxed mb-8">{page.whatIsIt}</p>
               <div className="flex flex-wrap gap-3">
                 <Button variant="hero" size="lg" asChild>

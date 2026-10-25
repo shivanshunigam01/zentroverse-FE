@@ -60,6 +60,7 @@ import ContactPage from "./pages/ContactPage.tsx";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage.tsx";
 import TermsAndConditionsPage from "./pages/TermsAndConditionsPage.tsx";
 import PricingPage from "./pages/PricingPage.tsx";
+import DigitalMarketingLandingPage from "./pages/campaign/DigitalMarketingLandingPage.tsx";
 import AdminPlans from "./pages/admin/content/AdminPlans.tsx";
 import HyOffersLogin from "./pages/hyOffers/HyOffersLogin.tsx";
 import HyOffersDashboard from "./pages/hyOffers/HyOffersDashboard.tsx";
@@ -102,6 +103,7 @@ const AppRoutes = () => {
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="/terms-and-conditions" element={<TermsAndConditionsPage />} />
         <Route path="/pricing" element={<PricingPage />} />
+        <Route path="/lp/digital-marketing" element={<DigitalMarketingLandingPage />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/products" element={<ProductsIndex />} />

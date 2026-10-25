@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { toast } from "@/hooks/use-toast";
 import { submitLead } from "@/integrations/supabase/client";
 import { trackEvent } from "@/lib/analytics";
+import { trackLeadConversion } from "@/lib/leadConversion";
 import { AUDIT_TYPES, BUSINESS_TYPES } from "@/data/homeContent";
 import { SectionHeader } from "./SectionHeader";
 
@@ -56,7 +57,7 @@ export const FreeAuditSection = () => {
       return;
     }
     trackEvent("Audit Requested", { audit_type: parsed.data.audit_type });
-    trackEvent("Lead Form Submitted", { form_type: "audit" });
+    trackLeadConversion({ form_type: "audit", source: "website-audit" });
     setDone(true);
     setForm({ name: "", mobile: "", email: "", company: "", business_type: "", audit_type: "", message: "" });
   };
