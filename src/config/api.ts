@@ -3,7 +3,7 @@
  * (e.g. production). Leave empty in dev: Vite proxies `/api` → backend (see vite.config.ts).
  */
 /** Production API host — always used for production builds. */
-const PRODUCTION_API_BASE = "https://backend.zentrosure.com";
+const PRODUCTION_API_BASE = "https://newbackend.zentroverse.com";
 
 const envBase = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() ?? "";
 

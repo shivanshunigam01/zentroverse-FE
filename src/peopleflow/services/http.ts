@@ -5,7 +5,7 @@ const envHrBase = (import.meta.env.VITE_HR_API_URL as string | undefined)?.trim(
 
 /**
  * Dev: Vite proxy `/api/v1` → :8787.
- * Production: same-origin `/api/v1` (Vercel rewrites → backend.zentrosure.com) — no browser CORS.
+ * Production: same-origin `/api/v1` (Vercel rewrites → newbackend.zentroverse.com) — no browser CORS.
  * Override with VITE_HR_API_URL only if you host the API on another origin.
  */
 const API_BASE_URL = (import.meta.env.PROD ? envHrBase || "/api/v1" : envHrBase || "/api/v1").replace(

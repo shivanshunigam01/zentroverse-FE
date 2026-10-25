@@ -4,19 +4,19 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "env": {
-    "VITE_API_BASE_URL": "https://backend.zentrosure.com",
+    "VITE_API_BASE_URL": "https://newbackend.zentroverse.com",
     "VITE_HR_API_URL": "/api/v1",
     "VITE_HR_APP_URL": "https://www.zentroverse.com",
     "VITE_HR_ALLOW_REGISTER": "true"
   },
   "rewrites": [
     {
-      "source": "/api/v1/:path*",
-      "destination": "https://backend.zentrosure.com/api/v1/:path*"
+      "source": "/api/:path*",
+      "destination": "https://newbackend.zentroverse.com/api/:path*"
     },
     {
-      "source": "/api/hr/:path*",
-      "destination": "https://backend.zentrosure.com/api/hr/:path*"
+      "source": "/health",
+      "destination": "https://newbackend.zentroverse.com/health"
     },
     {
       "source": "/(.*)",
