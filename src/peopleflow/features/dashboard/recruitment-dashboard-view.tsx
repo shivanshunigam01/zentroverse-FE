@@ -1,6 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
+import Link from "next/link"
 import { useQuery } from "@tanstack/react-query"
 import {
   Banknote,
@@ -19,6 +20,7 @@ import { PageHeader } from "@hr/components/layout/page-header"
 import { LoadingSkeleton } from "@hr/components/shared/loading-state"
 import { StatCard } from "@hr/components/shared/stat-card"
 import { Input } from "@hr/components/ui/input"
+import { Button } from "@hr/components/ui/button"
 import {
   defaultRecruitmentDashboardRange,
   formatDashboardDays,
@@ -81,6 +83,7 @@ export function RecruitmentDashboardView() {
         eyebrow="Recruitment consultancy"
         title="Recruitment dashboard"
         description="Funnel, conversion, time-to-fill, retention, and receivables. Filter by date, client, recruiter, or mandate."
+        actions={<Button variant="outline" nativeButton={false} render={<Link href="/PEOPLEFLOW_OPERATIONS.md" target="_blank" />}>Operating playbook</Button>}
       />
 
       <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">

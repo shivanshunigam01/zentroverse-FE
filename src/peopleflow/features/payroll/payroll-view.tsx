@@ -14,6 +14,7 @@ import { LoadingSkeleton } from "@hr/components/shared/loading-state"
 import { StatCard } from "@hr/components/shared/stat-card"
 import { StatusBadge } from "@hr/components/shared/status-badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@hr/components/ui/avatar"
+import { getDummyAvatarUrl } from "@hr/lib/dummy-avatar"
 import { Button } from "@hr/components/ui/button"
 import { Card, CardContent } from "@hr/components/ui/card"
 import {
@@ -387,9 +388,7 @@ export function PayrollRuns({
                     <TableCell>
                       <div className="flex items-center gap-3">
                         <Avatar size="sm">
-                          {run.employee?.profileImage ? (
-                            <AvatarImage src={run.employee.profileImage} alt="" />
-                          ) : null}
+                          <AvatarImage src={run.employee?.profileImage || getDummyAvatarUrl(run.employee?.id || run.employee?.name)} alt="" />
                           <AvatarFallback>{run.employee?.initials ?? "—"}</AvatarFallback>
                         </Avatar>
                         <div className="min-w-0">

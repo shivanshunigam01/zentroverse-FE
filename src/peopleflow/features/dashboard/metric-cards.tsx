@@ -4,6 +4,7 @@ import Link from "next/link"
 
 import { NumberValue } from "@hr/components/shared/typography"
 import { Avatar, AvatarFallback, AvatarImage } from "@hr/components/ui/avatar"
+import { getDummyAvatarUrl } from "@hr/lib/dummy-avatar"
 import { Card, CardContent } from "@hr/components/ui/card"
 import { Can } from "@hr/components/auth/can"
 import { PERMISSIONS } from "@hr/constants/permissions"
@@ -108,9 +109,7 @@ export function OnLeaveCard({
               {preview.map((person) => (
                 <li key={person.id} className="flex items-center gap-2.5">
                   <Avatar size="sm">
-                    {person.profileImage ? (
-                      <AvatarImage src={person.profileImage} alt="" />
-                    ) : null}
+                    <AvatarImage src={person.profileImage || getDummyAvatarUrl(person.id || person.name)} alt="" />
                     <AvatarFallback className="bg-warning/25 text-[10px] text-warning-foreground">
                       {person.initials}
                     </AvatarFallback>
@@ -193,7 +192,6 @@ export function MetricColumn({ dashboard }: { dashboard: DashboardSummary }) {
         anyOf={[
           PERMISSIONS.ATTENDANCE_READ,
           PERMISSIONS.ATTENDANCE_READ_TEAM,
-          PERMISSIONS.ATTENDANCE_READ_SELF,
         ]}
       >
         <PresentTodayCard

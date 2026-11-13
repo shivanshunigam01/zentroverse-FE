@@ -91,7 +91,9 @@ export const navigation: NavSection[] = [
   },
   {
     title: "Organization",
-    items: [
+    collapsible: true,
+    icon: Building2,
+    groups: [{ title: "Manage", items: [
       {
         title: "Org profile",
         href: paths.organization,
@@ -113,11 +115,13 @@ export const navigation: NavSection[] = [
         description: "Roles and titles",
         permissions: [PERMISSIONS.DESIGNATIONS_READ],
       },
-    ],
+    ] }],
   },
   {
     title: "Workspace",
-    items: [
+    collapsible: true,
+    icon: Package,
+    groups: [{ title: "Manage", items: [
       {
         title: "Documents",
         href: paths.documents,
@@ -143,7 +147,7 @@ export const navigation: NavSection[] = [
         description: "Company updates",
         permissions: [PERMISSIONS.ANNOUNCEMENTS_READ, PERMISSIONS.ANNOUNCEMENTS_MANAGE],
       },
-    ],
+    ] }],
   },
   {
     title: "Recruitment",
@@ -300,7 +304,9 @@ export const navigation: NavSection[] = [
   },
   {
     title: "People",
-    items: [
+    collapsible: true,
+    icon: Users,
+    groups: [{ title: "Manage", items: [
       {
         title: "Payslips",
         href: paths.payroll,
@@ -348,11 +354,13 @@ export const navigation: NavSection[] = [
         icon: BarChart3,
         permissions: [PERMISSIONS.REPORTS_READ],
       },
-    ],
+    ] }],
   },
   {
     title: "System",
-    items: [
+    collapsible: true,
+    icon: Settings,
+    groups: [{ title: "Manage", items: [
       {
         title: "Notifications",
         href: paths.notifications,
@@ -366,7 +374,7 @@ export const navigation: NavSection[] = [
         description: "Workspace preferences",
         permissions: [PERMISSIONS.SETTINGS_READ],
       },
-    ],
+    ] }],
   },
 ]
 

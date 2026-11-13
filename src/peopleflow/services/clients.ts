@@ -29,6 +29,14 @@ export type ClientPayload = {
   status?: Client["status"]
   onboardingStatus?: Client["onboardingStatus"]
   KYCStatus?: Client["KYCStatus"]
+  invoiceSubmissionProcess?: string
+  purchaseOrderRequired?: boolean
+  vendorCode?: string
+  paymentCycleDays?: number
+  authorizedSignatory?: string
+  escalationContact?: string
+  termsApproved?: boolean
+  termsApprovedAt?: string
   notes?: string
 }
 

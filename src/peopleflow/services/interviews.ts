@@ -27,6 +27,7 @@ export type InterviewPayload = {
   feedback?: Partial<InterviewFeedback>
   decision?: InterviewDecision | ""
   nextAction?: string
+  nextActionDeadline?: string
 }
 
 export async function listInterviews(query: InterviewListQuery = {}) {

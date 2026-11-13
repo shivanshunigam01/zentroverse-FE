@@ -118,7 +118,7 @@ export function OrganizationSettings() {
 
     try {
       const organization = await updateOrganization({
-        ...values,
+        ...values as Organization,
         companySize: values.companySize || null,
       })
       await queryClient.invalidateQueries({ queryKey: organizationKeys.organization })

@@ -46,6 +46,7 @@ import {
   getEmployee,
 } from "@hr/services/employees"
 import { getInitials } from "@hr/lib/utils"
+import { getDummyAvatarUrl } from "@hr/lib/dummy-avatar"
 import { useAuthStore } from "@hr/store/auth-store"
 import type { Employee } from "@hr/types/employees"
 
@@ -169,7 +170,7 @@ export function EmployeeProfile({ employeeId }: { employeeId: string }) {
 
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center">
         <Avatar className="size-16" size="lg">
-          {employee.profileImage ? <AvatarImage src={employee.profileImage} alt="" /> : null}
+          <AvatarImage src={employee.profileImage || getDummyAvatarUrl(employee.id || employee.fullName)} alt="" />
           <AvatarFallback className="text-base">{getInitials(employee.fullName)}</AvatarFallback>
         </Avatar>
         <div className="space-y-1">

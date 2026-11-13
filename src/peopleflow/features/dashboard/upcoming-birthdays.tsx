@@ -4,6 +4,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@hr/components/ui/avatar"
 import { DashboardPanel } from "@hr/features/dashboard/dashboard-panel"
 import { WidgetEmpty } from "@hr/features/dashboard/widget-empty"
 import type { DashboardBirthday } from "@hr/types/dashboard"
+import { getDummyAvatarUrl } from "@hr/lib/dummy-avatar"
 
 export function UpcomingBirthdays({ people }: { people: DashboardBirthday[] }) {
   return (
@@ -19,7 +20,7 @@ export function UpcomingBirthdays({ people }: { people: DashboardBirthday[] }) {
           {people.map((person) => (
             <li key={person.id} className="flex items-center gap-3">
               <Avatar size="sm">
-                {person.profileImage ? <AvatarImage src={person.profileImage} alt="" /> : null}
+                <AvatarImage src={person.profileImage || getDummyAvatarUrl(person.id || person.name)} alt="" />
                 <AvatarFallback className="bg-coral/12 text-[10px] text-foreground">
                   {person.initials}
                 </AvatarFallback>

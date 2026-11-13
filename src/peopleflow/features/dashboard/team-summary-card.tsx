@@ -18,6 +18,7 @@ import {
 } from "@hr/features/dashboard/chart-frame"
 import { cn } from "@hr/lib/utils"
 import type { DashboardPerson, DashboardSummary } from "@hr/types/dashboard"
+import { getDummyAvatarUrl } from "@hr/lib/dummy-avatar"
 
 export function TeamSummaryCard({
   totals,
@@ -73,9 +74,7 @@ export function TeamSummaryCard({
               <AvatarGroup>
                 {recentHires.map((person) => (
                   <Avatar key={person.id} size="lg">
-                    {person.profileImage ? (
-                      <AvatarImage src={person.profileImage} alt="" />
-                    ) : null}
+                    <AvatarImage src={person.profileImage || getDummyAvatarUrl(person.id || person.name)} alt="" />
                     <AvatarFallback className="bg-navy text-[11px] text-white">
                       {person.initials}
                     </AvatarFallback>

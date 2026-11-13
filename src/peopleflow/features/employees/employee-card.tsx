@@ -18,6 +18,7 @@ import { PERMISSIONS } from "@hr/constants/permissions"
 import { employeeEditPath, employeePath } from "@hr/constants/paths"
 import { statusLabel, statusTone } from "@hr/features/employees/helpers"
 import { getInitials } from "@hr/lib/utils"
+import { getDummyAvatarUrl } from "@hr/lib/dummy-avatar"
 import type { Employee } from "@hr/types/employees"
 
 export function EmployeeCard({
@@ -36,7 +37,7 @@ export function EmployeeCard({
       <CardHeader className="flex flex-row items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <Avatar size="lg" className="size-12">
-            {employee.profileImage ? <AvatarImage src={employee.profileImage} alt="" /> : null}
+            <AvatarImage src={employee.profileImage || getDummyAvatarUrl(employee.id || employee.fullName)} alt="" />
             <AvatarFallback>{getInitials(employee.fullName)}</AvatarFallback>
           </Avatar>
           <div className="min-w-0">

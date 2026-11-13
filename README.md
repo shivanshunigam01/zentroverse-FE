@@ -17,3 +17,7 @@ Vite + React app: public site, admin panel, ZentroFlow, Growth Hub, and **People
 - API base: `VITE_HR_API_URL` or default `/api/v1` → [backend-aisensy](../backend-aisensy) on port 8787
 
 See [`.env.example`](.env.example) for environment variables.
+# PeopleFlow recruitment operations
+
+Client onboarding details, mandate kit fields, candidate consent evidence, interview feedback deadlines, and operating checklists are documented in [`docs/PEOPLEFLOW_OPERATIONS.md`](docs/PEOPLEFLOW_OPERATIONS.md).
+

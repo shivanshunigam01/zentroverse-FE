@@ -346,7 +346,7 @@ function RecruitmentReportsPage() {
 
 export default function PeopleflowRoot() {
   return (
-    <div className="peopleflow-root h-svh overflow-hidden">
+    <div className="peopleflow-root min-h-svh">
       <AppProviders>
         <Routes>
           <Route index element={<Navigate to="dashboard" replace />} />

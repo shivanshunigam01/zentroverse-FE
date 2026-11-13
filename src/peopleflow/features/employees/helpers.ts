@@ -18,7 +18,7 @@ export function emptyToNull(value: string) {
   return trimmed ? trimmed : null
 }
 
-export function toEmployeePayload(values: {
+type EmployeeFormPayloadValues = Partial<{
   firstName: string
   lastName: string
   email: string
@@ -27,7 +27,7 @@ export function toEmployeePayload(values: {
   phone: string
   dateOfBirth: string
   gender: string
-  address: Employee["address"]
+  address: Partial<Employee["address"]>
   departmentId: string
   designationId: string
   managerId: string
@@ -38,29 +38,41 @@ export function toEmployeePayload(values: {
   emergencyName: string
   emergencyRelationship: string
   emergencyPhone: string
-  password?: string
-}) {
+  password: string
+}>
+
+export function toEmployeePayload(values: EmployeeFormPayloadValues, allowNullDates = false) {
+  const optionalDate = (value: string) => value || (allowNullDates ? null : undefined)
+  const address = {
+    line1: values.address?.line1 ?? "",
+    line2: values.address?.line2 ?? "",
+    city: values.address?.city ?? "",
+    state: values.address?.state ?? "",
+    postalCode: values.address?.postalCode ?? "",
+    country: values.address?.country ?? "",
+  }
+
   return {
-    firstName: values.firstName,
-    lastName: values.lastName,
-    email: values.email,
-    role: values.role,
-    profileImage: values.profileImage,
-    phone: values.phone,
-    dateOfBirth: emptyToNull(values.dateOfBirth),
-    gender: emptyToNull(values.gender),
-    address: values.address,
-    departmentId: emptyToNull(values.departmentId),
-    designationId: emptyToNull(values.designationId),
-    managerId: emptyToNull(values.managerId),
-    joiningDate: emptyToNull(values.joiningDate),
-    employmentType: values.employmentType,
-    employmentStatus: values.employmentStatus,
-    workLocation: values.workLocation,
+    firstName: values.firstName ?? "",
+    lastName: values.lastName ?? "",
+    email: values.email ?? "",
+    role: values.role ?? "EMPLOYEE",
+    profileImage: values.profileImage ?? "",
+    phone: values.phone ?? "",
+    dateOfBirth: optionalDate(values.dateOfBirth ?? ""),
+    gender: emptyToNull(values.gender ?? ""),
+    address,
+    departmentId: emptyToNull(values.departmentId ?? ""),
+    designationId: emptyToNull(values.designationId ?? ""),
+    managerId: emptyToNull(values.managerId ?? ""),
+    joiningDate: optionalDate(values.joiningDate ?? ""),
+    employmentType: values.employmentType ?? "full_time",
+    employmentStatus: values.employmentStatus ?? "active",
+    workLocation: values.workLocation ?? "office",
     emergencyContact: {
-      name: values.emergencyName,
-      relationship: emptyToNull(values.emergencyRelationship),
-      phone: values.emergencyPhone,
+      name: values.emergencyName ?? "",
+      relationship: emptyToNull(values.emergencyRelationship ?? ""),
+      phone: values.emergencyPhone ?? "",
     },
     ...(values.password ? { password: values.password } : {}),
   }

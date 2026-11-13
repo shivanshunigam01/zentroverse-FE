@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
-import { AlertCircle } from "lucide-react"
+import { AlertCircle, Sparkles } from "lucide-react"
 
 import { Alert, AlertDescription } from "@hr/components/ui/alert"
 import { Button } from "@hr/components/ui/button"
@@ -45,7 +45,7 @@ export function LoginForm() {
     setFormError(null)
 
     try {
-      const session = await loginRequest(values)
+      const session = await loginRequest({ email: values.email, password: values.password })
       setSession(session)
       router.replace(safeRedirectPath(searchParams.get("next"), paths.dashboard))
     } catch (error) {
@@ -58,10 +58,13 @@ export function LoginForm() {
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Sign in</CardTitle>
-        <CardDescription>Use your work email to continue.</CardDescription>
+    <Card className="auth-card border-white/80 bg-card/95 backdrop-blur-sm">
+      <CardHeader className="gap-2.5 pb-1">
+        {/* <span className="mb-1 inline-flex w-fit items-center gap-1.5 rounded-full bg-accent px-2.5 py-1 text-[11px] font-semibold tracking-wide text-accent-foreground">
+          <Sparkles className="size-3" /> YOUR PEOPLEFLOW SPACE
+        </span> */}
+        <CardTitle className="font-heading text-2xl font-semibold tracking-tight">Welcome back</CardTitle>
+        <CardDescription>Sign in with your work email to pick up where your team left off.</CardDescription>
       </CardHeader>
       <CardContent>
         <form className="space-y-5" onSubmit={form.handleSubmit(onSubmit, onInvalid)} noValidate>
@@ -111,7 +114,7 @@ export function LoginForm() {
               <FieldError errors={[form.formState.errors.password]} />
             </Field>
           </FieldGroup>
-          <Button type="submit" className="w-full" disabled={submitting}>
+          <Button type="submit" className="h-11 w-full shadow-sm transition-transform hover:-translate-y-0.5" disabled={submitting}>
             {submitting ? <Spinner data-icon="inline-start" /> : null}
             {submitting ? "Signing in" : "Sign in"}
           </Button>

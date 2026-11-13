@@ -5,6 +5,7 @@ import { MoreHorizontal } from "lucide-react"
 import { Can } from "@hr/components/auth/can"
 import { StatusBadge } from "@hr/components/shared/status-badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@hr/components/ui/avatar"
+import { getDummyAvatarUrl } from "@hr/lib/dummy-avatar"
 import { Button } from "@hr/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader } from "@hr/components/ui/card"
 import {
@@ -119,7 +120,7 @@ export function AssetCard({
         {holder ? (
           <div className="flex items-center gap-2 pt-1">
             <Avatar size="sm">
-              {holder.profileImage ? <AvatarImage src={holder.profileImage} alt="" /> : null}
+              <AvatarImage src={holder.profileImage || getDummyAvatarUrl(holder.id || holder.name)} alt="" />
               <AvatarFallback className="text-[10px]">{holder.initials}</AvatarFallback>
             </Avatar>
             <div className="min-w-0">

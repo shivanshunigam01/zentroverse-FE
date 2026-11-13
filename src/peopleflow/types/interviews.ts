@@ -57,6 +57,7 @@ export type Interview = {
   decision: InterviewDecision | ""
   decisionLabel: string
   nextAction: string
+  nextActionDeadline: string
   createdAt: string
   updatedAt: string
 }

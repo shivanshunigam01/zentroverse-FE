@@ -18,6 +18,7 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "@hr/components/ui/fie
 import { Input } from "@hr/components/ui/input"
 import { Spinner } from "@hr/components/ui/spinner"
 import { Switch } from "@hr/components/ui/switch"
+import { Textarea } from "@hr/components/ui/textarea"
 import {
   CANDIDATE_CONSENT_METHOD_LABELS,
   CANDIDATE_CONSENT_METHODS,
@@ -77,6 +78,8 @@ export function ConsentForm({ consentId }: { consentId?: string }) {
       candidateId: searchParams.get("candidateId") ?? "",
       mandateId: searchParams.get("mandateId") ?? "",
       consentGiven: true,
+      consentStatement: "I agree that [agency] may share my profile with [client] for [role] and contact me about this opportunity. I understand I can withdraw this consent by contacting [privacy contact].",
+      candidateConfirmed: false,
       consentDate: todayKey(),
       consentMethod: "FORM",
       consentPurpose: "SOURCING",
@@ -92,6 +95,8 @@ export function ConsentForm({ consentId }: { consentId?: string }) {
       candidateId: consent.candidateId,
       mandateId: consent.mandateId,
       consentGiven: consent.consentGiven && !consent.withdrawnAt,
+      consentStatement: consent.consentStatement || "",
+      candidateConfirmed: consent.candidateConfirmed,
       consentDate: consent.consentDate,
       consentMethod: consent.consentMethod,
       consentPurpose: consent.consentPurpose,
@@ -106,6 +111,8 @@ export function ConsentForm({ consentId }: { consentId?: string }) {
       candidateId: values.candidateId,
       mandateId: values.mandateId,
       consentGiven: values.consentGiven,
+      consentStatement: values.consentStatement,
+      candidateConfirmed: values.candidateConfirmed,
       consentDate: compact(values.consentDate),
       consentMethod: values.consentMethod,
       consentPurpose: values.consentPurpose,
@@ -223,6 +230,18 @@ export function ConsentForm({ consentId }: { consentId?: string }) {
                   )}
                 />
                 <FieldLabel htmlFor="consentGiven">Consent given</FieldLabel>
+              </Field>
+              <Field data-invalid={!!errors.consentStatement || undefined}>
+                <FieldLabel htmlFor="consentStatement" required>Consent wording shared with candidate</FieldLabel>
+                <Textarea id="consentStatement" rows={4} {...form.register("consentStatement")} />
+                <FieldError errors={[errors.consentStatement]} />
+              </Field>
+              <Field orientation="horizontal" data-invalid={!!errors.candidateConfirmed || undefined}>
+                <Controller control={form.control} name="candidateConfirmed" render={({ field }) => (
+                  <Switch id="candidateConfirmed" checked={field.value} onCheckedChange={field.onChange} />
+                )} />
+                <FieldLabel htmlFor="candidateConfirmed">Candidate affirmatively confirmed this wording</FieldLabel>
+                <FieldError errors={[errors.candidateConfirmed]} />
               </Field>
 
               <div className="grid gap-4 sm:grid-cols-2">

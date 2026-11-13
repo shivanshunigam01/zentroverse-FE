@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useState, type ComponentProps } from "react"
+import { forwardRef, useEffect, useMemo, useState, type ComponentProps } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { AlertCircle } from "lucide-react"
 import { toast } from "sonner"
@@ -228,23 +228,25 @@ export function SalaryStructureDialog({
   )
 }
 
-function MoneyField({
+const MoneyField = forwardRef<HTMLInputElement, {
+  id: string
+  label: string
+  error?: string
+} & ComponentProps<typeof Input>>(function MoneyField({
   id,
   label,
   error,
   ...inputProps
-}: {
-  id: string
-  label: string
-  error?: string
-} & ComponentProps<typeof Input>) {
+}, ref) {
   return (
     <Field data-invalid={error ? true : undefined}>
       <FieldLabel htmlFor={id} required>
         {label}
       </FieldLabel>
-      <Input id={id} type="number" min={0} step="0.01" inputMode="decimal" {...inputProps} />
+      <Input ref={ref} id={id} type="number" min={0} step="0.01" inputMode="decimal" {...inputProps} />
       <FieldError>{error}</FieldError>
     </Field>
   )
-}
+})
+
+MoneyField.displayName = "MoneyField"

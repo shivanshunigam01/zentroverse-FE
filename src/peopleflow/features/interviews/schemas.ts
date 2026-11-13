@@ -31,6 +31,7 @@ export const interviewFormSchema = z.object({
   }),
   decision: z.union([z.enum(INTERVIEW_DECISIONS), z.literal("")]),
   nextAction: z.string().max(500).optional(),
+  nextActionDeadline: z.string().optional(),
 })
 
 export type InterviewFormValues = z.infer<typeof interviewFormSchema>

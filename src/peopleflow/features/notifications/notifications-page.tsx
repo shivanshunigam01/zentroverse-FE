@@ -20,6 +20,7 @@ import {
 } from "@hr/constants/notifications"
 import {
   NOTIFICATION_TYPE_ICONS,
+  notificationHref,
   relativeNotificationTime,
 } from "@hr/features/notifications/helpers"
 import { ListPagination } from "@hr/features/organization/list-pagination"
@@ -172,7 +173,7 @@ export function NotificationsPageView() {
                       {item.link ? (
                         <Button
                           nativeButton={false}
-                          render={<Link href={item.link} />}
+                          render={<Link href={notificationHref(item.link)} />}
                           size="sm"
                           variant="outline"
                           onClick={() => {

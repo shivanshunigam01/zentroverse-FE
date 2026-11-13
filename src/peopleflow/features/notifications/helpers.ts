@@ -9,6 +9,7 @@ import {
 } from "lucide-react"
 
 import type { NotificationType } from "@hr/types/notifications"
+import { HR_BASE, paths } from "@hr/constants/paths"
 
 export const NOTIFICATION_TYPE_ICONS: Record<NotificationType, LucideIcon> = {
   leave: Umbrella,
@@ -17,6 +18,17 @@ export const NOTIFICATION_TYPE_ICONS: Record<NotificationType, LucideIcon> = {
   document: FileText,
   payroll: Wallet,
   system: Shield,
+}
+
+export function notificationHref(link?: string | null) {
+  const value = link?.trim()
+  if (!value) return paths.notifications
+
+  // Keep absolute destinations intact; prefix backend relative paths with the PeopleFlow mount.
+  if (/^(https?:)?\/\//i.test(value) || value.startsWith("#")) return value
+
+  const path = value.startsWith("/") ? value : `/${value}`
+  return path === HR_BASE || path.startsWith(`${HR_BASE}/`) ? path : `${HR_BASE}${path}`
 }
 
 export function relativeNotificationTime(iso: string, now = new Date()) {
