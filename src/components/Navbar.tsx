@@ -77,19 +77,69 @@ export const Navbar = () => {
   const [dropdown, setDropdown] = useState<NavDropdown | null>(null);
   const [mobileExpand, setMobileExpand] = useState<string | null>(null);
   const navShellRef = useRef<HTMLElement>(null);
+  const dropdownPanelRef = useRef<HTMLDivElement>(null);
+  const closeDropdownTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const openDropdown = (kind: NavDropdown) => setDropdown(kind);
+  const cancelScheduledDropdownClose = () => {
+    if (closeDropdownTimerRef.current) {
+      clearTimeout(closeDropdownTimerRef.current);
+      closeDropdownTimerRef.current = null;
+    }
+  };
 
-  const closeDropdown = () => setDropdown(null);
+  const openDropdown = (kind: NavDropdown) => {
+    cancelScheduledDropdownClose();
+    setDropdown(kind);
+  };
+
+  const closeDropdown = () => {
+    cancelScheduledDropdownClose();
+    setDropdown(null);
+  };
+
+  const scheduleDropdownClose = () => {
+    cancelScheduledDropdownClose();
+    closeDropdownTimerRef.current = setTimeout(() => closeDropdown(), 100);
+  };
 
   const isDesktopNav = () =>
     typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches;
+
+  const isDropdownTriggerNode = (node: Node | null, kind?: NavDropdown) => {
+    if (!node || !(node instanceof Element)) return false;
+    const trigger = node.closest("[data-nav-dropdown-trigger]");
+    if (!trigger) return false;
+    if (kind === undefined) return true;
+    return trigger.getAttribute("data-nav-dropdown-trigger") === kind;
+  };
+
+  const isInDropdownHoverZone = (node: Node | null, kind: NavDropdown) => {
+    if (!node) return false;
+    if (dropdownPanelRef.current?.contains(node)) return true;
+    return isDropdownTriggerNode(node, kind);
+  };
 
   const handleNavPointerLeave = (e: React.PointerEvent<HTMLElement>) => {
     if (!isDesktopNav()) return;
     const next = e.relatedTarget as Node | null;
     if (next && e.currentTarget.contains(next)) return;
     closeDropdown();
+  };
+
+  const handleDropdownTriggerPointerLeave =
+    (kind: NavDropdown) => (e: React.PointerEvent<HTMLDivElement>) => {
+      if (!isDesktopNav() || dropdown !== kind) return;
+      const next = e.relatedTarget as Node | null;
+      if (isInDropdownHoverZone(next, kind)) return;
+      scheduleDropdownClose();
+    };
+
+  const handleDropdownPanelPointerLeave = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDesktopNav() || !dropdown) return;
+    const kind = dropdown;
+    const next = e.relatedTarget as Node | null;
+    if (isInDropdownHoverZone(next, kind)) return;
+    scheduleDropdownClose();
   };
 
   useEffect(() => {
@@ -147,6 +197,8 @@ export const Navbar = () => {
     };
   }, [open]);
 
+  useEffect(() => () => cancelScheduledDropdownClose(), []);
+
   /** Home alone may use a transparent bar at scroll top; inner pages always need a readable bar over hero media. */
   const solidNav = scrolled || open || !isHome;
 
@@ -154,7 +206,12 @@ export const Navbar = () => {
     const menu = DROPDOWN_MENUS[kind];
 
     return (
-      <div className="absolute inset-x-0 top-full z-50 hidden lg:block pointer-events-none">
+      <div
+        ref={dropdownPanelRef}
+        onPointerEnter={cancelScheduledDropdownClose}
+        onPointerLeave={handleDropdownPanelPointerLeave}
+        className="absolute inset-x-0 top-full z-50 hidden lg:block pointer-events-none"
+      >
         {/* Bridge gap between nav triggers and panel so pointer never "falls through" */}
         <div className="flex justify-center px-4 pt-2 pointer-events-auto">
           <motion.div
@@ -241,8 +298,10 @@ export const Navbar = () => {
               return (
                 <div
                   key={item.label}
+                  data-nav-dropdown-trigger={kind}
                   className="relative"
                   onPointerEnter={() => openDropdown(kind)}
+                  onPointerLeave={handleDropdownTriggerPointerLeave(kind)}
                 >
                   <NavAnchor
                     href={item.href}
@@ -265,12 +324,18 @@ export const Navbar = () => {
             }
 
             return (
-              <NavAnchor key={item.label} href={item.href} className={linkClass}>
-                {item.label}
-                {active && (
-                  <span className="absolute inset-x-2.5 -bottom-px h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent" />
-                )}
-              </NavAnchor>
+              <div
+                key={item.label}
+                className="relative"
+                onPointerEnter={() => closeDropdown()}
+              >
+                <NavAnchor href={item.href} className={linkClass}>
+                  {item.label}
+                  {active && (
+                    <span className="absolute inset-x-2.5 -bottom-px h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent" />
+                  )}
+                </NavAnchor>
+              </div>
             );
           })}
         </div>

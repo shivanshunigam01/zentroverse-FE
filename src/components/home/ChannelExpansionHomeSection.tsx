@@ -14,23 +14,22 @@ export function ChannelExpansionHomeSection() {
           subtitle="For manufacturers, OEMs and brands — scout, recruit and onboard the right dealers, distributors and franchise partners across India."
         />
 
-        <div className="grid lg:grid-cols-2 gap-10 items-center max-w-6xl mx-auto">
+        <div className="grid lg:grid-cols-2 gap-10 items-start max-w-6xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="relative rounded-2xl overflow-hidden border border-border shadow-xl aspect-[16/10] lg:aspect-auto lg:min-h-[320px]"
+            className="relative rounded-2xl overflow-hidden border border-border shadow-xl bg-muted/20"
           >
             <img
               src="/images/channel-expansion/hero.jpg"
-              alt="Channel expansion and dealer network development"
-              className="absolute inset-0 h-full w-full object-cover"
+              alt="Channel expansion and dealer network development across India"
+              className="block w-full h-auto object-contain"
+              width={819}
+              height={1024}
               loading="lazy"
+              decoding="async"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-            <p className="absolute bottom-4 left-4 right-4 text-white text-sm font-medium">
-              Your brand. New markets. The right channel partners.
-            </p>
           </motion.div>
 
           <div>
