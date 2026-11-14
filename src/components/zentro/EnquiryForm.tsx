@@ -12,6 +12,7 @@ import {
 import { toast } from "@/hooks/use-toast";
 import { submitLead } from "@/integrations/supabase/client";
 import { EnquiryServicesField } from "@/components/forms/EnquiryServicesField";
+import { EnquirySuccessDialog } from "@/components/forms/EnquirySuccessDialog";
 import { formatEnquiryServices } from "@/data/enquiryServices";
 
 const schema = z.object({
@@ -30,7 +31,7 @@ const businessTypes = [
 
 export const EnquiryForm = () => {
   const [loading, setLoading] = useState(false);
-  const [done, setDone] = useState(false);
+  const [successOpen, setSuccessOpen] = useState(false);
   const [services, setServices] = useState<string[]>([]);
   const [form, setForm] = useState({
     name: "", phone: "", email: "", city: "",
@@ -76,12 +77,14 @@ export const EnquiryForm = () => {
       toast({ title: "Could not submit", description: result.message, variant: "destructive" });
       return;
     }
-    setDone(true);
+    setSuccessOpen(true);
     setForm({ name: "", phone: "", email: "", city: "", business_type: "", product_interest: "", message: "" });
     setServices([]);
   };
 
   return (
+    <>
+      <EnquirySuccessDialog open={successOpen} onOpenChange={setSuccessOpen} />
     <section id="enquiry" className="py-16 md:py-24 lg:py-32 bg-gradient-mesh">
       <div className="container">
         <div className="grid md:grid-cols-2 gap-10 md:gap-12 items-start max-w-6xl mx-auto">
@@ -110,19 +113,6 @@ export const EnquiryForm = () => {
             viewport={{ once: true }}
             className="rounded-2xl border border-border bg-card p-6 md:p-8 shadow-card space-y-4"
           >
-            {done ? (
-              <div className="text-center py-12">
-                <div className="h-14 w-14 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto mb-4">
-                  <CheckCircle2 className="h-7 w-7" />
-                </div>
-                <h3 className="text-xl font-extrabold mb-2">Thank you!</h3>
-                <p className="text-muted-foreground text-sm mb-4">
-                  We've received your enquiry. Our team will get back to you shortly.
-                </p>
-                <Button variant="outline" onClick={() => setDone(false)}>Submit another</Button>
-              </div>
-            ) : (
-              <>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <Label htmlFor="name">Full Name *</Label>
@@ -164,11 +154,10 @@ export const EnquiryForm = () => {
                 <p className="text-[11px] text-muted-foreground text-center">
                   By submitting, you agree to be contacted by the Zentroverse team.
                 </p>
-              </>
-            )}
           </motion.form>
         </div>
       </div>
     </section>
+    </>
   );
 };

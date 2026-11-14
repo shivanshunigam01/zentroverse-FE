@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { toast } from "@/hooks/use-toast";
 import { submitLead } from "@/integrations/supabase/client";
 import { trackLeadConversion } from "@/lib/leadConversion";
+import { EnquirySuccessDialog } from "@/components/forms/EnquirySuccessDialog";
 import {
   CHANNEL_SECTORS,
   INVESTMENT_RANGES,
@@ -38,6 +39,7 @@ const partnerSchema = z.object({
 
 export function ChannelExpansionBrandForm() {
   const [loading, setLoading] = useState(false);
+  const [successOpen, setSuccessOpen] = useState(false);
   const [form, setForm] = useState({
     company: "",
     sector: "",
@@ -81,11 +83,17 @@ export function ChannelExpansionBrandForm() {
       return;
     }
     trackLeadConversion({ form_type: "channel-expansion-brand", source: "channel-expansion-landing" });
-    toast({ title: "Thank you", description: "Our expansion team will contact you within 1–2 business days." });
+    setSuccessOpen(true);
     setForm({ company: "", sector: "", territories: "", requirements: "", name: "", phone: "", email: "" });
   };
 
   return (
+    <>
+      <EnquirySuccessDialog
+        open={successOpen}
+        onOpenChange={setSuccessOpen}
+        description="Our expansion team will contact you within 1–2 business days."
+      />
     <form onSubmit={onSubmit} className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-card">
       <h3 className="text-lg font-extrabold">Discuss Your Expansion Requirements</h3>
       <p className="text-sm text-muted-foreground">For manufacturers, OEMs and brands seeking channel partner recruitment.</p>
@@ -140,11 +148,13 @@ export function ChannelExpansionBrandForm() {
         {loading ? "Submitting…" : "Discuss Your Expansion Requirements"}
       </Button>
     </form>
+    </>
   );
 }
 
 export function ChannelExpansionPartnerForm() {
   const [loading, setLoading] = useState(false);
+  const [successOpen, setSuccessOpen] = useState(false);
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -190,7 +200,7 @@ export function ChannelExpansionPartnerForm() {
       return;
     }
     trackLeadConversion({ form_type: "channel-expansion-partner", source: "channel-expansion-landing" });
-    toast({ title: "Registered", description: "We will review your profile and reach out when opportunities match." });
+    setSuccessOpen(true);
     setForm({
       name: "",
       phone: "",
@@ -204,6 +214,13 @@ export function ChannelExpansionPartnerForm() {
   };
 
   return (
+    <>
+      <EnquirySuccessDialog
+        open={successOpen}
+        onOpenChange={setSuccessOpen}
+        title="Registration received!"
+        description="We will review your profile and reach out when opportunities match."
+      />
     <form onSubmit={onSubmit} className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-card">
       <h3 className="text-lg font-extrabold">Register as a Prospective Channel Partner</h3>
       <p className="text-sm text-muted-foreground">For dealers, distributors, franchisees and retailers exploring partnerships.</p>
@@ -265,5 +282,6 @@ export function ChannelExpansionPartnerForm() {
         {loading ? "Submitting…" : "Register as Prospective Channel Partner"}
       </Button>
     </form>
+    </>
   );
 }

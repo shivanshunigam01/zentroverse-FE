@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { z } from "zod";
 import { motion } from "framer-motion";
-import { ClipboardCheck, Loader2, Send } from "lucide-react";
+import { Loader2, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -13,6 +13,7 @@ import { trackEvent } from "@/lib/analytics";
 import { trackLeadConversion } from "@/lib/leadConversion";
 import { AUDIT_TYPES, BUSINESS_TYPES } from "@/data/homeContent";
 import { SectionHeader } from "./SectionHeader";
+import { EnquirySuccessDialog } from "@/components/forms/EnquirySuccessDialog";
 
 const schema = z.object({
   name: z.string().trim().min(2).max(120),
@@ -26,7 +27,7 @@ const schema = z.object({
 
 export const FreeAuditSection = () => {
   const [loading, setLoading] = useState(false);
-  const [done, setDone] = useState(false);
+  const [successOpen, setSuccessOpen] = useState(false);
   const [form, setForm] = useState({
     name: "", mobile: "", email: "", company: "", business_type: "", audit_type: "", message: "",
   });
@@ -58,11 +59,18 @@ export const FreeAuditSection = () => {
     }
     trackEvent("Audit Requested", { audit_type: parsed.data.audit_type });
     trackLeadConversion({ form_type: "audit", source: "website-audit" });
-    setDone(true);
+    setSuccessOpen(true);
     setForm({ name: "", mobile: "", email: "", company: "", business_type: "", audit_type: "", message: "" });
   };
 
   return (
+    <>
+      <EnquirySuccessDialog
+        open={successOpen}
+        onOpenChange={setSuccessOpen}
+        title="Audit request received!"
+        description="Our team will contact you within 24 hours with next steps."
+      />
     <section id="audit" className="py-16 md:py-24 bg-muted/30">
       <div className="container max-w-4xl">
         <SectionHeader
@@ -77,13 +85,6 @@ export const FreeAuditSection = () => {
           viewport={{ once: true }}
           className="rounded-2xl border border-border bg-card p-6 md:p-8 shadow-card"
         >
-          {done ? (
-            <div className="text-center py-8">
-              <ClipboardCheck className="h-12 w-12 text-primary mx-auto mb-4" />
-              <h3 className="text-xl font-extrabold mb-2">Audit Request Received!</h3>
-              <p className="text-muted-foreground">Our team will contact you within 24 hours with next steps.</p>
-            </div>
-          ) : (
             <form onSubmit={onSubmit} className="grid sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
                 <Label htmlFor="audit-name">Name *</Label>
@@ -130,9 +131,9 @@ export const FreeAuditSection = () => {
                 </Button>
               </div>
             </form>
-          )}
         </motion.div>
       </div>
     </section>
+    </>
   );
 };

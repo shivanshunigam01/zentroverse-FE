@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { toast } from "@/hooks/use-toast";
 import { submitLead } from "@/integrations/supabase/client";
 import { trackLeadConversion } from "@/lib/leadConversion";
+import { EnquirySuccessDialog } from "@/components/forms/EnquirySuccessDialog";
 
 const schema = z.object({
   name: z.string().trim().min(2),
@@ -24,7 +25,7 @@ type Props = {
 
 export const SolutionLeadForm = ({ productInterest, source = "solution-page", compact }: Props) => {
   const [loading, setLoading] = useState(false);
-  const [done, setDone] = useState(false);
+  const [successOpen, setSuccessOpen] = useState(false);
   const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
 
   const onSubmit = async (e: React.FormEvent) => {
@@ -54,19 +55,17 @@ export const SolutionLeadForm = ({ productInterest, source = "solution-page", co
       product: productInterest,
       source,
     });
-    setDone(true);
+    setSuccessOpen(true);
     setForm({ name: "", phone: "", email: "", message: "" });
   };
 
-  if (done) {
-    return (
-      <div className="rounded-xl bg-primary/10 border border-primary/20 p-6 text-center">
-        <p className="font-bold text-primary">Thank you! We'll contact you within 24 hours.</p>
-      </div>
-    );
-  }
-
   return (
+    <>
+      <EnquirySuccessDialog
+        open={successOpen}
+        onOpenChange={setSuccessOpen}
+        description="We've received your request. Our team will contact you within 24 hours."
+      />
     <form onSubmit={onSubmit} className={`grid gap-3 ${compact ? "sm:grid-cols-2" : ""}`}>
       <div className="space-y-1.5">
         <Label>Name *</Label>
@@ -93,5 +92,6 @@ export const SolutionLeadForm = ({ productInterest, source = "solution-page", co
         </Button>
       </div>
     </form>
+    </>
   );
 };

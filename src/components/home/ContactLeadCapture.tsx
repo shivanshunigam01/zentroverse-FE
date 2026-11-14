@@ -16,6 +16,7 @@ import { useSiteContact } from "@/hooks/useSiteContact";
 import { telHref, whatsAppHref } from "@/lib/siteContact";
 import { SectionHeader } from "./SectionHeader";
 import { EnquiryServicesField } from "@/components/forms/EnquiryServicesField";
+import { EnquirySuccessDialog } from "@/components/forms/EnquirySuccessDialog";
 import { formatEnquiryServices } from "@/data/enquiryServices";
 
 const schema = z.object({
@@ -36,7 +37,7 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
   const { company } = useCompanySection();
   const mapsUrl = getGoogleMapsPlaceUrl(company.googleBusinessUrl);
   const [loading, setLoading] = useState(false);
-  const [done, setDone] = useState(false);
+  const [successOpen, setSuccessOpen] = useState(false);
   const [services, setServices] = useState<string[]>([]);
   const [form, setForm] = useState({
     name: "", mobile: "", email: "", company: "", requirement: "",
@@ -89,12 +90,14 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
       return;
     }
     trackLeadConversion({ form_type: "contact", source: "website" });
-    setDone(true);
+    setSuccessOpen(true);
     setForm({ name: "", mobile: "", email: "", company: "", requirement: "" });
     setServices([]);
   };
 
   return (
+    <>
+      <EnquirySuccessDialog open={successOpen} onOpenChange={setSuccessOpen} />
     <section id="contact" className="py-16 md:py-24 lg:py-28 bg-gradient-mesh">
       <div className="container">
         <SectionHeader
@@ -149,21 +152,6 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
             viewport={{ once: true }}
             className="lg:col-span-3 rounded-2xl border border-border bg-card p-6 md:p-8 shadow-card space-y-4"
           >
-            {done ? (
-              <div className="text-center py-10">
-                <div className="h-14 w-14 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto mb-4">
-                  <CheckCircle2 className="h-7 w-7" />
-                </div>
-                <h3 className="text-xl font-extrabold mb-2">Thank you!</h3>
-                <p className="text-muted-foreground text-sm mb-4">
-                  We've received your enquiry. Our team will get back to you shortly.
-                </p>
-                <Button variant="outline" type="button" onClick={() => setDone(false)}>
-                  Submit another
-                </Button>
-              </div>
-            ) : (
-              <>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <Label htmlFor="name">Name *</Label>
@@ -197,8 +185,6 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
                   {loading ? <Loader2 className="animate-spin" /> : <Send />}
                   {loading ? "Submitting…" : "Submit Enquiry"}
                 </Button>
-              </>
-            )}
           </motion.form>
         </div>
 
@@ -209,5 +195,6 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
         )}
       </div>
     </section>
+    </>
   );
 };
