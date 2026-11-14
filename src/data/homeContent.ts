@@ -308,13 +308,12 @@ export const CONSULTING_SERVICES = [
 ];
 
 export const NETWORK_SERVICES = [
-  "Market Mapping",
-  "Territory Evaluation",
-  "Dealer Recruitment",
-  "Distributor Appointment",
-  "Franchise Development",
-  "Channel Audits",
-  "Network Performance Monitoring",
+  "Dealer & Sub-Dealer Scouting",
+  "Distributor Recruitment",
+  "Franchise Expansion",
+  "Retailer Network Development",
+  "Automotive Dealer Development",
+  "Market Mapping & Channel Audits",
 ];
 
 export const CASE_STUDIES = [

@@ -15,6 +15,8 @@ import { trackLeadConversion, trackCallClick, trackWhatsAppClick } from "@/lib/l
 import { useSiteContact } from "@/hooks/useSiteContact";
 import { telHref, whatsAppHref } from "@/lib/siteContact";
 import { SectionHeader } from "./SectionHeader";
+import { EnquiryServicesField } from "@/components/forms/EnquiryServicesField";
+import { formatEnquiryServices } from "@/data/enquiryServices";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Name is too short").max(120),
@@ -35,6 +37,7 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
   const mapsUrl = getGoogleMapsPlaceUrl(company.googleBusinessUrl);
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
+  const [services, setServices] = useState<string[]>([]);
   const [form, setForm] = useState({
     name: "", mobile: "", email: "", company: "", requirement: "",
   });
@@ -52,13 +55,23 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
       });
       return;
     }
+    if (services.length === 0) {
+      toast({
+        title: "Select a service",
+        description: "Pick at least one service (Web Development, CRM, Meta Ads, etc.).",
+        variant: "destructive",
+      });
+      return;
+    }
     setLoading(true);
+    const serviceLine = `Services: ${formatEnquiryServices(services)}`;
     const result = await submitLead({
       name: parsed.data.name,
       phone: parsed.data.mobile,
       email: parsed.data.email,
       company_name: parsed.data.company || null,
-      message: [parsed.data.company && `Company: ${parsed.data.company}`, parsed.data.requirement]
+      product_interest: formatEnquiryServices(services),
+      message: [serviceLine, parsed.data.company && `Company: ${parsed.data.company}`, parsed.data.requirement]
         .filter(Boolean)
         .join("\n\n") || null,
       form_type: "contact",
@@ -76,6 +89,7 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
     trackLeadConversion({ form_type: "contact", source: "website" });
     setDone(true);
     setForm({ name: "", mobile: "", email: "", company: "", requirement: "" });
+    setServices([]);
   };
 
   return (
@@ -166,6 +180,7 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
                   <Label htmlFor="company">Company</Label>
                   <Input id="company" value={form.company} onChange={(e) => update("company", e.target.value)} placeholder="Company name" />
                 </div>
+                <EnquiryServicesField selected={services} onChange={setServices} required />
                 <div className="space-y-1.5">
                   <Label htmlFor="requirement">Requirement</Label>
                   <Textarea

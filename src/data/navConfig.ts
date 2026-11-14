@@ -24,7 +24,7 @@ export const SOLUTION_GROUPS: readonly NavLinkGroup[] = [
     items: [
       { label: "All Services", href: "/services", desc: "Browse every Zentroverse service" },
       { label: "Business Consultancy", href: "/services/business-consultancy", desc: "Growth strategy & transformation" },
-      { label: "Network Expansion", href: "/services/network-expansion", desc: "Dealer & franchise development" },
+      { label: "Channel Expansion", href: "/services/network-expansion", desc: "Dealer & network development" },
       { label: "Pricing", href: "/pricing", desc: "Plans and packages" },
     ],
   },
@@ -50,7 +50,7 @@ export const SOLUTION_GROUPS: readonly NavLinkGroup[] = [
       { label: "WhatsApp API Solutions", href: "/whatsapp-api-solutions" },
       { label: "Lead Management Software", href: "/lead-management-software" },
       { label: "CRM / ERP Solutions", href: "/crm-erp-solutions" },
-      { label: "Dealer Network Expansion", href: "/dealer-network-expansion" },
+      { label: "Channel Expansion", href: "/services/network-expansion" },
       { label: "Business Growth Consultancy", href: "/business-consultancy" },
     ],
   },

@@ -43,7 +43,12 @@ const SERVICE_TONES: Record<string, { icon: string; wash: string }> = {
 };
 
 export default function ServicesIndex() {
-  const [featured, ...supporting] = SERVICE_GEO_PAGES;
+  const orderedServices = [...SERVICE_GEO_PAGES].sort((a, b) => {
+    if (a.slug === "network-expansion") return -1;
+    if (b.slug === "network-expansion") return 1;
+    return 0;
+  });
+  const [featured, ...supporting] = orderedServices;
   const FeaturedIcon = SERVICE_ICONS[featured.slug] ?? Megaphone;
   const featuredTone = SERVICE_TONES[featured.slug];
   const hubSeo = resolvePageSeo("/services", {

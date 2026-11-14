@@ -110,11 +110,12 @@ const AppRoutes = () => {
         <Route path="/products/:slug" element={<ProductDetail />} />
         <Route path="/services" element={<ServicesIndex />} />
         <Route path="/services/:slug" element={<ServicePage />} />
+        <Route path="/dealer-network-expansion" element={<Navigate to="/services/network-expansion" replace />} />
         <Route path="/locations" element={<LocationsIndex />} />
         <Route path="/locations/:slug" element={<LocationPage />} />
         <Route path="/blogs" element={<BlogIndex />} />
         <Route path="/blogs/:slug" element={<BlogPostPage />} />
-        {SEO_LANDING_PAGES.map((p) => (
+        {SEO_LANDING_PAGES.filter((p) => p.slug !== "dealer-network-expansion").map((p) => (
           <Route key={p.slug} path={`/${p.slug}`} element={<SeoLandingTemplate page={p} />} />
         ))}
         <Route path="/growth-hub" element={<GrowthHubIndex />} />

@@ -265,25 +265,64 @@ SERVICE_GEO_PAGES.push(
   {
     slug: "network-expansion",
     type: "service",
-    title: "Dealer & Network Expansion",
-    metaTitle: "Dealer Network Expansion & Franchise Development | Zentroverse",
-    metaDescription: "Dealer recruitment, distributor appointment, franchise development, market mapping and channel audits — Network Expansion Consultant for Automotive and EV sectors in India.",
-    h1: "Dealer & Network Expansion",
-    tagline: "Channel Development Consultancy",
-    whatIsIt: "Zentroverse Network Expansion services cover market mapping, territory evaluation, dealer recruitment, distributor appointment, franchise development, channel audits and network performance monitoring — especially for automotive and EV sectors.",
-    whyRequired: "Scaling through dealers and distributors requires structured territory planning, recruitment and performance monitoring — not ad-hoc appointments. Zentroverse combines consulting with technology for network growth.",
-    benefits: ["Market mapping and territory planning", "Dealer and distributor recruitment", "Franchise development", "Channel audits", "Network performance monitoring", "Automotive and EV sector expertise"],
-    industries: ["Automotive", "Construction Equipment", "EV", "Retail", "Manufacturing"],
-    useCases: ["36-dealer target programs", "EV dealership network launch", "Regional distributor appointment", "Channel partner audits"],
+    title: "Channel Expansion & Dealer Network Development",
+    metaTitle: "Channel Expansion & Dealer Network Development | Zentroverse Global",
+    metaDescription:
+      "Dealer & sub-dealer scouting, distributor recruitment, franchise expansion and retailer network development for manufacturers, OEMs and brands across India.",
+    h1: "Channel Expansion & Dealer Network Development",
+    tagline: "Dealer, distributor & franchise channel growth",
+    whatIsIt:
+      "Zentroverse Channel Expansion covers dealer & sub-dealer scouting, distributor recruitment, franchise expansion, retailer network development and automotive dealer programmes — with structured market mapping and onboarding.",
+    whyRequired:
+      "Manufacturers and brands need qualified channel partners, not random appointments. We combine territory intelligence, scouting, engagement and performance monitoring for scalable network growth.",
+    benefits: [
+      "Dealer & sub-dealer scouting",
+      "Distributor recruitment",
+      "Franchise expansion",
+      "Retailer network development",
+      "Automotive dealer development",
+      "Market mapping & channel audits",
+    ],
+    industries: ["Automotive", "EV", "FMCG", "Retail", "Manufacturing", "Education"],
+    useCases: [
+      "OEM dealer rollout",
+      "Distributor appointment by territory",
+      "Franchisee pipeline programmes",
+      "EV dealership network launch",
+    ],
     faqs: [
-      { question: "What is dealer network expansion?", answer: "It includes market mapping, dealer recruitment, territory evaluation, franchise development and ongoing channel performance monitoring." },
-      { question: "Do you work with EV brands?", answer: "Yes. Zentroverse supports network expansion for automotive and EV sectors across India." },
-      { question: "Pricing?", answer: "Project-based fees tied to territories, recruitment targets and audit scope." },
+      {
+        question: "Who is channel expansion for?",
+        answer: "Manufacturers, OEMs and brands seeking dealer, distributor, franchisee or retail partner recruitment and network development across India.",
+      },
+      {
+        question: "Can prospective partners apply?",
+        answer: "Yes. Use Register as a Prospective Channel Partner on the Channel Expansion page to share location, category interest and investment range.",
+      },
+      {
+        question: "How is pricing structured?",
+        answer: "Project-based fees aligned to territories, recruitment targets, deliverables and audit cadence.",
+      },
     ],
     pricingModel: "Project fees based on territories, recruitment targets and audit frequency.",
-    successStory: { quote: "They helped us onboard 36 dealers in target territories with structured market mapping and recruitment.", author: "Network Head", company: "Automotive OEM" },
-    keywords: ["Dealer Network Expansion", "Dealer Recruitment", "Franchise Development Consultancy", "Network Expansion Consultant", "Channel Development Consultancy"],
-    relatedLinks: [{ label: "Business Consultancy", href: "/services/business-consultancy" }],
+    successStory: {
+      quote: "Structured territory mapping and partner scouting accelerated our dealer onboarding plan.",
+      author: "Network Head",
+      company: "Automotive brand (verified case study on request)",
+    },
+    keywords: [
+      "Channel Expansion",
+      "Dealer Network Development",
+      "Dealer Recruitment",
+      "Distributor Recruitment",
+      "Franchise Expansion",
+      "Network Expansion Consultant",
+    ],
+    relatedLinks: [
+      { label: "Business Consultancy", href: "/services/business-consultancy" },
+      { label: "Digital Marketing", href: "/services/digital-marketing" },
+      { label: "Automotive industry", href: "/industries#automotive" },
+    ],
   },
 );
 

@@ -35,7 +35,7 @@ export const RESOURCE_GUIDES: ResourceGuide[] = [
       "90-day onboarding checklist",
     ],
     image: UNSPLASH.logistics,
-    href: "/dealer-network-expansion",
+    href: "/services/network-expansion",
   },
   {
     id: "whatsapp-automation",
