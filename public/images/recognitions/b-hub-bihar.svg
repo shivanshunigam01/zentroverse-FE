@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" role="img" aria-label="B-Hub Bihar">
-  <rect width="320" height="120" fill="#fff"/>
-  <rect x="24" y="28" width="64" height="64" rx="14" fill="#1e4d8c"/>
-  <text x="56" y="72" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="34" font-weight="800" fill="#fff">B</text>
-  <text x="108" y="62" font-family="Segoe UI, system-ui, sans-serif" font-size="38" font-weight="800" fill="#1e4d8c">B-HUB</text>
-  <text x="108" y="88" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="600" fill="#555">Bihar Startup Ecosystem</text>
-</svg>
