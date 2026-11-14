@@ -55,22 +55,24 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
       });
       return;
     }
-    if (services.length === 0) {
+    const hasServices = services.length > 0;
+    const hasRequirement = Boolean(parsed.data.requirement?.trim());
+    if (!hasServices && !hasRequirement) {
       toast({
-        title: "Select a service",
-        description: "Pick at least one service (Web Development, CRM, Meta Ads, etc.).",
+        title: "Tell us what you need",
+        description: "Select at least one service or describe your requirement below.",
         variant: "destructive",
       });
       return;
     }
     setLoading(true);
-    const serviceLine = `Services: ${formatEnquiryServices(services)}`;
+    const serviceLine = hasServices ? `Services: ${formatEnquiryServices(services)}` : null;
     const result = await submitLead({
       name: parsed.data.name,
       phone: parsed.data.mobile,
       email: parsed.data.email,
       company_name: parsed.data.company || null,
-      product_interest: formatEnquiryServices(services),
+      product_interest: hasServices ? formatEnquiryServices(services) : null,
       message: [serviceLine, parsed.data.company && `Company: ${parsed.data.company}`, parsed.data.requirement]
         .filter(Boolean)
         .join("\n\n") || null,
