@@ -25,7 +25,7 @@ export function EnquiryServicesField({ selected, onChange, required, className }
         Service{selected.length > 1 ? "s" : ""} of interest
         {required ? <span className="text-destructive"> *</span> : null}
       </Label>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 rounded-xl border border-border bg-muted/20 p-3 max-h-52 overflow-y-auto">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 rounded-xl border border-input bg-background shadow-sm p-3 max-h-52 overflow-y-auto">
         {ENQUIRY_SERVICES.map((service) => {
           const id = `svc-${service.replace(/\s+/g, "-").toLowerCase()}`;
           const checked = selected.includes(service);
