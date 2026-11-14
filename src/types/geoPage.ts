@@ -36,6 +36,7 @@ export type BlogPost = {
   datePublished: string;
   metaDescription: string;
   excerpt: string;
+  coverImage?: string;
   body: string[];
   keywords: string[];
   faqs: GeoFaq[];

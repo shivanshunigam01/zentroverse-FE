@@ -1,7 +1,34 @@
 import type { WorkItem } from "@/lib/cms/types";
+import { workImageForCategory } from "@/data/unsplashImages";
+
+/** Works removed from public portfolio (may still exist in CMS until admin deletes). */
+const HIDDEN_WORK_IDS = new Set([
+  "work-travelodeal",
+  "work-zentroverse",
+  "work-dummy-test",
+]);
+
+function isHiddenPortfolioWork(w: WorkItem): boolean {
+  if (HIDDEN_WORK_IDS.has(w.id)) return true;
+  if (/travelodeal/i.test(w.title)) return true;
+  const url = w.url?.trim().toLowerCase() ?? "";
+  if (
+    url.includes("zentroverse.com") &&
+    !url.includes("zentrosure") &&
+    !url.includes("automation.zentroverse")
+  ) {
+    return true;
+  }
+  if (/^zentroverse(\s|$|demo)/i.test(w.title.trim())) return true;
+  return false;
+}
+
+export function filterPublicWorks(works: WorkItem[]): WorkItem[] {
+  return works.filter((w) => !isHiddenPortfolioWork(w));
+}
 
 /** Full portfolio seed — your-portfolio-space-dbc11b0a /projects */
-export const DEFAULT_WORKS: WorkItem[] = [
+const DEFAULT_WORKS_RAW: WorkItem[] = [
   {
     id: "work-punya",
     title: "Punya Autowheels Platform",
@@ -18,6 +45,22 @@ export const DEFAULT_WORKS: WorkItem[] = [
       "Scalable backend APIs for handling user requests",
     ],
     imageUrl: "",
+  },
+  {
+    id: "work-hybajaj",
+    title: "HY Bajaj — Muzaffarpur",
+    category: "Automobile",
+    url: "https://www.hybajaj.com/",
+    tech: ["React.js", "Next.js", "Node.js", "SEO"],
+    description:
+      "Premium Bajaj motorcycle dealership website for Muzaffarpur — model line-up, Chetak EV, finance and test-ride flows with a conversion-focused rider experience and dealer branding.",
+    features: [
+      "Motorcycle & EV catalog with filtered model browsing",
+      "Test ride and call-to-action booking flows",
+      "Branch, finance and multi-category navigation",
+      "Performance-oriented responsive UI for mobile shoppers",
+    ],
+    imageUrl: "/images/works/hybajaj-hero.jpg",
   },
   {
     id: "work-vikramshila",
@@ -81,7 +124,7 @@ export const DEFAULT_WORKS: WorkItem[] = [
       "SEO optimization for local visibility",
       "Contact and consultation integration",
     ],
-    imageUrl: "",
+    imageUrl: "/images/works/nanak-accountants-hero.png",
   },
   {
     id: "work-amarjyoti",
@@ -129,7 +172,7 @@ export const DEFAULT_WORKS: WorkItem[] = [
       "Mobile-optimized UI",
       "Conversion-focused layout",
     ],
-    imageUrl: "",
+    imageUrl: "/images/works/luxury-bus-rental-hero.jpg",
   },
   {
     id: "work-derxo",
@@ -196,20 +239,36 @@ export const DEFAULT_WORKS: WorkItem[] = [
     imageUrl: "",
   },
   {
-    id: "work-zentroverse",
-    title: "Zentroverse",
-    category: "Enterprise",
-    url: "https://www.zentroverse.com",
-    tech: ["React.js", "Node.js", "AWS", "DevOps"],
+    id: "work-twinklingz",
+    title: "Twinklingz by Priya Kaur",
+    category: "Retail",
+    url: "https://www.twinklingz.com/",
+    tech: ["React.js", "Next.js", "E-commerce", "SEO"],
     description:
-      "Built a large-scale enterprise platform with multiple modules and role-based access systems. Designed for handling complex workflows, API integrations, and scalable infrastructure deployment.",
+      "Luxury jewellery e-commerce for Twinklingz — collections for necklaces, earrings, bracelets and festive campaigns with a premium brand experience and secure checkout.",
     features: [
-      "Multi-module enterprise architecture",
-      "Role-based access control",
-      "Scalable backend system",
-      "API integrations and automation",
+      "Category-led catalogue and bestseller merchandising",
+      "Festive sale and promotional banners",
+      "Wishlist and cart-ready shopping UX",
+      "Editorial hero storytelling for the brand",
     ],
-    imageUrl: "",
+    imageUrl: "/images/works/twinklingz-hero.png",
+  },
+  {
+    id: "work-svr-laticare",
+    title: "SVR Hospital & Group",
+    category: "Healthcare",
+    url: "https://www.laticaresvrindia.com/",
+    tech: ["React.js", "Next.js", "Node.js", "SEO"],
+    description:
+      "Multi-initiative healthcare and group website for SVR Hospital, tile adhesive and SVR Trust — appointment booking, service discovery and a credible brand presence across care, innovation and community impact.",
+    features: [
+      "Hospital services, trust and product lines in one experience",
+      "Appointment and emergency contact flows",
+      "Hero storytelling and initiative navigation",
+      "Mobile-responsive healthcare UI",
+    ],
+    imageUrl: "/images/works/svr-hospital-hero.png",
   },
   {
     id: "work-neuro-vihar",
@@ -227,20 +286,60 @@ export const DEFAULT_WORKS: WorkItem[] = [
     ],
     imageUrl: "",
   },
-  {
-    id: "work-dummy-test",
-    title: "Zentroverse Demo Portal (Test)",
-    category: "SaaS",
-    url: "https://www.zentroverse.com",
-    tech: ["React.js", "Node.js", "MongoDB", "Vite"],
-    description:
-      "Dummy test project to verify Our Work CMS — admin CRUD, /works page, and GET /api/cms/sections/works integration end-to-end.",
-    features: [
-      "CMS-driven project cards",
-      "Live screenshot preview fallback",
-      "Admin reorder and publish",
-      "Public /works grid layout",
-    ],
-    imageUrl: "",
-  },
 ];
+
+export const DEFAULT_WORKS: WorkItem[] = DEFAULT_WORKS_RAW.map((w) => ({
+  ...w,
+  imageUrl: w.imageUrl?.trim() || workImageForCategory(w.category),
+}));
+
+const DEFAULT_BY_ID = new Map(DEFAULT_WORKS.map((w) => [w.id, w]));
+
+function normalizeWorkUrl(url: string | undefined): string {
+  const raw = url?.trim().toLowerCase() ?? "";
+  if (!raw) return "";
+  try {
+    const parsed = new URL(raw.startsWith("http") ? raw : `https://${raw}`);
+    return `${parsed.hostname}${parsed.pathname}`.replace(/\/$/, "");
+  } catch {
+    return raw.replace(/\/$/, "");
+  }
+}
+
+function findDefaultWork(work: WorkItem): WorkItem | undefined {
+  const byId = DEFAULT_BY_ID.get(work.id);
+  if (byId) return byId;
+  const target = normalizeWorkUrl(work.url);
+  if (!target) return undefined;
+  return DEFAULT_WORKS.find((w) => normalizeWorkUrl(w.url) === target);
+}
+
+/** Best image for a portfolio card (local hero → CMS → default → category Unsplash). */
+export function resolveWorkDisplayImage(work: WorkItem): string {
+  const def = findDefaultWork(work);
+  const defaultImage = def?.imageUrl?.trim() ?? "";
+  const cmsImage = work.imageUrl?.trim() ?? "";
+
+  if (defaultImage.startsWith("/")) return defaultImage;
+  if (cmsImage) return cmsImage;
+  if (defaultImage) return defaultImage;
+  return workImageForCategory(work.category);
+}
+
+function withResolvedImages(works: WorkItem[]): WorkItem[] {
+  return works.map((w) => ({ ...w, imageUrl: resolveWorkDisplayImage(w) }));
+}
+
+/** API/CMS list with local defaults for portfolio entries not yet synced server-side. */
+export function resolvePublicWorks(works: WorkItem[]): WorkItem[] {
+  const base = filterPublicWorks(works.length > 0 ? works : DEFAULT_WORKS);
+  let list = withResolvedImages(base);
+  const pinnedIds = ["work-hybajaj", "work-nanak", "work-svr-laticare", "work-twinklingz"] as const;
+  for (const id of [...pinnedIds].reverse()) {
+    const item = DEFAULT_WORKS.find((w) => w.id === id);
+    if (item && !list.some((w) => w.id === id)) {
+      list = [{ ...item, imageUrl: resolveWorkDisplayImage(item) }, ...list];
+    }
+  }
+  return list;
+}

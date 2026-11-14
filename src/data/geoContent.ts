@@ -348,7 +348,7 @@ export const LOCATION_GEO_PAGES: GeoPageContent[] = [
     useCases: ["On-site dealership consulting in Patna", "Local MSME digital transformation", "Training and dealer meets in Bihar"],
     faqs: [
       { question: "What is Zentroverse Patna address?", answer: "2nd Floor, Bihar State Financial Corporation, Fraser Rd, Old Jakkanpur, Indira Nagar, Patna, Bihar 800001, India." },
-      { question: "Can I visit for a consultation?", answer: "Yes. Book a consultation via our website or call +91 99730 45587 — Mon–Sat, 10am–7pm IST." },
+      { question: "Can I visit for a consultation?", answer: "Yes. Book a consultation via our website or call +91-9771495587 — Mon–Sat, 10am–7pm IST." },
     ],
     pricingModel: "Contact digital@zentroverse.com or book online.",
     successStory: { quote: "We visited their Patna office and left with a clear 90-day growth plan.", author: "Startup Founder", company: "Patna" },

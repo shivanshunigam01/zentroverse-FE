@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Linkedin, Instagram, Twitter, Facebook, Youtube, MapPin } from "lucide-react";
+import { Linkedin, Instagram, Twitter, Facebook, Youtube, MapPin, Phone, Mail } from "lucide-react";
 import { getGoogleMapsPlaceUrl } from "@/lib/googleBusiness";
 import logo from "@/assets/zentroverse-logo.jpg";
 import { useCompanySection } from "@/hooks/useCmsSections";
@@ -38,7 +38,8 @@ export const Footer = () => {
               <div className="font-semibold text-secondary-foreground mb-1">{company.legalName}</div>
               {company.address}
             </div>
-            <div className="flex gap-2 mt-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-secondary-foreground mt-5 mb-2">Follow us</p>
+            <div className="flex flex-wrap gap-2">
               {company.social.filter((s) => s.url).map((s) => {
                 const Icon = socialIcons[s.platform];
                 return (
@@ -83,6 +84,24 @@ export const Footer = () => {
             <div className="font-semibold mb-4 text-sm uppercase tracking-wider">Get in touch</div>
             <ul className="space-y-2.5 text-sm text-secondary-foreground/70">
               {company.gstin && <li>GSTIN: {company.gstin}</li>}
+              <li>
+                <a
+                  href={telHref(contact)}
+                  className="inline-flex items-center gap-2 hover:text-primary transition-colors"
+                >
+                  <Phone className="h-3.5 w-3.5 shrink-0" />
+                  {company.phone}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${company.email}`}
+                  className="inline-flex items-center gap-2 hover:text-primary transition-colors"
+                >
+                  <Mail className="h-3.5 w-3.5 shrink-0" />
+                  {company.email}
+                </a>
+              </li>
               <li>
                 <a href={whatsAppHref(contact)} target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">
                   WhatsApp

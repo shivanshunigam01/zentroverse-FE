@@ -1,5 +1,14 @@
+import {
+  SITE_EMAIL,
+  SITE_PHONE_E164,
+  siteSchemaSameAs,
+} from "@/config/site";
 import { FAQ_ITEMS, META, SITE_URL, PRODUCT_SEO } from "@/data/seoContent";
-import { getGoogleBusinessProfileUrl, getGoogleMapsPlaceUrl } from "@/lib/googleBusiness";
+import {
+  GOOGLE_MAPS_GEO,
+  getGoogleBusinessProfileUrl,
+  getGoogleMapsPlaceUrl,
+} from "@/lib/googleBusiness";
 import { SOLUTION_BRANDS, TESTIMONIALS } from "@/data/homeContent";
 import { BLOG_POSTS } from "@/data/blogPosts";
 
@@ -7,8 +16,8 @@ const ORG = {
   name: "Zentroverse Global Private Limited",
   legalName: "Zentroverse Global Pvt. Ltd.",
   url: SITE_URL,
-  email: "digital@zentroverse.com",
-  phone: "+919973045587",
+  email: SITE_EMAIL,
+  phone: SITE_PHONE_E164,
   gstin: "10AACCZ7470L1Z3",
   logo: `${SITE_URL}/favicon.jpg`,
   foundingDate: "2025-09-12",
@@ -24,12 +33,10 @@ const ORG = {
 export function buildHomepageSchemas() {
   const googleBusinessUrl = getGoogleBusinessProfileUrl();
   const googleMapsUrl = getGoogleMapsPlaceUrl();
-  const sameAs = [
-    "https://www.linkedin.com/company/zentroverse",
-    "https://www.instagram.com/zentroverse",
+  const sameAs = siteSchemaSameAs([
     "https://www.youtube.com/@zentroverse",
     ...(googleBusinessUrl ? [googleBusinessUrl] : []),
-  ];
+  ]);
 
   const organization = {
     "@context": "https://schema.org",
@@ -72,8 +79,8 @@ export function buildHomepageSchemas() {
     address: { "@type": "PostalAddress", ...ORG.address },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 25.5941,
-      longitude: 85.1376,
+      latitude: GOOGLE_MAPS_GEO.latitude,
+      longitude: GOOGLE_MAPS_GEO.longitude,
     },
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",

@@ -19,6 +19,8 @@ import {
 } from "@/data/aboutContent";
 import { TIER_LABELS, type SolutionTier } from "@/data/homeContent";
 import { IndustriesWeServe } from "@/components/home/IndustriesWeServe";
+import { UNSPLASH } from "@/data/unsplashImages";
+import { MotionHeroIntro, PageHeroMedia } from "@/components/marketing/PageHeroMedia";
 
 const TIER_ORDER: SolutionTier[] = [1, 2, 3];
 
@@ -32,15 +34,15 @@ const AboutPage = () => (
     <main className="min-h-screen bg-background">
       <Navbar />
 
-      <section className="pt-24 pb-12 md:pt-28 md:pb-16 hero-bg">
-        <div className="container max-w-4xl">
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
+      <PageHeroMedia image={UNSPLASH.patnaStreet} imageAlt="Patna streetscape and local business life">
+        <MotionHeroIntro>
+          <motion.div>
             <p className="text-xs font-bold uppercase tracking-widest text-primary mb-3">About Zentroverse</p>
             <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-4">{ABOUT_HERO.title}</h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">{ABOUT_HERO.subtitle}</p>
+            <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">{ABOUT_HERO.subtitle}</p>
           </motion.div>
-        </div>
-      </section>
+        </MotionHeroIntro>
+      </PageHeroMedia>
 
       <section className="py-16 md:py-20">
         <div className="container max-w-4xl">

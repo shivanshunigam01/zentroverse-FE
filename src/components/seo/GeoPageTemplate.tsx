@@ -13,7 +13,10 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { SolutionLeadForm } from "@/components/forms/SolutionLeadForm";
 import { geoPageSchemas } from "@/lib/schemaBuilders";
 import { resolvePageSeo } from "@/data/pageSeo";
+import { LOCATION_UNSPLASH, PRODUCT_UNSPLASH, SERVICE_UNSPLASH, UNSPLASH } from "@/data/unsplashImages";
 import type { GeoPageContent } from "@/types/geoPage";
+import { cn } from "@/lib/utils";
+import { BajajEngagementCallout } from "@/components/services/BajajEngagementCallout";
 
 type Props = {
   page: GeoPageContent;
@@ -30,6 +33,14 @@ export const GeoPageTemplate = ({ page, breadcrumbs, basePath }: Props) => {
   });
   const displayPage = { ...page, h1: seo.h1 ?? page.h1 };
   const schemas = geoPageSchemas(displayPage, breadcrumbs);
+  const heroImage =
+    basePath === "locations"
+      ? LOCATION_UNSPLASH[page.slug]
+      : basePath === "products"
+        ? PRODUCT_UNSPLASH[page.slug]
+        : basePath === "services"
+          ? SERVICE_UNSPLASH[page.slug]
+          : UNSPLASH.consulting;
 
   return (
     <>
@@ -45,8 +56,33 @@ export const GeoPageTemplate = ({ page, breadcrumbs, basePath }: Props) => {
         <Navbar />
 
         {/* Hero */}
-        <section className="pt-24 pb-12 md:pt-28 md:pb-16 hero-bg">
-          <div className="container max-w-4xl">
+        <section className="pt-24 pb-12 md:pt-28 md:pb-16 hero-bg relative overflow-hidden isolate">
+          {heroImage ? (
+            <>
+              <img
+                src={heroImage}
+                alt=""
+                className="hero-media-photo absolute inset-0 h-full w-full object-cover"
+                loading="eager"
+                aria-hidden
+              />
+              <div className="absolute inset-0 bg-background/55" aria-hidden />
+              <div
+                className="absolute inset-0 bg-gradient-to-br from-background/98 via-background/92 to-background/78"
+                aria-hidden
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-background/88"
+                aria-hidden
+              />
+            </>
+          ) : null}
+          <div className="container max-w-4xl relative px-4 sm:px-6">
+            <div
+              className={cn(
+                heroImage && "hero-media-panel rounded-2xl border border-border/60 bg-background/95 backdrop-blur-md shadow-soft px-6 py-8 md:px-9 md:py-10",
+              )}
+            >
             <nav className="text-xs text-muted-foreground mb-6 flex flex-wrap gap-1">
               {breadcrumbs.map((b, i) => (
                 <span key={b.path} className="flex items-center gap-1">
@@ -72,8 +108,11 @@ export const GeoPageTemplate = ({ page, breadcrumbs, basePath }: Props) => {
                 </Button>
               </div>
             </motion.div>
+            </div>
           </div>
         </section>
+
+        {basePath === "services" && page.slug === "network-expansion" ? <BajajEngagementCallout /> : null}
 
         {/* What is this solution? — covered in hero via whatIsIt */}
 

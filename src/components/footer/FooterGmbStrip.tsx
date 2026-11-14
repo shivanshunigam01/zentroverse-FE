@@ -48,7 +48,9 @@ export const FooterGmbStrip = () => {
             </li>
           </ul>
           {socialWithUrl.length > 0 && (
-            <div className="flex flex-wrap gap-2 mt-5">
+            <>
+              <p className="text-xs font-semibold uppercase tracking-wider text-secondary-foreground mt-5 mb-2">Follow us</p>
+              <div className="flex flex-wrap gap-2">
               {socialWithUrl.map((s) => {
                 const Icon = socialIcons[s.platform];
                 return (
@@ -64,7 +66,8 @@ export const FooterGmbStrip = () => {
                   </a>
                 );
               })}
-            </div>
+              </div>
+            </>
           )}
         </div>
 

@@ -75,16 +75,20 @@ export const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [dropdown, setDropdown] = useState<NavDropdown | null>(null);
   const [mobileExpand, setMobileExpand] = useState<string | null>(null);
-  const closeTimer = useRef<number | null>(null);
+  const navShellRef = useRef<HTMLElement>(null);
 
-  const openDropdown = (kind: NavDropdown) => {
-    if (closeTimer.current) window.clearTimeout(closeTimer.current);
-    setDropdown(kind);
-  };
+  const openDropdown = (kind: NavDropdown) => setDropdown(kind);
 
-  const scheduleClose = () => {
-    if (closeTimer.current) window.clearTimeout(closeTimer.current);
-    closeTimer.current = window.setTimeout(() => setDropdown(null), 140);
+  const closeDropdown = () => setDropdown(null);
+
+  const isDesktopNav = () =>
+    typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches;
+
+  const handleNavPointerLeave = (e: React.PointerEvent<HTMLElement>) => {
+    if (!isDesktopNav()) return;
+    const next = e.relatedTarget as Node | null;
+    if (next && e.currentTarget.contains(next)) return;
+    closeDropdown();
   };
 
   useEffect(() => {
@@ -101,10 +105,27 @@ export const Navbar = () => {
   }, [location.pathname, location.hash]);
 
   useEffect(() => {
-    return () => {
-      if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    const onPointerDown = (e: PointerEvent) => {
+      if (!dropdown || !isDesktopNav()) return;
+      const root = navShellRef.current;
+      if (root?.contains(e.target as Node)) return;
+      closeDropdown();
     };
-  }, []);
+
+    const onScrollClose = (e: Event) => {
+      if (!dropdown || !isDesktopNav()) return;
+      const root = navShellRef.current;
+      if (root?.contains(e.target as Node)) return;
+      closeDropdown();
+    };
+
+    document.addEventListener("pointerdown", onPointerDown, true);
+    window.addEventListener("scroll", onScrollClose, { passive: true, capture: true });
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown, true);
+      window.removeEventListener("scroll", onScrollClose, true);
+    };
+  }, [dropdown]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -131,12 +152,9 @@ export const Navbar = () => {
     const menu = DROPDOWN_MENUS[kind];
 
     return (
-      <div
-        className="absolute inset-x-0 top-full z-50 hidden lg:block"
-        onMouseEnter={() => openDropdown(kind)}
-        onMouseLeave={scheduleClose}
-      >
-        <div className="flex justify-center px-4 pt-2">
+      <div className="absolute inset-x-0 top-full z-50 hidden lg:block pointer-events-none">
+        {/* Bridge gap between nav triggers and panel so pointer never "falls through" */}
+        <div className="flex justify-center px-4 pt-2 pointer-events-auto">
           <motion.div
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
@@ -155,7 +173,11 @@ export const Navbar = () => {
                   </div>
                   <div className="space-y-0.5">
                     {group.items.map((item) => (
-                      <DropdownLink key={`${item.href}-${item.label}`} item={item} />
+                      <DropdownLink
+                        key={`${item.href}-${item.label}`}
+                        item={item}
+                        onClick={() => closeDropdown()}
+                      />
                     ))}
                   </div>
                 </div>
@@ -178,7 +200,11 @@ export const Navbar = () => {
           : "bg-transparent border-b border-transparent",
       )}
     >
-      <nav className="relative">
+      <nav
+        ref={navShellRef}
+        className="relative"
+        onPointerLeave={handleNavPointerLeave}
+      >
         <div className="container grid grid-cols-[auto_1fr_auto] h-[4.25rem] md:h-[4.75rem] items-center gap-3 md:gap-5">
         <Link
           to="/"
@@ -212,10 +238,13 @@ export const Navbar = () => {
                 <div
                   key={item.label}
                   className="relative"
-                  onMouseEnter={() => openDropdown(kind)}
-                  onMouseLeave={scheduleClose}
+                  onPointerEnter={() => openDropdown(kind)}
                 >
-                  <NavAnchor href={item.href} className={linkClass}>
+                  <NavAnchor
+                    href={item.href}
+                    className={linkClass}
+                    onClick={() => closeDropdown()}
+                  >
                     {item.label}
                     <ChevronDown
                       className={cn(

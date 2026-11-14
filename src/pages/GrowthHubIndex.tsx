@@ -9,6 +9,8 @@ import { SeoHead } from "@/components/seo/SeoHead";
 import {
   DOWNLOADABLE_RESOURCES, GROWTH_HUB_CATEGORIES, GROWTH_TOOLS, INDUSTRY_KNOWLEDGE,
 } from "@/data/growthHubContent";
+import { UNSPLASH } from "@/data/unsplashImages";
+import { MotionHeroIntro, PageHeroMedia } from "@/components/marketing/PageHeroMedia";
 
 const GrowthHubIndex = () => {
   const featured = GROWTH_TOOLS.filter((t) => t.featured);
@@ -23,13 +25,18 @@ const GrowthHubIndex = () => {
       />
       <main className="min-h-screen bg-background">
         <Navbar />
-        <section className="pt-24 pb-12 md:pt-28 hero-bg">
-          <div className="container max-w-4xl text-center">
-            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
+        <PageHeroMedia image={UNSPLASH.teamWorkshop} imageAlt="Team workshop on business growth">
+          <MotionHeroIntro>
+            <div className="text-center max-w-3xl mx-auto">
               <span className="text-xs font-bold uppercase tracking-widest text-primary">Business Growth Intelligence</span>
               <h1 className="text-3xl md:text-5xl font-extrabold mt-3 mb-4">Growth Hub</h1>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
-                Evaluate, benchmark and improve your business with data-driven assessments, calculators, audits and AI-powered recommendations.
+              <p className="text-lg text-muted-foreground mb-4">
+                Evaluate, benchmark and improve your business with data-driven assessments, calculators, audits and
+                AI-powered recommendations — built for Indian MSMEs, dealerships and growing brands.
+              </p>
+              <p className="text-sm text-muted-foreground mb-8 max-w-xl mx-auto">
+                Use these tools before a consultation to spot gaps in CRM readiness, marketing ROI, dealer network
+                potential or digital maturity.
               </p>
               <div className="flex flex-wrap gap-3 justify-center">
                 <Button variant="hero" size="lg" asChild>
@@ -39,9 +46,9 @@ const GrowthHubIndex = () => {
                   <Link to="/growth-hub/ask-ai"><Bot className="h-4 w-4" /> Ask Zentro AI</Link>
                 </Button>
               </div>
-            </motion.div>
-          </div>
-        </section>
+            </div>
+          </MotionHeroIntro>
+        </PageHeroMedia>
 
         {featured.map((t) => {
           const Icon = t.icon;

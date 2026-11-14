@@ -57,6 +57,16 @@ export default function BlogPostPage() {
             {" / "}
             <span className="text-foreground">{post.category}</span>
           </nav>
+          {post.coverImage ? (
+            <div className="rounded-2xl overflow-hidden mb-8 aspect-[21/9] border border-border shadow-card">
+              <img
+                src={post.coverImage}
+                alt=""
+                className="h-full w-full object-cover"
+                loading="eager"
+              />
+            </div>
+          ) : null}
           <div className="text-xs font-bold uppercase tracking-widest text-primary mb-3">{post.category}</div>
           <h1 className="text-3xl md:text-4xl font-extrabold leading-tight mb-4">{post.title}</h1>
           <time className="text-sm text-muted-foreground block mb-8" dateTime={post.datePublished}>

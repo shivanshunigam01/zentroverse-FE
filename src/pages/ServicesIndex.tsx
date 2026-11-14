@@ -21,6 +21,8 @@ import { BRAND_TAGLINE } from "@/data/seoContent";
 import { resolvePageSeo } from "@/data/pageSeo";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { UNSPLASH } from "@/data/unsplashImages";
+import { MotionHeroIntro, PageHeroMedia } from "@/components/marketing/PageHeroMedia";
 
 const SERVICE_ICONS: Record<string, LucideIcon> = {
   "digital-marketing": Megaphone,
@@ -60,10 +62,22 @@ export default function ServicesIndex() {
 
       <main className="min-h-screen bg-background">
         <Navbar />
-        <section className="pt-24 pb-16 md:pt-28 md:pb-20 container">
-          <h1 className="text-3xl md:text-5xl font-extrabold mb-4">{hubSeo.h1 ?? "Our Services"}</h1>
-          <p className="text-muted-foreground text-lg max-w-2xl mb-10 md:mb-14">{BRAND_TAGLINE}</p>
+        <PageHeroMedia image={UNSPLASH.indiaSkyline} imageAlt="Indian business district skyline">
+          <MotionHeroIntro>
+            <p className="text-xs font-bold uppercase tracking-widest text-primary mb-3">What we deliver</p>
+            <h1 className="text-3xl md:text-5xl font-extrabold mb-4 max-w-3xl">
+              {hubSeo.h1 ?? "Our Services"}
+            </h1>
+            <p className="text-muted-foreground text-lg max-w-2xl mb-4">{BRAND_TAGLINE}</p>
+            <p className="text-muted-foreground max-w-2xl leading-relaxed">
+              From Patna across Bihar, Jharkhand and pan-India — we combine consulting, custom software, CRM/ERP,
+              WhatsApp automation and performance marketing so MSMEs, dealerships and enterprise teams grow with
+              measurable outcomes.
+            </p>
+          </MotionHeroIntro>
+        </PageHeroMedia>
 
+        <section className="pb-16 md:pb-20 container -mt-4 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-6 lg:gap-7">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
