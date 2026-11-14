@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" role="img" aria-label="Startup India">
+  <rect width="320" height="120" fill="#fff"/>
+  <path fill="#f7931e" d="M28 28h44l28 32-28 32H28L56 60 28 28z"/>
+  <path fill="#fff" d="M40 40h20l16 20-16 20H40l12-20-12-20z"/>
+  <text x="118" y="56" font-family="Segoe UI, system-ui, sans-serif" font-size="26" font-weight="800" fill="#138808" letter-spacing="1">STARTUP</text>
+  <text x="118" y="86" font-family="Segoe UI, system-ui, sans-serif" font-size="26" font-weight="800" fill="#138808" letter-spacing="2">INDIA</text>
+  <text x="118" y="104" font-family="Segoe UI, system-ui, sans-serif" font-size="10" font-weight="600" fill="#666">DPIIT</text>
+</svg>

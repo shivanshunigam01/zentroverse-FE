@@ -71,6 +71,7 @@ function DropdownLink({ item, onClick }: { item: NavLinkItem; onClick?: () => vo
 export const Navbar = () => {
   const location = useLocation();
   const onAutomation = location.pathname.startsWith("/automation");
+  const isHome = location.pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [dropdown, setDropdown] = useState<NavDropdown | null>(null);
@@ -146,7 +147,8 @@ export const Navbar = () => {
     };
   }, [open]);
 
-  const frosted = scrolled || open;
+  /** Home alone may use a transparent bar at scroll top; inner pages always need a readable bar over hero media. */
+  const solidNav = scrolled || open || !isHome;
 
   const renderDropdown = (kind: NavDropdown) => {
     const menu = DROPDOWN_MENUS[kind];
@@ -195,9 +197,9 @@ export const Navbar = () => {
       animate={{ y: 0, opacity: 1 }}
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        frosted
-          ? "bg-background/72 backdrop-blur-2xl border-b border-border/60 shadow-soft supports-[backdrop-filter]:bg-background/58"
-          : "bg-transparent border-b border-transparent",
+        solidNav
+          ? "bg-background/92 backdrop-blur-2xl border-b border-border/70 shadow-soft supports-[backdrop-filter]:bg-background/86"
+          : "bg-background/35 backdrop-blur-md border-b border-border/40 supports-[backdrop-filter]:bg-background/28",
       )}
     >
       <nav
@@ -217,7 +219,7 @@ export const Navbar = () => {
               className="h-9 w-9 md:h-10 md:w-10 rounded-xl object-cover ring-1 ring-border/70 shadow-soft transition-transform duration-300 group-hover:scale-[1.04]"
             />
           </span>
-          <span className="brand-wordmark text-[0.62rem] sm:text-[0.7rem] tracking-[0.16em] text-foreground hidden sm:inline">
+          <span className="brand-wordmark text-[0.62rem] sm:text-[0.7rem] tracking-[0.16em] text-foreground font-semibold hidden sm:inline">
             Zentroverse
           </span>
         </Link>
@@ -226,10 +228,12 @@ export const Navbar = () => {
           {MAIN_NAV.map((item) => {
             const active = isNavActive(item.href, location.pathname, location.hash);
             const linkClass = cn(
-              "relative inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[13px] font-medium tracking-tight transition-all duration-200",
+              "relative inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[13px] font-semibold tracking-tight transition-all duration-200",
               active
-                ? "text-foreground bg-primary/8"
-                : "text-muted-foreground hover:text-foreground hover:bg-muted/70",
+                ? "text-foreground bg-primary/10 shadow-[inset_0_0_0_1px_hsl(var(--primary)/0.12)]"
+                : solidNav
+                  ? "text-foreground/90 hover:text-foreground hover:bg-muted/80"
+                  : "text-foreground/85 hover:text-foreground hover:bg-muted/70",
             );
 
             if (item.dropdown) {

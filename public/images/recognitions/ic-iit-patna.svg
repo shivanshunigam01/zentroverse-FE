@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" role="img" aria-label="IIT Patna Incubation Centre">
+  <rect width="320" height="120" fill="#fff"/>
+  <circle cx="52" cy="60" r="36" fill="none" stroke="#7a1029" stroke-width="6"/>
+  <text x="52" y="58" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#7a1029">IIT</text>
+  <text x="52" y="76" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="9" font-weight="700" fill="#7a1029">PATNA</text>
+  <text x="100" y="50" font-family="Segoe UI, system-ui, sans-serif" font-size="17" font-weight="800" fill="#1a1a1a">Incubation Centre</text>
+  <text x="100" y="74" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700" fill="#7a1029">IIT Patna</text>
+  <text x="100" y="94" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600" fill="#666">Innovation &amp; Startups</text>
+</svg>
