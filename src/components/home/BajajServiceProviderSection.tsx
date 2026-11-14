@@ -2,9 +2,7 @@ import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Calendar, CheckCircle2, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { BAJAJ_LOGO_SRC, BAJAJ_PARTNERSHIP } from "@/data/bajajPartnershipContent";
-import { UNSPLASH } from "@/data/unsplashImages";
-import { NetworkExpansionGraphic } from "@/components/home/NetworkExpansionGraphic";
+import { BAJAJ_PARTNERSHIP, BAJAJ_PARTNERSHIP_BANNER_SRC } from "@/data/bajajPartnershipContent";
 import { cn } from "@/lib/utils";
 
 export const BajajServiceProviderSection = () => {
@@ -97,48 +95,19 @@ export const BajajServiceProviderSection = () => {
           >
             <div
               className={cn(
-                "relative rounded-2xl border border-border/80 bg-card overflow-hidden shadow-elegant",
+                "relative rounded-2xl border border-border/80 bg-white overflow-hidden shadow-elegant",
               )}
             >
-              <div className="relative aspect-[4/3] sm:aspect-[16/11] overflow-hidden bg-muted">
+              <div className="relative aspect-[4/3] sm:aspect-[16/10] overflow-hidden bg-white">
                 <img
-                  src={UNSPLASH.automotive}
-                  alt=""
-                  className="h-full w-full object-cover brightness-[0.88] saturate-[0.95]"
-                  loading="lazy"
+                  src={BAJAJ_PARTNERSHIP_BANNER_SRC}
+                  alt="Bajaj Auto and Zentroverse Global — official service provider for dealer and sub-dealer network expansion"
+                  className="h-full w-full object-contain p-2 sm:p-3"
+                  loading="eager"
                   decoding="async"
+                  width={1200}
+                  height={750}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent" />
-
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3 rounded-xl border border-border/60 bg-background/95 backdrop-blur-sm px-3 py-2 shadow-soft">
-                    <div className="h-10 w-10 shrink-0 flex items-center justify-center">
-                      <img
-                        src={BAJAJ_LOGO_SRC}
-                        alt="Bajaj Auto Limited logo"
-                        width={40}
-                        height={40}
-                        className="max-h-9 w-auto object-contain"
-                      />
-                    </div>
-                    <div className="text-left min-w-0">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                        Client engagement
-                      </p>
-                      <p className="text-sm font-extrabold text-foreground leading-tight truncate">
-                        Bajaj Auto Limited
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="absolute bottom-0 left-0 right-0 px-4 pb-4 pt-8">
-                  <NetworkExpansionGraphic className="w-full h-16 sm:h-20 mb-2 opacity-90" />
-                  <p className="text-[10px] sm:text-xs text-center text-muted-foreground font-medium">
-                    Dealer network expansion · identification & coordination
-                  </p>
-                </div>
               </div>
             </div>
           </motion.div>

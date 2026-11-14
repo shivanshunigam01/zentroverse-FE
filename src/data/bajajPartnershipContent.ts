@@ -31,3 +31,6 @@ export const BAJAJ_PARTNERSHIP = {
 } as const;
 
 export const BAJAJ_LOGO_SRC = "/images/pulsar/bajaj-logo.png";
+
+/** Homepage + channel expansion — Bajaj Auto × Zentroverse partnership creative */
+export const BAJAJ_PARTNERSHIP_BANNER_SRC = "/images/bajaj/bajaj-zentroverse-partnership-banner.jpg";
