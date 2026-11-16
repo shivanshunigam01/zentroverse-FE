@@ -166,7 +166,7 @@ export function OrganizationSettings() {
 
           <Card>
             {/* <CardHeader>
-              <CardTitle>Public career page</CardTitle>
+              <CardTitle>Public    page</CardTitle>
               <CardDescription>
                 Open mandates are listed here. Candidates apply without signing in.
               </CardDescription>
