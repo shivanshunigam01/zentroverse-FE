@@ -165,12 +165,12 @@ export function OrganizationSettings() {
           ) : null}
 
           <Card>
-            <CardHeader>
+            {/* <CardHeader>
               <CardTitle>Public career page</CardTitle>
               <CardDescription>
                 Open mandates are listed here. Candidates apply without signing in.
               </CardDescription>
-            </CardHeader>
+            </CardHeader> */}
             <CardContent className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <p className="font-mono text-sm break-all text-muted-foreground">
                 {query.data?.slug
