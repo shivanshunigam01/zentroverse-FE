@@ -88,6 +88,11 @@ export function MandateForm({ mandateId }: { mandateId?: string }) {
       salaryMin: 0,
       salaryMax: 0,
       salaryCurrency: "INR",
+      fixedPercent: null,
+      variablePercent: null,
+      teamSize: "",
+      travelRequirement: "",
+      workingDaysHours: "",
       qualifications: "",
       skills: "",
       mustHaveSkills: "",
@@ -156,6 +161,11 @@ export function MandateForm({ mandateId }: { mandateId?: string }) {
       salaryMin: mandate.salary.minimum,
       salaryMax: mandate.salary.maximum,
       salaryCurrency: mandate.salary.currency || "INR",
+      fixedPercent: mandate.salary.fixedPercent ?? null,
+      variablePercent: mandate.salary.variablePercent ?? null,
+      teamSize: mandate.teamSize ?? "",
+      travelRequirement: mandate.travelRequirement ?? "",
+      workingDaysHours: mandate.workingDaysHours ?? "",
       qualifications: listToLines(mandate.qualifications),
       skills: listToLines(mandate.skills),
       mustHaveSkills: listToLines(mandate.mustHaveSkills ?? []),
@@ -216,7 +226,12 @@ export function MandateForm({ mandateId }: { mandateId?: string }) {
         minimum: values.salaryMin,
         maximum: values.salaryMax,
         currency: values.salaryCurrency || "INR",
+        fixedPercent: values.fixedPercent,
+        variablePercent: values.variablePercent,
       },
+      teamSize: compact(values.teamSize),
+      travelRequirement: compact(values.travelRequirement),
+      workingDaysHours: compact(values.workingDaysHours),
       qualifications: linesToList(values.qualifications),
       skills: linesToList(values.skills),
       mustHaveSkills: linesToList(values.mustHaveSkills),
@@ -330,6 +345,13 @@ export function MandateForm({ mandateId }: { mandateId?: string }) {
                   </NativeSelect>
                   <FieldError errors={[errors.agreementId]} />
                 </Field>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field><FieldLabel htmlFor="fixedPercent">Fixed compensation %</FieldLabel><Input id="fixedPercent" type="number" min="0" max="100" {...form.register("fixedPercent", { setValueAs: (v) => v === "" ? null : Number(v) })} /></Field>
+                <Field><FieldLabel htmlFor="variablePercent">Variable compensation %</FieldLabel><Input id="variablePercent" type="number" min="0" max="100" {...form.register("variablePercent", { setValueAs: (v) => v === "" ? null : Number(v) })} /></Field>
+                <Field><FieldLabel htmlFor="teamSize">Team size</FieldLabel><Input id="teamSize" {...form.register("teamSize")} /></Field>
+                <Field><FieldLabel htmlFor="travelRequirement">Travel requirement</FieldLabel><Input id="travelRequirement" {...form.register("travelRequirement")} /></Field>
+                <Field><FieldLabel htmlFor="workingDaysHours">Working days and hours</FieldLabel><Input id="workingDaysHours" {...form.register("workingDaysHours")} /></Field>
               </div>
 
               <Field data-invalid={!!errors.position || undefined}>

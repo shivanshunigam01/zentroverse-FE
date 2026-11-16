@@ -2,6 +2,7 @@
 
 import { Avatar, AvatarFallback, AvatarImage } from "@hr/components/ui/avatar"
 import { cn, getInitials } from "@hr/lib/utils"
+import { getDummyAvatarUrl } from "@hr/lib/dummy-avatar"
 
 type UserAvatarProps = {
   name: string
@@ -13,7 +14,7 @@ type UserAvatarProps = {
 export function UserAvatar({ name, src, size = "sm", className }: UserAvatarProps) {
   return (
     <Avatar size={size} className={className}>
-      {src ? <AvatarImage src={src} alt="" /> : null}
+      <AvatarImage src={src || getDummyAvatarUrl(name)} alt="" />
       <AvatarFallback
         className={cn(
           "bg-primary text-primary-foreground",

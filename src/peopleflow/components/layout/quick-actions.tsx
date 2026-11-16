@@ -1,18 +1,10 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import { Plus, Search } from "lucide-react"
 
 import { Button } from "@hr/components/ui/button"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@hr/components/ui/dropdown-menu"
 import { Input } from "@hr/components/ui/input"
 import { quickActions, type QuickAction } from "@hr/constants/quick-actions"
 import { useAccess } from "@hr/hooks/use-access"
@@ -36,6 +28,8 @@ function isVisible(
 export function QuickActions() {
   const { can, role } = useAccess()
   const [query, setQuery] = useState("")
+  const [open, setOpen] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
 
   const actions = useMemo(() => {
     const visible = quickActions.filter((action) => isVisible(action, role, can))
@@ -50,29 +44,52 @@ export function QuickActions() {
 
   const showSearch = quickActions.filter((action) => isVisible(action, role, can)).length > 6
 
+  useEffect(() => {
+    if (!open) return
+    const handlePointerDown = (event: PointerEvent) => {
+      if (event.target instanceof Node && !rootRef.current?.contains(event.target)) {
+        setOpen(false)
+        setQuery("")
+      }
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false)
+        setQuery("")
+      }
+    }
+    document.addEventListener("pointerdown", handlePointerDown)
+    document.addEventListener("keydown", handleKeyDown)
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown)
+      document.removeEventListener("keydown", handleKeyDown)
+    }
+  }, [open])
+
   if (quickActions.filter((action) => isVisible(action, role, can)).length === 0) {
     return null
   }
 
   return (
-    <DropdownMenu
-      onOpenChange={(open) => {
-        if (!open) {
-          setQuery("")
-        }
-      }}
-    >
-      <DropdownMenuTrigger
-        render={<Button variant="outline" size="sm" className="gap-1.5" />}
+    <div ref={rootRef} className="relative">
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        className="gap-1.5"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label="Quick Actions"
+        onClick={() => setOpen((value) => !value)}
       >
         <Plus className="size-4" />
         <span className="hidden sm:inline">Quick Actions</span>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-[min(22rem,calc(100vw-2rem))] p-2">
-        <DropdownMenuGroup>
+      </Button>
+      {open ? (
+        <div role="menu" aria-label="Quick Actions" className="absolute right-0 top-full z-[100] mt-2 max-h-[min(70vh,32rem)] w-[min(22rem,calc(100vw-1rem))] overflow-y-auto rounded-xl border border-border bg-popover p-2 text-popover-foreground shadow-xl ring-1 ring-foreground/10">
           <div className="px-2 pt-1 text-sm font-medium text-foreground">Quick Actions</div>
           {showSearch ? (
-            <div className="px-1 pb-2">
+            <div className="px-1 pb-2 pt-2">
               <div className="relative">
                 <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
                 <Input
@@ -81,14 +98,12 @@ export function QuickActions() {
                   placeholder="Search actions"
                   className="h-8 pl-8"
                   aria-label="Search quick actions"
-                  onKeyDown={(event) => event.stopPropagation()}
                 />
               </div>
             </div>
           ) : null}
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup className="max-h-80 overflow-y-auto">
+        <div className="my-1 h-px bg-border" />
+        <div className="space-y-0.5">
           {actions.length === 0 ? (
             <p className="px-2 py-6 text-center text-sm text-muted-foreground">No matching actions.</p>
           ) : (
@@ -110,33 +125,22 @@ export function QuickActions() {
 
               if (action.external) {
                 return (
-                  <DropdownMenuItem
-                    key={action.id}
-                    nativeButton={false}
-                    className="items-start gap-2.5 py-2"
-                    render={
-                      <a href={action.href} target="_blank" rel="noopener noreferrer" />
-                    }
-                  >
+                  <a key={action.id} role="menuitem" href={action.href} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="flex items-start gap-2.5 rounded-md px-2 py-2 text-sm hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:outline-none">
                     {content}
-                  </DropdownMenuItem>
+                  </a>
                 )
               }
 
               return (
-                <DropdownMenuItem
-                  key={action.id}
-                  nativeButton={false}
-                  className="items-start gap-2.5 py-2"
-                  render={<Link href={action.href} />}
-                >
+                <Link key={action.id} role="menuitem" href={action.href} onClick={() => setOpen(false)} className="flex items-start gap-2.5 rounded-md px-2 py-2 text-sm hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:outline-none">
                   {content}
-                </DropdownMenuItem>
+                </Link>
               )
             })
           )}
-        </DropdownMenuGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+        </div>
+        </div>
+      ) : null}
+    </div>
   )
 }

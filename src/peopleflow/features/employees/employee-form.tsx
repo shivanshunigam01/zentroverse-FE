@@ -39,7 +39,7 @@ import {
 } from "@hr/features/employees/schemas"
 import { passwordSchema } from "@hr/features/auth/schemas"
 import { toEmployeePayload } from "@hr/features/employees/helpers"
-import { useAppForm } from "@hr/lib/form"
+import { applyApiFieldErrors, useAppForm } from "@hr/lib/form"
 import { getErrorMessage } from "@hr/services/http"
 import { dashboardKeys } from "@hr/services/dashboard"
 import {
@@ -176,7 +176,11 @@ export function EmployeeForm({ employeeId }: { employeeId?: string }) {
       }
     }
 
-    const payload = toEmployeePayload(isEdit ? { ...values, password: undefined } : values)
+    const payloadValues = {
+      ...values,
+      password: isEdit ? "" : values.password,
+    } as EmployeeFormValues
+    const payload = toEmployeePayload(payloadValues, isEdit)
 
     try {
       if (isEdit && employeeId) {
@@ -192,7 +196,12 @@ export function EmployeeForm({ employeeId }: { employeeId?: string }) {
       await queryClient.invalidateQueries({ queryKey: ["employee"] })
       await queryClient.invalidateQueries({ queryKey: dashboardKeys.summary })
     } catch (error) {
-      setFormError(getErrorMessage(error, "Unable to save this employee"))
+      const hasFieldErrors = applyApiFieldErrors(error, form.setError, {
+        emergencyContact: "emergencyRelationship",
+      })
+      setFormError(
+        hasFieldErrors ? null : getErrorMessage(error, "Unable to save this employee")
+      )
     }
   }
 

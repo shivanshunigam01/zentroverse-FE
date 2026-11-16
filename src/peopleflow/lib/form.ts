@@ -30,9 +30,10 @@ export function applyApiFieldErrors<TValues extends FieldValues>(
   fieldMap: Partial<Record<string, Path<TValues>>> = {}
 ) {
   if (!isApiError(error)) {
-    return
+    return false
   }
 
+  let applied = false
   for (const [key, messages] of Object.entries(getFieldErrors(error.errors))) {
     const message = messages[0]
     if (!message) {
@@ -40,5 +41,8 @@ export function applyApiFieldErrors<TValues extends FieldValues>(
     }
 
     setError((fieldMap[key] ?? key) as Path<TValues>, { type: "server", message })
+    applied = true
   }
+
+  return applied
 }

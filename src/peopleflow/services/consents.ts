@@ -13,6 +13,8 @@ export type ConsentPayload = {
   candidateId: string
   mandateId: string
   consentGiven?: boolean
+  consentStatement?: string
+  candidateConfirmed?: boolean
   consentDate?: string
   consentMethod?: CandidateConsent["consentMethod"]
   consentPurpose?: CandidateConsent["consentPurpose"]

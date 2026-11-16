@@ -55,6 +55,14 @@ const emptyValues: ClientFormValues = {
   status: "LEAD",
   onboardingStatus: "PENDING",
   KYCStatus: "PENDING",
+  invoiceSubmissionProcess: "",
+  purchaseOrderRequired: false,
+  vendorCode: "",
+  paymentCycleDays: 30,
+  authorizedSignatory: "",
+  escalationContact: "",
+  termsApproved: false,
+  termsApprovedAt: "",
   notes: "",
 }
 
@@ -106,6 +114,14 @@ export function ClientForm({ clientId }: { clientId?: string }) {
       status: client.status,
       onboardingStatus: client.onboardingStatus,
       KYCStatus: client.KYCStatus,
+      invoiceSubmissionProcess: client.invoiceSubmissionProcess,
+      purchaseOrderRequired: client.purchaseOrderRequired,
+      vendorCode: client.vendorCode,
+      paymentCycleDays: client.paymentCycleDays,
+      authorizedSignatory: client.authorizedSignatory,
+      escalationContact: client.escalationContact,
+      termsApproved: client.termsApproved,
+      termsApprovedAt: client.termsApprovedAt?.slice(0, 10) ?? "",
       notes: client.notes,
     })
   }, [clientQuery.data, form])
@@ -134,6 +150,14 @@ export function ClientForm({ clientId }: { clientId?: string }) {
       status: values.status,
       onboardingStatus: values.onboardingStatus,
       KYCStatus: values.KYCStatus,
+      invoiceSubmissionProcess: compact(values.invoiceSubmissionProcess),
+      purchaseOrderRequired: values.purchaseOrderRequired,
+      vendorCode: compact(values.vendorCode),
+      paymentCycleDays: values.paymentCycleDays,
+      authorizedSignatory: compact(values.authorizedSignatory),
+      escalationContact: compact(values.escalationContact),
+      termsApproved: values.termsApproved,
+      termsApprovedAt: compact(values.termsApprovedAt),
       notes: compact(values.notes),
     }
 
@@ -297,6 +321,20 @@ export function ClientForm({ clientId }: { clientId?: string }) {
                   </NativeSelect>
                 </Field>
               </div>
+              <section className="space-y-3 rounded-xl border p-4">
+                <h3 className="text-sm font-semibold">Onboarding checklist</h3>
+                <FieldLabel htmlFor="invoiceSubmissionProcess">Invoice submission process</FieldLabel>
+                <Textarea id="invoiceSubmissionProcess" placeholder="Portal or email, required documents, submission window" {...form.register("invoiceSubmissionProcess")} />
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Field><FieldLabel htmlFor="vendorCode">Vendor code</FieldLabel><Input id="vendorCode" {...form.register("vendorCode")} /></Field>
+                  <Field><FieldLabel htmlFor="paymentCycleDays">Payment cycle (days)</FieldLabel><Input id="paymentCycleDays" type="number" min="0" {...form.register("paymentCycleDays", { valueAsNumber: true })} /></Field>
+                  <Field><FieldLabel htmlFor="authorizedSignatory">Authorized signatory</FieldLabel><Input id="authorizedSignatory" {...form.register("authorizedSignatory")} /></Field>
+                  <Field><FieldLabel htmlFor="escalationContact">Escalation contact</FieldLabel><Input id="escalationContact" placeholder="Name, email, phone" {...form.register("escalationContact")} /></Field>
+                </div>
+                <label className="flex items-center gap-2 text-sm"><input type="checkbox" {...form.register("purchaseOrderRequired")} /> Purchase order or vendor code required</label>
+                <label className="flex items-center gap-2 text-sm"><input type="checkbox" {...form.register("termsApproved")} /> KYC and commercial terms approved</label>
+                <FieldLabel htmlFor="termsApprovedAt">Approval date</FieldLabel><Input id="termsApprovedAt" type="date" {...form.register("termsApprovedAt")} />
+              </section>
               <Field data-invalid={!!errors.notes || undefined}>
                 <FieldLabel htmlFor="notes">Notes</FieldLabel>
                 <Textarea

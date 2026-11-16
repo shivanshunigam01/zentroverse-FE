@@ -128,6 +128,41 @@ function allSectionItems(section: NavSection) {
   return [...(section.items ?? []), ...(section.groups ?? []).flatMap((group) => group.items)]
 }
 
+function NavSubmenu({
+  title,
+  items,
+  pathname,
+  onNavigate,
+}: {
+  title: string
+  items: NavItem[]
+  pathname: string
+  onNavigate?: () => void
+}) {
+  const hasActiveChild = items.some((item) => isActivePath(pathname, item.href))
+  const [open, setOpen] = useState(hasActiveChild)
+
+  useEffect(() => {
+    if (hasActiveChild) setOpen(true)
+  }, [hasActiveChild])
+
+  if (!title) {
+    return items.map((item) => (
+      <NavLink key={item.href} item={item} active={isActivePath(pathname, item.href)} collapsed={false} onNavigate={onNavigate} />
+    ))
+  }
+
+  return (
+    <div>
+      <button type="button" className="flex w-full items-center gap-2 rounded-md px-2 py-1 text-left text-xs text-muted-foreground hover:text-foreground" onClick={() => setOpen((value) => !value)} aria-expanded={open}>
+        <span className="min-w-0 flex-1 truncate">{title}</span>
+        <ChevronDown className={cn("size-3 shrink-0 transition-transform", open && "rotate-180")} />
+      </button>
+      {open ? <div className="ml-2 space-y-0.5 border-l border-border/60 pl-2">{items.map((item) => <NavLink key={item.href} item={item} active={isActivePath(pathname, item.href)} collapsed={false} onNavigate={onNavigate} />)}</div> : null}
+    </div>
+  )
+}
+
 function NavCollapsibleSection({
   section,
   collapsed,
@@ -192,24 +227,7 @@ function NavCollapsibleSection({
       </button>
       {open ? (
         <div className="space-y-1 border-l border-border/60 pl-2 ml-3.5">
-          {groups.map((group) => (
-            <div key={group.title || "root"} className="space-y-0.5">
-              {group.title ? (
-                <p className="px-2 pt-1 text-[9px] font-medium tracking-[0.12em] text-muted-foreground uppercase">
-                  {group.title}
-                </p>
-              ) : null}
-              {group.items.map((item) => (
-                <NavLink
-                  key={item.href}
-                  item={item}
-                  active={isActivePath(pathname, item.href)}
-                  collapsed={false}
-                  onNavigate={onNavigate}
-                />
-              ))}
-            </div>
-          ))}
+          {groups.map((group) => <NavSubmenu key={group.title || group.items[0]?.href} title={group.title} items={group.items} pathname={pathname} onNavigate={onNavigate} />)}
         </div>
       ) : null}
     </div>

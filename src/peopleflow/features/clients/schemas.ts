@@ -71,6 +71,14 @@ export const clientFormSchema = z.object({
   status: z.enum(CLIENT_STATUSES),
   onboardingStatus: z.enum(CLIENT_ONBOARDING_STATUSES),
   KYCStatus: z.enum(CLIENT_KYC_STATUSES),
+  invoiceSubmissionProcess: z.string().trim().max(1000).optional(),
+  purchaseOrderRequired: z.boolean(),
+  vendorCode: z.string().trim().max(100).optional(),
+  paymentCycleDays: z.coerce.number().int().min(0).max(365),
+  authorizedSignatory: z.string().trim().max(160).optional(),
+  escalationContact: z.string().trim().max(240).optional(),
+  termsApproved: z.boolean(),
+  termsApprovedAt: z.string().optional(),
   notes: z.string().trim().max(4000).optional(),
 })
 

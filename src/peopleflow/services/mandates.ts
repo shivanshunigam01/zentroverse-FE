@@ -20,7 +20,10 @@ export type MandatePayload = {
   workMode?: RecruitmentMandate["workMode"]
   reportingTo?: string
   experience?: { minimum?: number; maximum?: number }
-  salary?: { minimum?: number; maximum?: number; currency?: string }
+  salary?: { minimum?: number; maximum?: number; currency?: string; fixedPercent?: number | null; variablePercent?: number | null }
+  teamSize?: string
+  travelRequirement?: string
+  workingDaysHours?: string
   qualifications?: string[]
   skills?: string[]
   mustHaveSkills?: string[]

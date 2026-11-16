@@ -29,6 +29,14 @@ export type Client = {
   onboardingStatusLabel: string
   KYCStatus: ClientKycStatus
   KYCStatusLabel: string
+  invoiceSubmissionProcess: string
+  purchaseOrderRequired: boolean
+  vendorCode: string
+  paymentCycleDays: number
+  authorizedSignatory: string
+  escalationContact: string
+  termsApproved: boolean
+  termsApprovedAt: string
   notes: string
   createdBy: { id: string; name: string; email: string } | null
   createdAt: string

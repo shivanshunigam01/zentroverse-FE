@@ -117,6 +117,7 @@ export function InterviewForm({ interviewId }: { interviewId?: string }) {
       feedback: defaultFeedback,
       decision: "",
       nextAction: "",
+      nextActionDeadline: "",
     },
   })
 
@@ -134,6 +135,7 @@ export function InterviewForm({ interviewId }: { interviewId?: string }) {
       feedback: interview.feedback,
       decision: interview.decision,
       nextAction: interview.nextAction,
+      nextActionDeadline: interview.nextActionDeadline,
     })
   }, [form, interviewQuery.data])
 
@@ -158,6 +160,7 @@ export function InterviewForm({ interviewId }: { interviewId?: string }) {
       feedback: values.feedback,
       decision: values.decision as InterviewPayload["decision"],
       nextAction: compact(values.nextAction) ?? "",
+      nextActionDeadline: compact(values.nextActionDeadline) ?? "",
     }
 
     try {
@@ -363,6 +366,10 @@ export function InterviewForm({ interviewId }: { interviewId?: string }) {
               <Field>
                 <FieldLabel htmlFor="nextAction">Next action</FieldLabel>
                 <Input id="nextAction" {...form.register("nextAction")} />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="nextActionDeadline">Client feedback deadline</FieldLabel>
+                <Input id="nextActionDeadline" type="date" {...form.register("nextActionDeadline")} />
               </Field>
             </FieldGroup>
 

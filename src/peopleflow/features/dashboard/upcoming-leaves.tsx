@@ -8,6 +8,7 @@ import { paths } from "@hr/constants/paths"
 import { DashboardPanel } from "@hr/features/dashboard/dashboard-panel"
 import { WidgetEmpty } from "@hr/features/dashboard/widget-empty"
 import type { DashboardUpcomingLeave } from "@hr/types/dashboard"
+import { getDummyAvatarUrl } from "@hr/lib/dummy-avatar"
 
 const leaveTone: Record<string, "brand" | "muted" | "warning" | "success"> = {
   Annual: "brand",
@@ -46,7 +47,7 @@ export function UpcomingLeaves({ leaves }: { leaves: DashboardUpcomingLeave[] })
           {leaves.map((leave) => (
             <li key={leave.id} className="flex items-center gap-3">
               <Avatar size="sm">
-                {leave.profileImage ? <AvatarImage src={leave.profileImage} alt="" /> : null}
+                <AvatarImage src={leave.profileImage || getDummyAvatarUrl(leave.id || leave.name)} alt="" />
                 <AvatarFallback className="text-[10px]">{leave.initials}</AvatarFallback>
               </Avatar>
               <div className="min-w-0 flex-1">
