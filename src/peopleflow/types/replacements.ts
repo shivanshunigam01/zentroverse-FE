@@ -46,6 +46,19 @@ export type ReplacementCase = {
   eligibilityResult: string
   eligibilityResultLabel: string
   eligibilityReasons: string[]
+  eligibilityBasis: {
+    agreementNumber: string
+    agreementVerified: boolean
+    replacementPeriodDays: number | null
+    guaranteeEndDate: string
+    guaranteeRecordMatches: boolean
+    invoicePaymentStatus: "PAID_ON_TIME" | "LATE" | "PENDING" | "NO_INVOICE" | "UNKNOWN"
+    priorFreeReplacements: number
+    evaluatedAt: string
+    evaluatedBy: string
+    evidenceUrl: string
+    reviewNotes: string
+  }
   exclusions: Record<string, boolean>
   manualOverride: boolean
   freeReplacement: boolean

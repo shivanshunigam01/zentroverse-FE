@@ -190,6 +190,7 @@ export function ReplacementList() {
                       <TableHead>Original candidate</TableHead>
                       <TableHead>Replacement</TableHead>
                       <TableHead>Reason</TableHead>
+                      <TableHead>Eligibility</TableHead>
                       <TableHead>Status</TableHead>
                       <TableHead className="text-right">Actions</TableHead>
                     </TableRow>
@@ -210,6 +211,19 @@ export function ReplacementList() {
                           </p>
                         </TableCell>
                         <TableCell>{replacement.replacementReasonLabel}</TableCell>
+                        <TableCell>
+                          {replacement.eligibilityResult ? (
+                            <div title={replacement.eligibilityReasons.join("\n")}>
+                              <StatusBadge
+                                label={replacement.eligibilityResultLabel}
+                                tone={replacement.eligibilityResult === "APPROVED" ? "success" : replacement.eligibilityResult === "NOT_ELIGIBLE" ? "danger" : "warning"}
+                              />
+                              {replacement.eligibilityReasons[0] ? (
+                                <p className="mt-1 max-w-56 truncate text-xs text-muted-foreground">{replacement.eligibilityReasons[0]}</p>
+                              ) : null}
+                            </div>
+                          ) : "—"}
+                        </TableCell>
                         <TableCell>
                           <StatusBadge
                             label={replacement.statusLabel}

@@ -8,6 +8,17 @@ export type ClientContactPerson = {
   phone: string
 }
 
+export type ClientKycEvidence = {
+  id: string
+  documentType: string
+  fileName: string
+  evidenceUrl: string
+  status: "PENDING" | "VERIFIED" | "REJECTED"
+  reviewNotes: string
+  reviewedAt: string
+  reviewedBy: { id: string; name: string; email: string } | null
+}
+
 export type Client = {
   id: string
   organizationId: string
@@ -29,8 +40,10 @@ export type Client = {
   onboardingStatusLabel: string
   KYCStatus: ClientKycStatus
   KYCStatusLabel: string
+  kycEvidence: ClientKycEvidence[]
   invoiceSubmissionProcess: string
   purchaseOrderRequired: boolean
+  purchaseOrderRequirements: string
   vendorCode: string
   paymentCycleDays: number
   authorizedSignatory: string

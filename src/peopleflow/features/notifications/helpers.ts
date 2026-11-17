@@ -2,6 +2,7 @@ import {
   CalendarCheck,
   FileText,
   Megaphone,
+  BriefcaseBusiness,
   Shield,
   Umbrella,
   Wallet,
@@ -17,6 +18,7 @@ export const NOTIFICATION_TYPE_ICONS: Record<NotificationType, LucideIcon> = {
   announcement: Megaphone,
   document: FileText,
   payroll: Wallet,
+  recruitment: BriefcaseBusiness,
   system: Shield,
 }
 

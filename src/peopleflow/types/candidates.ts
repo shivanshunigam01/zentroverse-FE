@@ -23,6 +23,14 @@ export type ConsultancyCandidate = {
   qualifications: string[]
   source: CandidateSource
   sourceLabel: string
+  consent: {
+    given: boolean
+    date: string | null
+    method: string
+    statement: string
+    version: string
+    candidateConfirmed: boolean
+  }
   status: CandidateStatus
   statusLabel: string
   createdBy: { id: string; name: string; email: string; role: string } | null

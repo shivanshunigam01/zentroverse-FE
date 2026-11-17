@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import Link from "next/link"
 import { useQuery } from "@tanstack/react-query"
 import {
   Banknote,
@@ -83,7 +82,21 @@ export function RecruitmentDashboardView() {
         eyebrow="Recruitment consultancy"
         title="Recruitment dashboard"
         description="Funnel, conversion, time-to-fill, retention, and receivables. Filter by date, client, recruiter, or mandate."
-        actions={<Button variant="outline" nativeButton={false} render={<Link href="/PEOPLEFLOW_OPERATIONS.md" target="_blank" />}>Operating playbook</Button>}
+        actions={
+          <Button
+            variant="outline"
+            nativeButton={false}
+            render={
+              <a
+                href="/PEOPLEFLOW_OPERATIONS.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              />
+            }
+          >
+            Operating playbook
+          </Button>
+        }
       />
 
       <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">

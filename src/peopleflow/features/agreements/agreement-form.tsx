@@ -15,6 +15,7 @@ import { Button } from "@hr/components/ui/button"
 import { Card, CardContent } from "@hr/components/ui/card"
 import { Field, FieldError, FieldGroup, FieldLabel } from "@hr/components/ui/field"
 import { Input } from "@hr/components/ui/input"
+import { Textarea } from "@hr/components/ui/textarea"
 import { Spinner } from "@hr/components/ui/spinner"
 import {
   AGREEMENT_FEE_TYPE_LABELS,
@@ -44,6 +45,37 @@ function todayKey() {
 function compact(value?: string) {
   const trimmed = value?.trim()
   return trimmed ? trimmed : undefined
+}
+
+function agreementTemplate(values: AgreementFormValues, clientName: string) {
+  const fee = values.feeType === "PERCENTAGE"
+    ? `${values.recruitmentFee}% of the candidate's agreed annual CTC`
+    : `INR ${values.recruitmentFee.toLocaleString("en-IN")} per successful placement`
+  const endDate = values.expiryDate || "until terminated by written notice"
+  return [
+    `MASTER RECRUITMENT SERVICES AGREEMENT — ${values.agreementNumber || "[Agreement number assigned on save]"}`,
+    `Effective date: ${values.effectiveDate}`,
+    "",
+    `PARTIES. This agreement is between ${clientName || "[Client legal entity]"} (Client) and Zentroverse (Recruitment Provider). The parties confirm that their authorized signatories may execute this agreement.`,
+    "",
+    "1. SERVICES. The Recruitment Provider will source, screen and introduce candidates for roles approved by the Client in written job mandates. The Client will provide accurate role requirements, compensation ranges, interview feedback and hiring decisions in a timely manner. A mandate does not guarantee a particular number of candidates or a hire.",
+    "",
+    `2. FEES AND PAYMENT. The fee is ${fee}. The Recruitment Provider may invoice upon the candidate's start date. Invoices are payable within ${values.paymentTermsDays} days of receipt. Applicable GST is ${values.gstRatePercent}% (${values.gstSplitMode.replaceAll("_", " ")}) and will be shown on the invoice as required by law.`,
+    "",
+    `3. CANDIDATE OWNERSHIP AND DUPLICATES. Candidate ownership lasts ${values.ownershipPeriodMonths} months from introduction. The Client must notify the Recruitment Provider in writing within ${values.duplicateNotificationDays} days if the candidate was already known to or active with the Client, and provide supporting records.`,
+    "",
+    `4. REPLACEMENT. If a placed candidate leaves within ${values.replacementPeriodDays} days of starting, the Recruitment Provider will provide one replacement search for the same role, subject to the Client having paid the invoice on time and cooperating with the search. A cash refund is not included unless agreed in writing.`,
+    "",
+    "5. CONFIDENTIALITY AND PERSONAL DATA. Each party will protect the other party's confidential information and use it only to perform this agreement. Candidate personal data will be used only for recruitment and handled under applicable privacy and data-protection requirements. Each party will restrict access to people who need it and promptly report a suspected data incident to the other party.",
+    "",
+    `6. TERM AND TERMINATION. This agreement begins on ${values.effectiveDate} and continues ${endDate}. Either party may terminate by written notice. Termination does not remove payment obligations for candidates introduced before the termination date.`,
+    "",
+    "7. GENERAL. The parties are independent contractors. Changes and role-specific exceptions must be agreed in writing by authorized representatives. Governing law, dispute forum, notice addresses and any other negotiated provisions should be completed in Additional agreed terms before signature.",
+    "",
+    `ADDITIONAL AGREED TERMS\n${values.additionalTerms?.trim() || "[Add governing law, dispute forum, notice details, and any negotiated terms before signing.]"}`,
+    "",
+    "SIGNATURES. Each signatory confirms authority to sign for the named party and agrees to use the electronic signature recorded with this agreement.",
+  ].join("\n")
 }
 
 export function AgreementForm({ agreementId }: { agreementId?: string }) {
@@ -81,6 +113,14 @@ export function AgreementForm({ agreementId }: { agreementId?: string }) {
       replacementPeriodDays: 90,
       status: "DRAFT",
       signedDocumentUrl: "",
+      clientSignerName: "",
+      clientSignerTitle: "",
+      clientSignerEmail: "",
+      clientSignatureText: "",
+      clientSignatureConfirmed: false,
+      agencySignatureConfirmed: false,
+      additionalTerms: "",
+      agreementNumber: "",
     },
   })
 
@@ -106,11 +146,24 @@ export function AgreementForm({ agreementId }: { agreementId?: string }) {
       replacementPeriodDays: agreement.replacementPeriodDays,
       status: agreement.storedStatus ?? agreement.status,
       signedDocumentUrl: agreement.signedDocument?.fileUrl ?? "",
+      clientSignerName: agreement.clientSignature?.name ?? "",
+      clientSignerTitle: agreement.clientSignature?.title ?? "",
+      clientSignerEmail: agreement.clientSignature?.email ?? "",
+      clientSignatureText: agreement.clientSignature?.typedName ?? "",
+      clientSignatureConfirmed: Boolean(agreement.clientSignature),
+      agencySignatureConfirmed: Boolean(agreement.agencySignature),
+      additionalTerms: agreement.additionalTerms ?? "",
+      agreementNumber: agreement.agreementNumber,
     })
   }, [agreementQuery.data, form])
 
   async function onSubmit(values: AgreementFormValues) {
     setFormError(null)
+    if (isEdit && agreementQuery.data?.storedStatus === "ACTIVE" && values.status === "ACTIVE") {
+      setFormError("This agreement has been executed and is locked. Create a new agreement for amended terms, or change its status to Terminated.")
+      return
+    }
+    const clientName = (clientsQuery.data?.items ?? []).find((item) => item.id === values.clientId)?.companyName ?? "[Client legal entity]"
     const body: AgreementPayload = {
       clientId: values.clientId,
       effectiveDate: values.effectiveDate,
@@ -127,6 +180,16 @@ export function AgreementForm({ agreementId }: { agreementId?: string }) {
       duplicateNotificationDays: values.duplicateNotificationDays,
       replacementPeriodDays: values.replacementPeriodDays,
       status: values.status,
+      agreementText: values.status === "ACTIVE" ? agreementTemplate(values, clientName) : undefined,
+      additionalTerms: compact(values.additionalTerms),
+      clientSignature: values.status === "ACTIVE" ? {
+        name: values.clientSignerName!.trim(),
+        title: compact(values.clientSignerTitle),
+        email: values.clientSignerEmail!.trim(),
+        typedName: values.clientSignatureText!.trim(),
+        consentConfirmed: true,
+      } : undefined,
+      agencySignatureConfirmed: values.status === "ACTIVE" ? true : undefined,
       signedDocument: compact(values.signedDocumentUrl) ?? (isEdit ? null : undefined),
     }
 
@@ -172,13 +235,33 @@ export function AgreementForm({ agreementId }: { agreementId?: string }) {
 
   const submitting = form.formState.isSubmitting
   const errors = form.formState.errors
+  const watched = form.watch()
+  const selectedClientName = (clientsQuery.data?.items ?? []).find((item) => item.id === watched.clientId)?.companyName ?? "[Client legal entity]"
+  const preview = agreementTemplate(watched, selectedClientName)
+
+  function downloadAgreementDraft() {
+    const active = isEdit && agreementQuery.data?.storedStatus === "ACTIVE"
+    const contractText = active ? agreementQuery.data!.agreementText : preview
+    const signatureText = active && agreementQuery.data?.clientSignature && agreementQuery.data.agencySignature
+      ? `\n\nCLIENT SIGNATURE\n${agreementQuery.data.clientSignature.name} (${agreementQuery.data.clientSignature.title})\n${agreementQuery.data.clientSignature.email}\nTyped electronic signature: ${agreementQuery.data.clientSignature.typedName}\nSigned: ${new Date(agreementQuery.data.clientSignature.signedAt).toLocaleString()}\n\nRECRUITMENT PROVIDER SIGNATURE\n${agreementQuery.data.agencySignature.signer?.name || "PeopleFlow user"}\n${agreementQuery.data.agencySignature.signer?.email || ""}\nSigned: ${new Date(agreementQuery.data.agencySignature.signedAt).toLocaleString()}\n`
+      : ""
+    const escaped = `${contractText}${signatureText}`.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+    const html = `<!doctype html><html><head><meta charset="utf-8"><title>MRSA draft</title><style>body{font:14px/1.65 Arial,sans-serif;color:#222;max-width:850px;margin:48px auto;padding:0 28px}pre{white-space:pre-wrap;font:inherit}@media print{body{margin:0 auto}}</style></head><body><pre>${escaped}</pre></body></html>`
+    const file = new Blob([html], { type: "text/html;charset=utf-8" })
+    const url = URL.createObjectURL(file)
+    const anchor = document.createElement("a")
+    anchor.href = url
+    anchor.download = `MRSA-${watched.agreementNumber || "draft"}${active ? "-executed" : "-draft"}.html`
+    anchor.click()
+    URL.revokeObjectURL(url)
+  }
 
   return (
     <PageContainer width="narrow">
       <PageHeader
         eyebrow="Recruitment consultancy"
         title={isEdit ? "Edit agreement" : "Add agreement"}
-        description="Numbers are generated automatically. Set fee, ownership, and replacement cover."
+        description="Build a recruitment services agreement, review its generated terms, and record both parties' signatures."
       />
 
       <Card>
@@ -348,6 +431,49 @@ export function AgreementForm({ agreementId }: { agreementId?: string }) {
                 />
                 <FieldError errors={[errors.signedDocumentUrl]} />
               </Field>
+
+              <section className="space-y-4 rounded-xl border p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="font-semibold">MRSA template preview</h3>
+                    <p className="text-sm text-muted-foreground">Generated from the commercial terms above. Add any negotiated clauses before signing.</p>
+                  </div>
+                  <Button type="button" variant="outline" onClick={downloadAgreementDraft}>{isEdit && agreementQuery.data?.storedStatus === "ACTIVE" ? "Download executed agreement" : "Download / print draft"}</Button>
+                </div>
+                <pre className="max-h-80 overflow-auto whitespace-pre-wrap rounded-lg bg-muted/40 p-4 text-xs leading-5">{isEdit && agreementQuery.data?.storedStatus === "ACTIVE" ? agreementQuery.data.agreementText : preview}</pre>
+                {isEdit && agreementQuery.data?.clientSignature && agreementQuery.data.agencySignature ? (
+                  <div className="rounded-lg border p-3 text-sm">
+                    <p className="font-medium">Executed electronically</p>
+                    <p>Client: {agreementQuery.data.clientSignature.name} · {new Date(agreementQuery.data.clientSignature.signedAt).toLocaleString()}</p>
+                    <p>Provider: {agreementQuery.data.agencySignature.signer?.name || "PeopleFlow user"} · {new Date(agreementQuery.data.agencySignature.signedAt).toLocaleString()}</p>
+                  </div>
+                ) : null}
+                <Field data-invalid={!!errors.additionalTerms || undefined}>
+                  <FieldLabel htmlFor="additionalTerms">Additional agreed terms</FieldLabel>
+                  <Textarea id="additionalTerms" placeholder="Governing law, dispute forum, notice details, client-specific clauses" {...form.register("additionalTerms")} />
+                  <FieldError errors={[errors.additionalTerms]} />
+                </Field>
+              </section>
+
+              <section className="space-y-4 rounded-xl border p-4">
+                <h3 className="font-semibold">Signature and execution</h3>
+                <p className="text-sm text-muted-foreground">Use this capture when the client signatory is present in person or on a shared signing session. The authenticated PeopleFlow user is recorded as the provider signatory.</p>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Field data-invalid={!!errors.clientSignerName || undefined}><FieldLabel htmlFor="clientSignerName">Client signatory name</FieldLabel><Input id="clientSignerName" {...form.register("clientSignerName")} /><FieldError errors={[errors.clientSignerName]} /></Field>
+                  <Field><FieldLabel htmlFor="clientSignerTitle">Client signatory title</FieldLabel><Input id="clientSignerTitle" {...form.register("clientSignerTitle")} /></Field>
+                  <Field data-invalid={!!errors.clientSignerEmail || undefined}><FieldLabel htmlFor="clientSignerEmail">Client signatory email</FieldLabel><Input id="clientSignerEmail" type="email" {...form.register("clientSignerEmail")} /><FieldError errors={[errors.clientSignerEmail]} /></Field>
+                  <Field data-invalid={!!errors.clientSignatureText || undefined}><FieldLabel htmlFor="clientSignatureText">Client electronic signature</FieldLabel><Input id="clientSignatureText" placeholder="Type the signatory's full name" {...form.register("clientSignatureText")} /><FieldError errors={[errors.clientSignatureText]} /></Field>
+                </div>
+                <Field data-invalid={!!errors.clientSignatureConfirmed || undefined}>
+                  <label className="flex items-start gap-2 text-sm"><input type="checkbox" {...form.register("clientSignatureConfirmed")} /> Client signatory confirms they reviewed this agreement, are authorized to sign, and consent to this electronic signature.</label>
+                  <FieldError errors={[errors.clientSignatureConfirmed]} />
+                </Field>
+                <Field data-invalid={!!errors.agencySignatureConfirmed || undefined}>
+                  <label className="flex items-start gap-2 text-sm"><input type="checkbox" {...form.register("agencySignatureConfirmed")} /> I confirm I am authorized to sign for the Recruitment Provider.</label>
+                  <FieldError errors={[errors.agencySignatureConfirmed]} />
+                </Field>
+                <p className="text-xs text-muted-foreground">Setting status to Active records the signatures, signers, and timestamp in the audit trail. For remote signing, use the signed-document link field to attach the executed copy.</p>
+              </section>
             </FieldGroup>
 
             <div className="flex flex-wrap justify-end gap-2">

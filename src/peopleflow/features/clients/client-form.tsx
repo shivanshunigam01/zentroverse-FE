@@ -57,12 +57,14 @@ const emptyValues: ClientFormValues = {
   KYCStatus: "PENDING",
   invoiceSubmissionProcess: "",
   purchaseOrderRequired: false,
+  purchaseOrderRequirements: "",
   vendorCode: "",
   paymentCycleDays: 30,
   authorizedSignatory: "",
   escalationContact: "",
   termsApproved: false,
   termsApprovedAt: "",
+  kycEvidence: [{ documentType: "", fileName: "", evidenceUrl: "", status: "PENDING", reviewNotes: "" }],
   notes: "",
 }
 
@@ -85,6 +87,7 @@ export function ClientForm({ clientId }: { clientId?: string }) {
 
   const form = useAppForm(clientFormSchema, { defaultValues: emptyValues })
   const contacts = useFieldArray({ control: form.control, name: "contactPersons" })
+  const kycEvidence = useFieldArray({ control: form.control, name: "kycEvidence" })
 
   useEffect(() => {
     if (!clientQuery.data) {
@@ -114,8 +117,19 @@ export function ClientForm({ clientId }: { clientId?: string }) {
       status: client.status,
       onboardingStatus: client.onboardingStatus,
       KYCStatus: client.KYCStatus,
+      kycEvidence: client.kycEvidence.length
+        ? client.kycEvidence.map((evidence) => ({
+            id: evidence.id,
+            documentType: evidence.documentType,
+            fileName: evidence.fileName,
+            evidenceUrl: evidence.evidenceUrl,
+            status: evidence.status,
+            reviewNotes: evidence.reviewNotes,
+          }))
+        : [{ documentType: "", fileName: "", evidenceUrl: "", status: "PENDING", reviewNotes: "" }],
       invoiceSubmissionProcess: client.invoiceSubmissionProcess,
       purchaseOrderRequired: client.purchaseOrderRequired,
+      purchaseOrderRequirements: client.purchaseOrderRequirements,
       vendorCode: client.vendorCode,
       paymentCycleDays: client.paymentCycleDays,
       authorizedSignatory: client.authorizedSignatory,
@@ -150,8 +164,17 @@ export function ClientForm({ clientId }: { clientId?: string }) {
       status: values.status,
       onboardingStatus: values.onboardingStatus,
       KYCStatus: values.KYCStatus,
+      kycEvidence: (values.kycEvidence ?? []).filter((evidence) => evidence.documentType.trim() || evidence.evidenceUrl.trim()).map((evidence) => ({
+        id: evidence.id,
+        documentType: evidence.documentType.trim(),
+        fileName: compact(evidence.fileName),
+        evidenceUrl: evidence.evidenceUrl.trim(),
+        status: evidence.status,
+        reviewNotes: compact(evidence.reviewNotes),
+      })),
       invoiceSubmissionProcess: compact(values.invoiceSubmissionProcess),
       purchaseOrderRequired: values.purchaseOrderRequired,
+      purchaseOrderRequirements: compact(values.purchaseOrderRequirements),
       vendorCode: compact(values.vendorCode),
       paymentCycleDays: values.paymentCycleDays,
       authorizedSignatory: compact(values.authorizedSignatory),
@@ -285,6 +308,23 @@ export function ClientForm({ clientId }: { clientId?: string }) {
                   <FieldError errors={[errors.country]} />
                 </Field>
               </div>
+              <section className="space-y-3 rounded-xl border p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div><h3 className="text-sm font-semibold">KYC evidence</h3><p className="text-sm text-muted-foreground">Add secure links to reviewed business documents. Only HR admins can approve evidence.</p></div>
+                  <Button type="button" variant="outline" size="sm" onClick={() => kycEvidence.append({ documentType: "", fileName: "", evidenceUrl: "", status: "PENDING", reviewNotes: "" })}><Plus /> Add document</Button>
+                </div>
+                {kycEvidence.fields.map((field, index) => (
+                  <div key={field.id} className="grid gap-3 rounded-lg bg-muted/30 p-3 sm:grid-cols-2">
+                    <input type="hidden" {...form.register(`kycEvidence.${index}.id`)} />
+                    <Field><FieldLabel htmlFor={`kyc-type-${index}`}>Document type</FieldLabel><Input id={`kyc-type-${index}`} placeholder="Certificate of incorporation" {...form.register(`kycEvidence.${index}.documentType`)} /></Field>
+                    <Field><FieldLabel htmlFor={`kyc-name-${index}`}>File name</FieldLabel><Input id={`kyc-name-${index}`} placeholder="incorporation.pdf" {...form.register(`kycEvidence.${index}.fileName`)} /></Field>
+                    <Field className="sm:col-span-2"><FieldLabel htmlFor={`kyc-url-${index}`}>Secure evidence URL</FieldLabel><Input id={`kyc-url-${index}`} type="url" placeholder="https://secure-storage/..." {...form.register(`kycEvidence.${index}.evidenceUrl`)} /></Field>
+                    <Field><FieldLabel htmlFor={`kyc-status-${index}`}>Review status</FieldLabel><NativeSelect id={`kyc-status-${index}`} className="w-full min-w-0" {...form.register(`kycEvidence.${index}.status`)}><option value="PENDING">Pending review</option><option value="VERIFIED">Verified</option><option value="REJECTED">Rejected</option></NativeSelect></Field>
+                    <Field><FieldLabel htmlFor={`kyc-notes-${index}`}>Review notes</FieldLabel><Input id={`kyc-notes-${index}`} placeholder="Reviewer notes" {...form.register(`kycEvidence.${index}.reviewNotes`)} /></Field>
+                    {kycEvidence.fields.length > 1 ? <Button type="button" variant="ghost" size="sm" className="justify-self-end sm:col-span-2" onClick={() => kycEvidence.remove(index)}><Trash2 /> Remove document</Button> : null}
+                  </div>
+                ))}
+              </section>
               <div className="grid gap-4 sm:grid-cols-3">
                 <Field>
                   <FieldLabel htmlFor="status">Status</FieldLabel>
@@ -310,7 +350,7 @@ export function ClientForm({ clientId }: { clientId?: string }) {
                     ))}
                   </NativeSelect>
                 </Field>
-                <Field>
+                <Field data-invalid={!!errors.KYCStatus || undefined}>
                   <FieldLabel htmlFor="KYCStatus">KYC</FieldLabel>
                   <NativeSelect id="KYCStatus" className="w-full min-w-0" {...form.register("KYCStatus")}>
                     {CLIENT_KYC_STATUSES.map((value) => (
@@ -319,21 +359,34 @@ export function ClientForm({ clientId }: { clientId?: string }) {
                       </option>
                     ))}
                   </NativeSelect>
+                  <FieldError errors={[errors.KYCStatus]} />
                 </Field>
               </div>
               <section className="space-y-3 rounded-xl border p-4">
-                <h3 className="text-sm font-semibold">Onboarding checklist</h3>
-                <FieldLabel htmlFor="invoiceSubmissionProcess">Invoice submission process</FieldLabel>
-                <Textarea id="invoiceSubmissionProcess" placeholder="Portal or email, required documents, submission window" {...form.register("invoiceSubmissionProcess")} />
+                <h3 className="text-sm font-semibold">Client onboarding checklist</h3>
+                <p className="text-sm text-muted-foreground">Complete each item before setting onboarding to complete. Approval is recorded in the audit trail.</p>
+                <Field data-invalid={!!errors.invoiceSubmissionProcess || undefined}>
+                  <FieldLabel htmlFor="invoiceSubmissionProcess">Invoice submission process</FieldLabel>
+                  <Textarea id="invoiceSubmissionProcess" placeholder="Portal/email, required documents, submission window and billing contact" {...form.register("invoiceSubmissionProcess")} />
+                  <FieldError errors={[errors.invoiceSubmissionProcess]} />
+                </Field>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <Field><FieldLabel htmlFor="vendorCode">Vendor code</FieldLabel><Input id="vendorCode" {...form.register("vendorCode")} /></Field>
+                  <Field data-invalid={!!errors.vendorCode || undefined}><FieldLabel htmlFor="vendorCode">Vendor code</FieldLabel><Input id="vendorCode" {...form.register("vendorCode")} /><FieldError errors={[errors.vendorCode]} /></Field>
                   <Field><FieldLabel htmlFor="paymentCycleDays">Payment cycle (days)</FieldLabel><Input id="paymentCycleDays" type="number" min="0" {...form.register("paymentCycleDays", { valueAsNumber: true })} /></Field>
-                  <Field><FieldLabel htmlFor="authorizedSignatory">Authorized signatory</FieldLabel><Input id="authorizedSignatory" {...form.register("authorizedSignatory")} /></Field>
-                  <Field><FieldLabel htmlFor="escalationContact">Escalation contact</FieldLabel><Input id="escalationContact" placeholder="Name, email, phone" {...form.register("escalationContact")} /></Field>
+                  <Field data-invalid={!!errors.authorizedSignatory || undefined}><FieldLabel htmlFor="authorizedSignatory">Authorized signatory</FieldLabel><Input id="authorizedSignatory" {...form.register("authorizedSignatory")} /><FieldError errors={[errors.authorizedSignatory]} /></Field>
+                  <Field data-invalid={!!errors.escalationContact || undefined}><FieldLabel htmlFor="escalationContact">Escalation contact</FieldLabel><Input id="escalationContact" placeholder="Name, email, phone" {...form.register("escalationContact")} /><FieldError errors={[errors.escalationContact]} /></Field>
                 </div>
-                <label className="flex items-center gap-2 text-sm"><input type="checkbox" {...form.register("purchaseOrderRequired")} /> Purchase order or vendor code required</label>
-                <label className="flex items-center gap-2 text-sm"><input type="checkbox" {...form.register("termsApproved")} /> KYC and commercial terms approved</label>
-                <FieldLabel htmlFor="termsApprovedAt">Approval date</FieldLabel><Input id="termsApprovedAt" type="date" {...form.register("termsApprovedAt")} />
+                <Field data-invalid={!!errors.purchaseOrderRequirements || undefined}>
+                  <label className="flex items-center gap-2 text-sm"><input type="checkbox" {...form.register("purchaseOrderRequired")} /> Client requires a purchase order or vendor code</label>
+                  <FieldLabel htmlFor="purchaseOrderRequirements">PO/vendor-code requirements</FieldLabel>
+                  <Textarea id="purchaseOrderRequirements" placeholder="Required PO format, vendor registration steps/code, owner and timing" {...form.register("purchaseOrderRequirements")} />
+                  <FieldError errors={[errors.purchaseOrderRequirements]} />
+                </Field>
+                <Field data-invalid={!!errors.termsApproved || undefined}>
+                  <label className="flex items-center gap-2 text-sm"><input type="checkbox" {...form.register("termsApproved")} /> KYC and commercial terms have been approved</label>
+                  <FieldError errors={[errors.termsApproved]} />
+                </Field>
+                <Field><FieldLabel htmlFor="termsApprovedAt">Approval date</FieldLabel><Input id="termsApprovedAt" type="date" {...form.register("termsApprovedAt")} /></Field>
               </section>
               <Field data-invalid={!!errors.notes || undefined}>
                 <FieldLabel htmlFor="notes">Notes</FieldLabel>

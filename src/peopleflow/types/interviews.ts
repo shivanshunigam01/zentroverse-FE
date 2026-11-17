@@ -58,6 +58,7 @@ export type Interview = {
   decisionLabel: string
   nextAction: string
   nextActionDeadline: string
+  feedbackDeadlineStatus: "CLOSED" | "UPCOMING" | "DUE_TODAY" | "OVERDUE"
   createdAt: string
   updatedAt: string
 }

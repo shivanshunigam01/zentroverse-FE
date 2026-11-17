@@ -25,6 +25,15 @@ export type AgreementSignedDocument = {
   fileName: string
 } | null
 
+export type AgreementSignature = {
+  name: string
+  title: string
+  email: string
+  typedName: string
+  consentConfirmed: boolean
+  signedAt: string
+}
+
 export type ClientAgreement = {
   id: string
   organizationId: string
@@ -42,6 +51,10 @@ export type ClientAgreement = {
   storedStatus: AgreementStatus
   statusLabel: string
   signedDocument: AgreementSignedDocument
+  agreementText: string
+  additionalTerms: string
+  clientSignature: AgreementSignature | null
+  agencySignature: { signer: { id: string; name: string; email: string; role: string } | null; signedAt: string; authorityConfirmed: boolean } | null
   createdBy: { id: string; name: string; email: string; role: string } | null
   createdAt: string
   updatedAt: string

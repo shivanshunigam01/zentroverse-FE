@@ -221,7 +221,7 @@ function NavCollapsibleSection({
           </span>
         ) : null}
         <span className="min-w-0 flex-1 truncate text-left">{section.title}</span>
-        <ChevronDown
+        <ChevronDown  
           className={cn("size-3.5 shrink-0 text-muted-foreground transition-transform", open && "rotate-180")}
         />
       </button>

@@ -158,7 +158,6 @@ export const quickActions: QuickAction[] = [
     href: paths.attendanceCheckIn,
     icon: LogIn,
     permission: PERMISSIONS.ATTENDANCE_CHECK_IN,
-    roles: ["EMPLOYEE", "MANAGER"],
   },
   {
     id: "check-out",
@@ -167,7 +166,6 @@ export const quickActions: QuickAction[] = [
     href: paths.attendanceCheckOut,
     icon: LogOut,
     permission: PERMISSIONS.ATTENDANCE_CHECK_IN,
-    roles: ["EMPLOYEE", "MANAGER"],
   },
   {
     id: "apply-leave",
@@ -176,7 +174,6 @@ export const quickActions: QuickAction[] = [
     href: paths.leaveNew,
     icon: Umbrella,
     permission: PERMISSIONS.LEAVE_CREATE_SELF,
-    roles: ["EMPLOYEE"],
   },
   {
     id: "view-profile",
@@ -184,6 +181,5 @@ export const quickActions: QuickAction[] = [
     description: "Open your account profile",
     href: paths.profile,
     icon: UserRound,
-    roles: ["EMPLOYEE"],
   },
 ]

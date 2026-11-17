@@ -4,6 +4,7 @@ export type NotificationType =
   | "announcement"
   | "document"
   | "payroll"
+  | "recruitment"
   | "system"
 
 export type AppNotification = {

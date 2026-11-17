@@ -12,6 +12,15 @@ export const mandateKeys = {
 export type MandatePayload = {
   clientId: string
   agreementId: string
+  clientApproval?: {
+    name?: string
+    title?: string
+    email?: string
+    typedName?: string
+    approvedAt?: string
+    evidenceUrl?: string
+    consentConfirmed?: boolean
+  }
   position: string
   department?: string
   employmentType?: string

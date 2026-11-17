@@ -44,7 +44,13 @@ function csv(value: string) {
     .filter(Boolean)
 }
 
-export function CareerApplyForm({ mandateId, companyName }: { mandateId: string; companyName: string }) {
+const CAREER_CONSENT_VERSION = "2026-11-v2"
+
+function consentWording(companyName: string, position: string) {
+  return `I consent to Zentroverse Global Private Limited collecting and using my application information and documents to assess me for the ${position || "advertised"} role at ${companyName || "the hiring company"}. I consent to Zentroverse sharing my profile with ${companyName || "the hiring company"} for this role and contacting me about this application. I have read the Privacy Policy and understand I can withdraw consent by emailing digital@zentroverse.com. This consent is limited to this application. Candidates are not required to pay any recruitment fee. Do not pay anyone claiming to guarantee selection or employment on Zentroverse's behalf.`
+}
+
+export function CareerApplyForm({ mandateId, companyName, position }: { mandateId: string; companyName: string; position: string }) {
   const [submittedNumber, setSubmittedNumber] = useState<string | null>(null)
   const [interviewLink, setInterviewLink] = useState<string | null>(null)
   const [formError, setFormError] = useState<string | null>(null)
@@ -73,6 +79,8 @@ export function CareerApplyForm({ mandateId, companyName }: { mandateId: string;
     payload.set("linkedInUrl", values.linkedInUrl)
     payload.set("notes", values.notes)
     payload.set("consent", "true")
+    payload.set("consentVersion", CAREER_CONSENT_VERSION)
+    payload.set("consentStatement", consentWording(companyName, position))
     if (resumeFile) payload.set("file", resumeFile)
 
     try {
@@ -283,8 +291,8 @@ export function CareerApplyForm({ mandateId, companyName }: { mandateId: string;
                 )}
               />
               <span>
-                I consent to PeopleFlow storing and processing my information for recruitment purposes
-                {companyName ? ` on behalf of ${companyName}` : ""}.
+                {consentWording(companyName, position)}{" "}
+                <a href="https://zentroverse.com/privacy-policy" target="_blank" rel="noopener noreferrer" className="underline">View Privacy Policy</a>
                 <span className="text-destructive" aria-hidden="true">
                   {" "}
                   *
