@@ -1,7 +1,9 @@
 /** Website WhatsApp & phone — from CMS (Admin → Content) via API cache. */
 
+import { SITE_PHONE_DISPLAY, SITE_WHATSAPP_DIGITS } from "@/config/site";
 import { getCachedCms } from "@/contexts/CmsContext";
 import { CMS_UPDATED_EVENT } from "@/contexts/CmsContext";
+import { normalizeCompanyProfile } from "@/lib/cms/normalizeCompany";
 
 const ADMIN_SETTINGS_KEY = "zv_admin_settings";
 
@@ -47,10 +49,12 @@ function readAdminPhone(): string | undefined {
 }
 
 export function getSiteContact(): SiteContact {
-  const company = getCachedCms().company;
+  const company = normalizeCompanyProfile(getCachedCms().company);
   const adminPhone = readAdminPhone();
 
-  const whatsappNumber = DEFAULT_WA;
+  const whatsappNumber = company.whatsappNumber?.trim()
+    ? toWhatsAppDigits(company.whatsappNumber)
+    : DEFAULT_WA;
   const contactPhone = company.phone?.trim() || adminPhone?.trim() || DEFAULT_PHONE;
   const whatsappMessage = company.whatsappMessage?.trim() || DEFAULT_WA_MSG;
 

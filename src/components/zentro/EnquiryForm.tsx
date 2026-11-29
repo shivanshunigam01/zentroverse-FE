@@ -11,7 +11,9 @@ import {
 } from "@/components/ui/select";
 import { toast } from "@/hooks/use-toast";
 import { submitLead } from "@/integrations/supabase/client";
-import { ZENTRO_PRODUCTS } from "@/data/zentroProducts";
+import { EnquiryServicesField } from "@/components/forms/EnquiryServicesField";
+import { EnquirySuccessDialog } from "@/components/forms/EnquirySuccessDialog";
+import { formatEnquiryServices } from "@/data/enquiryServices";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Name is too short").max(120),
@@ -19,7 +21,7 @@ const schema = z.object({
   email: z.string().trim().email("Enter a valid email").max(254),
   city: z.string().trim().max(80).optional().or(z.literal("")),
   business_type: z.string().max(80).optional().or(z.literal("")),
-  product_interest: z.string().max(80).optional().or(z.literal("")),
+  product_interest: z.string().max(500).optional().or(z.literal("")),
   message: z.string().max(2000).optional().or(z.literal("")),
 });
 
@@ -29,7 +31,8 @@ const businessTypes = [
 
 export const EnquiryForm = () => {
   const [loading, setLoading] = useState(false);
-  const [done, setDone] = useState(false);
+  const [successOpen, setSuccessOpen] = useState(false);
+  const [services, setServices] = useState<string[]>([]);
   const [form, setForm] = useState({
     name: "", phone: "", email: "", city: "",
     business_type: "", product_interest: "", message: "",
@@ -48,27 +51,40 @@ export const EnquiryForm = () => {
       });
       return;
     }
+    if (services.length === 0) {
+      toast({
+        title: "Select a service",
+        description: "Pick at least one service you're interested in.",
+        variant: "destructive",
+      });
+      return;
+    }
     setLoading(true);
+    const interest = formatEnquiryServices(services);
     const result = await submitLead({
       name: parsed.data.name,
       phone: parsed.data.phone,
       email: parsed.data.email,
       city: parsed.data.city || null,
       business_type: parsed.data.business_type || null,
-      product_interest: parsed.data.product_interest || null,
-      message: parsed.data.message || null,
-      source: "website",
+      product_interest: interest,
+      message: [`Services: ${interest}`, parsed.data.message].filter(Boolean).join("\n\n") || null,
+      form_type: "contact",
+      source: "website-enquiry",
     });
     setLoading(false);
     if (!result.ok) {
       toast({ title: "Could not submit", description: result.message, variant: "destructive" });
       return;
     }
-    setDone(true);
+    setSuccessOpen(true);
     setForm({ name: "", phone: "", email: "", city: "", business_type: "", product_interest: "", message: "" });
+    setServices([]);
   };
 
   return (
+    <>
+      <EnquirySuccessDialog open={successOpen} onOpenChange={setSuccessOpen} />
     <section id="enquiry" className="py-16 md:py-24 lg:py-32 bg-gradient-mesh">
       <div className="container">
         <div className="grid md:grid-cols-2 gap-10 md:gap-12 items-start max-w-6xl mx-auto">
@@ -97,19 +113,6 @@ export const EnquiryForm = () => {
             viewport={{ once: true }}
             className="rounded-2xl border border-border bg-card p-6 md:p-8 shadow-card space-y-4"
           >
-            {done ? (
-              <div className="text-center py-12">
-                <div className="h-14 w-14 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto mb-4">
-                  <CheckCircle2 className="h-7 w-7" />
-                </div>
-                <h3 className="text-xl font-extrabold mb-2">Thank you!</h3>
-                <p className="text-muted-foreground text-sm mb-4">
-                  We've received your enquiry. Our team will get back to you shortly.
-                </p>
-                <Button variant="outline" onClick={() => setDone(false)}>Submit another</Button>
-              </div>
-            ) : (
-              <>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <Label htmlFor="name">Full Name *</Label>
@@ -139,16 +142,7 @@ export const EnquiryForm = () => {
                     </Select>
                   </div>
                 </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="product_interest">Product of interest</Label>
-                  <Select value={form.product_interest} onValueChange={(v) => update("product_interest", v)}>
-                    <SelectTrigger><SelectValue placeholder="Optional — pick a product" /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="Ecosystem (multiple)">Entire Zentroverse Ecosystem</SelectItem>
-                      {ZENTRO_PRODUCTS.map((p) => <SelectItem key={p.key} value={p.name}>{p.name}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
-                </div>
+                <EnquiryServicesField selected={services} onChange={setServices} required />
                 <div className="space-y-1.5">
                   <Label htmlFor="message">Message</Label>
                   <Textarea id="message" rows={4} value={form.message} onChange={(e) => update("message", e.target.value)} placeholder="Tell us a bit about your business and what you're looking for…" />
@@ -160,11 +154,10 @@ export const EnquiryForm = () => {
                 <p className="text-[11px] text-muted-foreground text-center">
                   By submitting, you agree to be contacted by the Zentroverse team.
                 </p>
-              </>
-            )}
           </motion.form>
         </div>
       </div>
     </section>
+    </>
   );
 };

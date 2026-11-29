@@ -6,6 +6,10 @@ import { HomepageSchema } from "@/components/seo/HomepageSchema";
 import { HeroBanner } from "@/components/home/HeroBanner";
 import { BusinessOutcomeCards } from "@/components/home/BusinessOutcomeCards";
 import { WhoWeAre } from "@/components/home/WhoWeAre";
+import { CredibilityStrip } from "@/components/home/CredibilityStrip";
+import { BajajServiceProviderSection } from "@/components/home/BajajServiceProviderSection";
+import { ChannelExpansionHomeSection } from "@/components/home/ChannelExpansionHomeSection";
+import { RecognitionsSection } from "@/components/home/RecognitionsSection";
 import { SolutionEcosystem } from "@/components/home/SolutionEcosystem";
 import { IndustriesWeServe } from "@/components/home/IndustriesWeServe";
 import { FreeAuditSection } from "@/components/home/FreeAuditSection";
@@ -34,6 +38,10 @@ const Index = () => {
       <main className="min-h-screen bg-background">
         <Navbar />
         <HeroBanner />
+        <CredibilityStrip />
+        <BajajServiceProviderSection />
+        <RecognitionsSection />
+        <ChannelExpansionHomeSection />
         <BusinessOutcomeCards />
         <WhoWeAre />
         <SolutionEcosystem />

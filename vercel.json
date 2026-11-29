@@ -7,6 +7,11 @@
       "has": [{ "type": "host", "value": "zentroverse.com" }],
       "destination": "https://www.zentroverse.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/dealer-network-expansion",
+      "destination": "/services/network-expansion",
+      "permanent": true
     }
   ],
   "outputDirectory": "dist",

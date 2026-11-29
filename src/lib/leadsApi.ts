@@ -35,7 +35,13 @@ export async function submitLead(payload: LeadInsert): Promise<{ ok: true } | { 
   const supabase = getSupabase();
   if (!supabase) {
     console.info("[lead] No API or Supabase — logged locally:", payload);
-    return { ok: false, message: "Lead service unavailable. Please call us or email digital@zentroverse.com." };
+    const devHint = import.meta.env.DEV
+      ? " Start the API on port 8787 (Zentroverse-backend-final: npm run dev) and use http://localhost:8080 with npm run dev."
+      : "";
+    return {
+      ok: false,
+      message: `Lead service unavailable.${devHint} Or email digital@zentroverse.com.`,
+    };
   }
 
   const { error } = await supabase.from("leads").insert({

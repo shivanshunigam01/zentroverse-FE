@@ -3,9 +3,13 @@ import { getGeoPage } from "@/data/geoContent";
 import { GeoPageTemplate } from "@/components/seo/GeoPageTemplate";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import ChannelExpansionLandingPage from "@/pages/ChannelExpansionLandingPage";
 
 export default function ServicePage() {
   const { slug } = useParams();
+  if (slug === "network-expansion") {
+    return <ChannelExpansionLandingPage />;
+  }
   const page = slug ? getGeoPage("service", slug) : undefined;
 
   if (!page) {

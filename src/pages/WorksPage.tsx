@@ -4,9 +4,13 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { SeoHead } from "@/components/seo/SeoHead";
 import { WorkCard } from "@/components/works/WorkCard";
 import { useWorksSection } from "@/hooks/useCmsSections";
+import { DEFAULT_WORKS, resolvePublicWorks } from "@/data/defaultWorks";
+import { UNSPLASH } from "@/data/unsplashImages";
+import { PageHeroMedia, MotionHeroIntro } from "@/components/marketing/PageHeroMedia";
 
 const WorksPage = () => {
   const { items: works, loading } = useWorksSection();
+  const displayWorks = resolvePublicWorks(works);
 
   return (
     <>
@@ -17,31 +21,31 @@ const WorksPage = () => {
       />
       <main className="min-h-screen bg-background">
         <Navbar />
-        <div className="min-h-screen pt-24 pb-20">
-          <div className="container mx-auto px-4">
-            <div className="max-w-3xl mx-auto text-center mb-16">
-              <h1 className="text-4xl lg:text-6xl font-bold mb-6">
+        <PageHeroMedia image={UNSPLASH.digitalGrowth} imageAlt="Development team building digital products in India">
+          <MotionHeroIntro>
+            <div className="max-w-3xl mx-auto text-center">
+              <h1 className="text-4xl lg:text-5xl font-extrabold mb-6">
                 <span className="gradient-text">Featured Projects</span>
               </h1>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Production-grade applications built across multiple industries including Automotive,
-                Healthcare, Finance, and Enterprise SaaS using modern full-stack technologies.
+                Production-grade applications built across automotive, healthcare, finance and enterprise SaaS —
+                including dealership platforms, EV brands and business growth systems deployed in India.
               </p>
             </div>
+          </MotionHeroIntro>
+        </PageHeroMedia>
 
+        <div className="pb-20">
+          <div className="container mx-auto px-4">
             {loading ? (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
                 {Array.from({ length: 4 }).map((_, i) => (
                   <div key={i} className="h-[520px] rounded-2xl bg-muted animate-pulse" />
                 ))}
               </div>
-            ) : works.length === 0 ? (
-              <div className="text-center py-20 text-muted-foreground border border-dashed rounded-2xl max-w-2xl mx-auto">
-                Projects will appear here once added in Admin → Content CMS → Our Work.
-              </div>
             ) : (
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
-                {works.map((work, idx) => (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto -mt-8 relative z-10">
+                {displayWorks.map((work, idx) => (
                   <WorkCard key={work.id} work={work} index={idx} />
                 ))}
               </div>

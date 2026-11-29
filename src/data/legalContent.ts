@@ -16,8 +16,10 @@ export type LegalDocument = {
 };
 
 const COMPANY = "Zentroverse Global Private Limited";
-const CONTACT_EMAIL = "digital@zentroverse.com";
-const WEBSITE = "https://zentroverse.com";
+import { CANONICAL_SITE_URL, SITE_ADDRESS_SINGLE_LINE, SITE_EMAIL, SITE_PHONE_DISPLAY } from "@/config/site";
+
+const CONTACT_EMAIL = SITE_EMAIL;
+const WEBSITE = CANONICAL_SITE_URL;
 
 export const PRIVACY_POLICY: LegalDocument = {
   seoTitle: "Privacy Policy | Zentroverse Global",
@@ -112,7 +114,7 @@ export const PRIVACY_POLICY: LegalDocument = {
     {
       title: "12. Contact us",
       paragraphs: [
-        `For privacy-related questions or requests, contact ${COMPANY} at ${CONTACT_EMAIL} or write to our registered office address listed on the Contact page and website footer.`,
+        `For privacy-related questions or requests, contact ${COMPANY} at ${CONTACT_EMAIL}, phone ${SITE_PHONE_DISPLAY}, or write to us at ${SITE_ADDRESS_SINGLE_LINE}.`,
       ],
     },
   ],
@@ -209,7 +211,7 @@ export const TERMS_AND_CONDITIONS: LegalDocument = {
     {
       title: "13. Contact",
       paragraphs: [
-        `Questions about these Terms: ${CONTACT_EMAIL}. Registered entity: ${COMPANY}.`,
+        `Questions about these Terms: ${CONTACT_EMAIL}, phone ${SITE_PHONE_DISPLAY}. Registered entity: ${COMPANY}, ${SITE_ADDRESS_SINGLE_LINE}.`,
       ],
     },
   ],

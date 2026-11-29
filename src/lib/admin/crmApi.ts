@@ -103,3 +103,14 @@ export const importCrmBulk = async (payload: {
 }) => {
   return call("/api/crm/import", { method: "POST", body: JSON.stringify(payload) });
 };
+
+/** SMTP-backed server send (501 until SMTP_* env is configured on the backend). */
+export const sendCrmDocumentEmail = async (payload: {
+  to: string;
+  subject: string;
+  body: string;
+  kind: string;
+  documentId: string;
+}) => {
+  return call("/api/crm/documents/send-email", { method: "POST", body: JSON.stringify(payload) });
+};

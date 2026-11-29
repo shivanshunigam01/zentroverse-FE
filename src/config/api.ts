@@ -6,9 +6,15 @@
 const PRODUCTION_API_BASE = "https://newbackend.zentroverse.com";
 
 const envBase = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() ?? "";
+const forceDirectDev =
+  import.meta.env.DEV && (import.meta.env.VITE_FORCE_DIRECT_API as string | undefined)?.trim() === "true";
 
-/** Dev: `.env` or Vite proxy. Production: always EC2 backend (ignores stale Vercel env). */
-const raw = import.meta.env.PROD ? PRODUCTION_API_BASE : envBase;
+/**
+ * Dev: same-origin `/api` via Vite proxy → :8787 (avoids ERR_CONNECTION_REFUSED when :8787 is blocked/CORS).
+ * Set `VITE_FORCE_DIRECT_API=true` + `VITE_API_BASE_URL=http://localhost:8787` only if you need direct API calls.
+ * Production: always EC2 backend.
+ */
+const raw = import.meta.env.PROD ? PRODUCTION_API_BASE : forceDirectDev ? envBase : "";
 
 export const API_BASE_URL = raw.replace(/\/$/, "");
 

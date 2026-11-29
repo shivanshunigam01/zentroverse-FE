@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { CheckCircle2, Download, FileSpreadsheet, FileText, Pencil, Plus, RefreshCw, Search, Trash2 } from "lucide-react";
+import { CheckCircle2, FileSpreadsheet, FileText, Pencil, Plus, RefreshCw, Search, Trash2 } from "lucide-react";
 import {
   createInvoice,
   deleteInvoice,
@@ -19,7 +19,7 @@ import {
 import { seedSettings } from "@/lib/admin/seed";
 import type { CompanySettings, Customer, DocStatus, Invoice, Receipt } from "@/lib/admin/types";
 import { DocumentEditor, computeTotal, validateDocument } from "./DocumentEditor";
-import { downloadDocumentPdf } from "@/lib/admin/documentPdf";
+import { DocumentShareToolbar } from "@/components/admin/DocumentShareToolbar";
 import { exportListToPdf, exportToExcel } from "@/lib/admin/exporters";
 import { toast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -133,20 +133,6 @@ const AdminInvoices = () => {
       toast({ title: "Failed", description: (e as Error).message, variant: "destructive" });
     } finally {
       setPaying(false);
-    }
-  };
-
-  const download = async (d: Invoice) => {
-    const c = customers.find((x) => x.id === d.customerId);
-    if (!c) {
-      toast({ title: "Customer missing", description: "Assign a customer before exporting.", variant: "destructive" });
-      return;
-    }
-    try {
-      await downloadDocumentPdf({ kind: "INVOICE", settings, customer: c, doc: d });
-      toast({ title: "PDF downloaded", description: `${d.number || "invoice"}.pdf` });
-    } catch (e) {
-      toast({ title: "Export failed", description: (e as Error).message, variant: "destructive" });
     }
   };
 
@@ -272,10 +258,14 @@ const AdminInvoices = () => {
                         </span>
                       </td>
                       <td className="px-4 py-3 font-semibold">₹{Math.round(computeTotal(d)).toLocaleString("en-IN")}</td>
-                      <td className="px-4 py-3 flex gap-1 justify-end">
-                        <Button size="icon" variant="ghost" onClick={() => download(d)} title="Download PDF">
-                          <Download className="h-4 w-4" />
-                        </Button>
+                      <td className="px-4 py-3 flex gap-1 justify-end items-center flex-wrap">
+                        <DocumentShareToolbar
+                          compact
+                          layout="inline"
+                          settings={settings}
+                          customer={c}
+                          args={{ kind: "INVOICE", settings, customer: c, doc: d }}
+                        />
                         {d.status !== "paid" && (
                           <Button
                             size="icon"
@@ -325,18 +315,29 @@ const AdminInvoices = () => {
               onChange={(v) => setEditing(v as Invoice)}
             />
           )}
-          <DialogFooter className="gap-2 sm:gap-0">
-            {editing && isExisting(list, editing) && (
-              <Button variant="outline" onClick={() => download(editing as Invoice)}>
-                <Download className="h-4 w-4" /> Export PDF
-              </Button>
+          <DialogFooter className="gap-2 sm:gap-0 flex-col sm:flex-row sm:items-center sm:justify-between">
+            {editing && customers.find((x) => x.id === editing.customerId) ? (
+              <DocumentShareToolbar
+                settings={settings}
+                customer={customers.find((x) => x.id === editing.customerId)}
+                args={{
+                  kind: "INVOICE",
+                  settings,
+                  customer: customers.find((x) => x.id === editing.customerId),
+                  doc: editing as Invoice,
+                }}
+              />
+            ) : (
+              <div />
             )}
+            <div className="flex gap-2 justify-end">
             <Button variant="ghost" onClick={() => setEditing(null)}>
               Cancel
             </Button>
             <Button disabled={saving} onClick={() => editing && save(editing)}>
               {saving ? "Saving…" : "Save invoice"}
             </Button>
+            </div>
           </DialogFooter>
         </DialogContent>
       </Dialog>

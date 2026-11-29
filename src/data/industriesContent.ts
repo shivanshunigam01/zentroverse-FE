@@ -1,14 +1,21 @@
+import { INDUSTRY_UNSPLASH } from "@/data/unsplashImages";
+
 export type IndustryPage = {
   id: string;
   name: string;
   icon: string;
+  image?: string;
   description: string;
   problems: string[];
   solutions: string[];
   cta: string;
 };
 
-export const INDUSTRIES_PAGE: IndustryPage[] = [
+function withIndustryImage(page: Omit<IndustryPage, "image">): IndustryPage {
+  return { ...page, image: INDUSTRY_UNSPLASH[page.id] };
+}
+
+const INDUSTRIES_PAGE_RAW: Omit<IndustryPage, "image">[] = [
   {
     id: "automotive",
     name: "Automotive",
@@ -146,3 +153,19 @@ export const INDUSTRIES_PAGE: IndustryPage[] = [
     cta: "Explore Distribution Growth Solutions",
   },
 ];
+
+export const INDUSTRIES_PAGE: IndustryPage[] = INDUSTRIES_PAGE_RAW.map(withIndustryImage);
+
+/** Homepage “Industries We Serve” grid — derived from full industry pages. */
+export const HOME_INDUSTRY_CARDS = INDUSTRIES_PAGE.map((item) => ({
+  id: item.id,
+  name: item.name,
+  icon: item.icon,
+  href: `/industries#${item.id}`,
+  tagline: item.description.split(".").filter(Boolean)[0]?.trim() ?? item.description,
+  solutions: item.solutions.slice(0, 3),
+  featured: item.id === "automotive" || item.id === "msme" || item.id === "ev-e-rickshaw",
+}));
+
+export const INDUSTRIES_SECTION_SUBTITLE =
+  "Sector-specific digital marketing, CRM, automation and network expansion — built for dealerships, enterprises and MSMEs across India.";

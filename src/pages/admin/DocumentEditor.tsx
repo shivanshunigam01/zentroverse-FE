@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Plus, Trash2 } from "lucide-react";
 import { newId } from "@/lib/admin/store";
 import type { Customer, DocBase, DocStatus, LineItem } from "@/lib/admin/types";
+import { ENQUIRY_SERVICES } from "@/data/enquiryServices";
 
 interface Props {
   value: DocBase;
@@ -99,13 +100,36 @@ export const DocumentEditor = ({ value, customers, statuses, onChange }: Props) 
       </div>
 
       <div className="space-y-2">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between flex-wrap gap-2">
           <Label>
             Line items <span className="text-destructive">*</span>
           </Label>
-          <Button size="sm" variant="outline" onClick={addItem}>
-            <Plus className="h-4 w-4" /> Add
-          </Button>
+          <div className="flex flex-wrap gap-2 items-center">
+            <Select
+              onValueChange={(svc) => {
+                const existing = value.items.find((i) => i.description === svc);
+                if (existing) {
+                  updateItem(existing.id, { qty: existing.qty + 1 });
+                  return;
+                }
+                set("items", [...value.items, { id: newId(), description: svc, qty: 1, rate: 0 }]);
+              }}
+            >
+              <SelectTrigger className="w-[220px] h-8 text-xs">
+                <SelectValue placeholder="Add service from catalogue" />
+              </SelectTrigger>
+              <SelectContent>
+                {ENQUIRY_SERVICES.map((s) => (
+                  <SelectItem key={s} value={s}>
+                    {s}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Button size="sm" variant="outline" onClick={addItem}>
+              <Plus className="h-4 w-4" /> Add line
+            </Button>
+          </div>
         </div>
         <div className="space-y-2">
           {value.items.map((it) => (

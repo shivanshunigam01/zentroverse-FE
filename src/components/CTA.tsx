@@ -5,8 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
+import { useCompanySection } from "@/hooks/useCmsSections";
+import { useSiteContact } from "@/hooks/useSiteContact";
+import { telHref } from "@/lib/siteContact";
 
 export const CTA = () => {
+  const { company } = useCompanySection();
+  const contact = useSiteContact();
   const [submitting, setSubmitting] = useState(false);
 
   const onSubmit = (e: React.FormEvent) => {
@@ -43,17 +48,17 @@ export const CTA = () => {
               Book a 30-minute strategy call. We'll audit your funnel and show you exactly where revenue is leaking.
             </p>
             <div className="space-y-3">
-              <a href="tel:+919973045587" className="flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+              <a href={telHref(contact)} className="flex items-center gap-3 text-white/90 hover:text-white transition-colors">
                 <div className="h-10 w-10 rounded-full bg-white/15 flex items-center justify-center">
                   <Phone className="h-4 w-4" />
                 </div>
-                <span className="font-medium">+91 99730 45587</span>
+                <span className="font-medium">{company.phone}</span>
               </a>
-              <a href="mailto:hello@zentroverse.com" className="flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+              <a href={`mailto:${company.email}`} className="flex items-center gap-3 text-white/90 hover:text-white transition-colors">
                 <div className="h-10 w-10 rounded-full bg-white/15 flex items-center justify-center">
                   <Mail className="h-4 w-4" />
                 </div>
-                <span className="font-medium">hello@zentroverse.com</span>
+                <span className="font-medium">{company.email}</span>
               </a>
             </div>
           </motion.div>

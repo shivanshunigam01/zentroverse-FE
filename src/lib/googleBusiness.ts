@@ -10,11 +10,11 @@ export const GOOGLE_MAPS_ADDRESS_LINE =
 /** NAP-aligned query for Maps search fallback. */
 const MAPS_PLACE_QUERY = `${GOOGLE_MAPS_BUSINESS_NAME}, ${GOOGLE_MAPS_ADDRESS_LINE}`;
 
-/** Pin for embed — aligned with LocalBusiness schema / GBP listing. */
+/** Pin for embed — Zentroverse Global on Fraser Rd (verified coordinates). */
 export const GOOGLE_MAPS_GEO = {
-  latitude: 25.5941,
-  longitude: 85.1376,
-};
+  latitude: 25.612861130549707,
+  longitude: 85.14148522883553,
+} as const;
 
 /** Share link from Google Business Profile (maps.app.goo.gl, g.page, or Maps place URL). */
 export function getGoogleBusinessProfileUrl(preferred?: string): string | undefined {

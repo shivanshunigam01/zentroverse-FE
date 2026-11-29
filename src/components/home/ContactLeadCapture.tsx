@@ -15,6 +15,9 @@ import { trackLeadConversion, trackCallClick, trackWhatsAppClick } from "@/lib/l
 import { useSiteContact } from "@/hooks/useSiteContact";
 import { telHref, whatsAppHref } from "@/lib/siteContact";
 import { SectionHeader } from "./SectionHeader";
+import { EnquiryServicesField } from "@/components/forms/EnquiryServicesField";
+import { EnquirySuccessDialog } from "@/components/forms/EnquirySuccessDialog";
+import { formatEnquiryServices } from "@/data/enquiryServices";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Name is too short").max(120),
@@ -34,7 +37,8 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
   const { company } = useCompanySection();
   const mapsUrl = getGoogleMapsPlaceUrl(company.googleBusinessUrl);
   const [loading, setLoading] = useState(false);
-  const [done, setDone] = useState(false);
+  const [successOpen, setSuccessOpen] = useState(false);
+  const [services, setServices] = useState<string[]>([]);
   const [form, setForm] = useState({
     name: "", mobile: "", email: "", company: "", requirement: "",
   });
@@ -52,13 +56,25 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
       });
       return;
     }
+    const hasServices = services.length > 0;
+    const hasRequirement = Boolean(parsed.data.requirement?.trim());
+    if (!hasServices && !hasRequirement) {
+      toast({
+        title: "Tell us what you need",
+        description: "Select at least one service or describe your requirement below.",
+        variant: "destructive",
+      });
+      return;
+    }
     setLoading(true);
+    const serviceLine = hasServices ? `Services: ${formatEnquiryServices(services)}` : null;
     const result = await submitLead({
       name: parsed.data.name,
       phone: parsed.data.mobile,
       email: parsed.data.email,
       company_name: parsed.data.company || null,
-      message: [parsed.data.company && `Company: ${parsed.data.company}`, parsed.data.requirement]
+      product_interest: hasServices ? formatEnquiryServices(services) : null,
+      message: [serviceLine, parsed.data.company && `Company: ${parsed.data.company}`, parsed.data.requirement]
         .filter(Boolean)
         .join("\n\n") || null,
       form_type: "contact",
@@ -74,11 +90,14 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
       return;
     }
     trackLeadConversion({ form_type: "contact", source: "website" });
-    setDone(true);
+    setSuccessOpen(true);
     setForm({ name: "", mobile: "", email: "", company: "", requirement: "" });
+    setServices([]);
   };
 
   return (
+    <>
+      <EnquirySuccessDialog open={successOpen} onOpenChange={setSuccessOpen} />
     <section id="contact" className="py-16 md:py-24 lg:py-28 bg-gradient-mesh">
       <div className="container">
         <SectionHeader
@@ -133,21 +152,6 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
             viewport={{ once: true }}
             className="lg:col-span-3 rounded-2xl border border-border bg-card p-6 md:p-8 shadow-card space-y-4"
           >
-            {done ? (
-              <div className="text-center py-10">
-                <div className="h-14 w-14 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto mb-4">
-                  <CheckCircle2 className="h-7 w-7" />
-                </div>
-                <h3 className="text-xl font-extrabold mb-2">Thank you!</h3>
-                <p className="text-muted-foreground text-sm mb-4">
-                  We've received your enquiry. Our team will get back to you shortly.
-                </p>
-                <Button variant="outline" type="button" onClick={() => setDone(false)}>
-                  Submit another
-                </Button>
-              </div>
-            ) : (
-              <>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <Label htmlFor="name">Name *</Label>
@@ -166,6 +170,7 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
                   <Label htmlFor="company">Company</Label>
                   <Input id="company" value={form.company} onChange={(e) => update("company", e.target.value)} placeholder="Company name" />
                 </div>
+                <EnquiryServicesField selected={services} onChange={setServices} required />
                 <div className="space-y-1.5">
                   <Label htmlFor="requirement">Requirement</Label>
                   <Textarea
@@ -180,8 +185,6 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
                   {loading ? <Loader2 className="animate-spin" /> : <Send />}
                   {loading ? "Submitting…" : "Submit Enquiry"}
                 </Button>
-              </>
-            )}
           </motion.form>
         </div>
 
@@ -192,5 +195,6 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
         )}
       </div>
     </section>
+    </>
   );
 };

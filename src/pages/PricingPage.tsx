@@ -10,6 +10,8 @@ import { ContactLeadCapture } from "@/components/home/ContactLeadCapture";
 import { PricingGrid } from "@/components/pricing/PricingGrid";
 import { usePricingPlans } from "@/hooks/usePricingPlans";
 import type { BillingCycle } from "@/data/pricingPlans";
+import { UNSPLASH } from "@/data/unsplashImages";
+import { MotionHeroIntro, PageHeroMedia } from "@/components/marketing/PageHeroMedia";
 
 const PricingPage = () => {
   const { plans, trial } = usePricingPlans();
@@ -25,21 +27,24 @@ const PricingPage = () => {
       <main className="min-h-screen bg-background">
         <Navbar />
 
-        <section className="relative pt-24 pb-12 md:pt-32 md:pb-16 overflow-hidden hero-bg">
-          <div className="absolute -top-20 -left-20 w-[28rem] h-[28rem] bg-brand-purple/20 rounded-full blur-3xl animate-float" />
-          <div className="absolute top-20 -right-20 w-[28rem] h-[28rem] bg-primary/20 rounded-full blur-3xl animate-float-delayed" />
-          <div className="absolute inset-0 grid-pattern opacity-40" />
-          <div className="container relative max-w-4xl text-center">
-            <p className="text-xs font-bold uppercase tracking-widest text-primary mb-3">Pricing</p>
-            <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-4">
-              Simple plans for <span className="gradient-brand-text">WhatsApp growth</span>
-            </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              Basic and Pro, billed monthly or yearly. Features that come with the plan are marked Included.
-              Extras are marked Additional add-on.
-            </p>
-          </div>
-        </section>
+        <PageHeroMedia image={UNSPLASH.whatsappMobile} imageAlt="WhatsApp marketing on mobile in India">
+          <MotionHeroIntro>
+            <div className="max-w-4xl text-center mx-auto">
+              <p className="text-xs font-bold uppercase tracking-widest text-primary mb-3">Pricing</p>
+              <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-4">
+                Simple plans for <span className="gradient-brand-text">WhatsApp growth</span>
+              </h1>
+              <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-3">
+                Basic and Pro, billed monthly or yearly. Features that come with the plan are marked Included.
+                Extras are marked Additional add-on.
+              </p>
+              <p className="text-sm text-muted-foreground max-w-xl mx-auto">
+                Transparent pricing for Indian businesses — start with a free trial, then scale broadcasts, Meta ads
+                leads and chatbot flows as your audience grows.
+              </p>
+            </div>
+          </MotionHeroIntro>
+        </PageHeroMedia>
 
         <section className="py-16 md:py-20">
           <div className="container">

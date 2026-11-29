@@ -1,8 +1,11 @@
+import { useEffect, useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ProjectPreview } from "@/components/works/ProjectPreview";
+import { resolveWorkDisplayImage } from "@/data/defaultWorks";
+import { workImageForCategory } from "@/data/unsplashImages";
 import type { WorkItem } from "@/lib/cms/types";
 import { WORK_CATEGORY_STYLES, WORK_GRADIENT_PALETTE } from "@/lib/works/constants";
 
@@ -31,11 +34,20 @@ function PreviewBadges({ category }: { category: string }) {
 
 export function WorkCard({ work, index = 0, compact = false }: WorkCardProps) {
   const gradient = WORK_GRADIENT_PALETTE[index % WORK_GRADIENT_PALETTE.length];
-  const hasImage = Boolean(work.imageUrl?.trim());
+  const resolvedSrc = resolveWorkDisplayImage(work);
+  const [heroSrc, setHeroSrc] = useState(resolvedSrc);
+  const [useScreenshotPreview, setUseScreenshotPreview] = useState(false);
+
+  useEffect(() => {
+    setHeroSrc(resolveWorkDisplayImage(work));
+    setUseScreenshotPreview(false);
+  }, [work.id, work.imageUrl, work.category, work.url]);
+
+  const showHeroImage = Boolean(heroSrc?.trim()) && !useScreenshotPreview;
 
   return (
     <Card className="group overflow-hidden rounded-2xl border border-border/60 bg-card shadow-md hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
-      {hasImage ? (
+      {showHeroImage ? (
         <a
           href={work.url}
           target="_blank"
@@ -43,13 +55,19 @@ export function WorkCard({ work, index = 0, compact = false }: WorkCardProps) {
           className={`relative block aspect-[16/10] min-h-[200px] overflow-hidden rounded-t-2xl bg-gradient-to-br ${gradient}`}
         >
           <img
-            src={work.imageUrl}
+            src={heroSrc}
             alt={`${work.title} preview`}
-            loading="lazy"
+            loading={index < 4 ? "eager" : "lazy"}
+            fetchPriority={index < 2 ? "high" : undefined}
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
-            onError={(e) => {
-              (e.currentTarget as HTMLImageElement).style.display = "none";
+            onError={() => {
+              const categoryFallback = workImageForCategory(work.category);
+              if (heroSrc !== categoryFallback) {
+                setHeroSrc(categoryFallback);
+                return;
+              }
+              setUseScreenshotPreview(true);
             }}
           />
           <div className="pointer-events-none absolute inset-0 rounded-t-2xl ring-1 ring-inset ring-black/5 dark:ring-white/10" />

@@ -1,4 +1,5 @@
 import type { BlogPost } from "@/types/geoPage";
+import { BLOG_COVER_IMAGES } from "@/data/unsplashImages";
 
 function slugify(title: string) {
   return title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");

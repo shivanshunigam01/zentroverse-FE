@@ -49,7 +49,7 @@ const THEMES = {
   RECEIPT: { primary: [5, 150, 105] as [number, number, number], label: "PAYMENT RECEIPT", sub: "Official Receipt" },
 };
 
-interface BuildArgs {
+export interface BuildArgs {
   kind: "INVOICE" | "QUOTATION" | "RECEIPT";
   settings: CompanySettings;
   customer: Customer | undefined;
@@ -57,7 +57,11 @@ interface BuildArgs {
   receipt?: Receipt;
 }
 
-export const downloadDocumentPdf = async ({ kind, settings, customer, doc, receipt }: BuildArgs) => {
+function documentFileName(kind: BuildArgs["kind"], doc: DocBase | Invoice, receipt?: Receipt) {
+  return kind === "RECEIPT" && receipt ? `receipt-${receipt.number}.pdf` : `${kind.toLowerCase()}-${doc.number || "draft"}.pdf`;
+}
+
+export const generateDocumentPdf = async ({ kind, settings, customer, doc, receipt }: BuildArgs) => {
   const pdf = new jsPDF({ unit: "pt", format: "a4" });
   const pageW = pdf.internal.pageSize.getWidth();
   const pageH = pdf.internal.pageSize.getHeight();
@@ -301,5 +305,32 @@ export const downloadDocumentPdf = async ({ kind, settings, customer, doc, recei
   pdf.setFontSize(8);
   pdf.text(settings.footerNote, pageW / 2, pageH - 10, { align: "center" });
 
-  pdf.save(kind === "RECEIPT" && receipt ? `receipt-${receipt.number}.pdf` : `${kind.toLowerCase()}-${doc.number}.pdf`);
+  return pdf;
+};
+
+export const downloadDocumentPdf = async (args: BuildArgs) => {
+  const pdf = await generateDocumentPdf(args);
+  pdf.save(documentFileName(args.kind, args.doc, args.receipt));
+};
+
+export const printDocumentPdf = async (args: BuildArgs) => {
+  const pdf = await generateDocumentPdf(args);
+  const blob = pdf.output("blob");
+  const url = URL.createObjectURL(blob);
+  const win = window.open(url, "_blank", "noopener,noreferrer");
+  if (!win) {
+    URL.revokeObjectURL(url);
+    throw new Error("Allow pop-ups to print this document.");
+  }
+  const cleanup = () => URL.revokeObjectURL(url);
+  win.addEventListener("load", () => {
+    win.focus();
+    win.print();
+    win.addEventListener("afterprint", cleanup, { once: true });
+  });
+};
+
+export const getDocumentPdfBlob = async (args: BuildArgs): Promise<{ blob: Blob; fileName: string }> => {
+  const pdf = await generateDocumentPdf(args);
+  return { blob: pdf.output("blob"), fileName: documentFileName(args.kind, args.doc, args.receipt) };
 };

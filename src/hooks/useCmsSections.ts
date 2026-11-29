@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { CMS_UPDATED_EVENT } from "@/contexts/CmsContext";
 import { fetchCmsSection } from "@/lib/cms/cmsApi";
 import { DEFAULT_CMS } from "@/lib/cms/defaults";
+import { resolvePublicWorks } from "@/data/defaultWorks";
+import { normalizeCompanyProfile } from "@/lib/cms/normalizeCompany";
 import type {
   CaseStudy,
   CompanyProfile,
@@ -20,12 +22,12 @@ function useSectionRefresh(refresh: () => void) {
 }
 
 export function useWorksSection() {
-  const [items, setItems] = useState<WorkItem[]>(DEFAULT_CMS.works);
+  const [items, setItems] = useState<WorkItem[]>(resolvePublicWorks(DEFAULT_CMS.works));
   const [loading, setLoading] = useState(true);
 
   const refresh = useCallback(async () => {
     const data = await fetchCmsSection("works");
-    if (data?.items) setItems(data.items as WorkItem[]);
+    if (data?.items) setItems(resolvePublicWorks(data.items as WorkItem[]));
     setLoading(false);
   }, []);
 
@@ -141,7 +143,7 @@ export function useCompanySection() {
 
   const refresh = useCallback(async () => {
     const data = await fetchCmsSection("company");
-    if (data?.company) setCompany(data.company);
+    if (data?.company) setCompany(normalizeCompanyProfile(data.company));
     setLoading(false);
   }, []);
 

@@ -1,7 +1,16 @@
+import {
+  CANONICAL_SITE_URL,
+  SITE_ADDRESS_MULTILINE,
+  SITE_EMAIL,
+  SITE_PHONE_DISPLAY,
+  SITE_SOCIAL_CMS,
+  SITE_WHATSAPP_DIGITS,
+} from "@/config/site";
 import { DEFAULT_WORKS } from "@/data/defaultWorks";
 import { HERO } from "@/data/homeContent";
 import { FAQ_ITEMS, META, BRAND_TAGLINE } from "@/data/seoContent";
 import { GOOGLE_BUSINESS_PROFILE_URL } from "@/lib/googleBusiness";
+import { normalizeCompanyProfile } from "@/lib/cms/normalizeCompany";
 import type { CmsContent } from "./types";
 
 export const CMS_CACHE_KEY = "zv_cms_cache";
@@ -16,15 +25,15 @@ export const DEFAULT_CMS: CmsContent = {
     title: META.title,
     description: META.description,
   },
-  company: {
+  company: normalizeCompanyProfile({
     legalName: "Zentroverse Global Pvt. Ltd.",
     tagline: BRAND_TAGLINE,
-    address: "2nd Floor, Bihar State Financial Corporation, Fraser Rd,\nOld Jakkanpur, Indira Nagar,\nPatna, Bihar 800001, India",
+    address: SITE_ADDRESS_MULTILINE,
     gstin: "10AACCZ7470L1Z3",
-    email: "digital@zentroverse.com",
-    website: "https://www.zentroverse.com",
-    phone: import.meta.env.VITE_CONTACT_PHONE?.trim() || "+91 99730 45587",
-    whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER?.trim() || "919973045587",
+    email: SITE_EMAIL,
+    website: CANONICAL_SITE_URL,
+    phone: import.meta.env.VITE_CONTACT_PHONE?.trim() || SITE_PHONE_DISPLAY,
+    whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER?.trim() || SITE_WHATSAPP_DIGITS,
     whatsappMessage: "Hi Zentroverse, I'd like to learn more about your business growth solutions.",
     hours: "Mon–Sat, 10am–7pm IST",
     bankName: "",
@@ -34,14 +43,8 @@ export const DEFAULT_CMS: CmsContent = {
     upi: "",
     googleBusinessUrl:
       import.meta.env.VITE_GOOGLE_BUSINESS_URL?.trim() || GOOGLE_BUSINESS_PROFILE_URL,
-    social: [
-      { platform: "linkedin", url: "" },
-      { platform: "instagram", url: "" },
-      { platform: "twitter", url: "" },
-      { platform: "facebook", url: "" },
-      { platform: "youtube", url: "" },
-    ],
-  },
+    social: SITE_SOCIAL_CMS,
+  }),
   galleryCategories: [
     "Client Meetings",
     "Dealer Events",
@@ -135,7 +138,40 @@ export const DEFAULT_CMS: CmsContent = {
       thumbnailUrl: "",
     },
   ],
-  gallery: [],
+  gallery: [
+    {
+      id: "gal-patna-hq",
+      category: "Team",
+      mediaType: "image",
+      url: "https://images.unsplash.com/photo-1596524430615-b46475dd0c66?auto=format&fit=crop&w=800&q=80",
+      caption: "Strategy and delivery sessions with MSME and dealer clients across Bihar.",
+      alt: "Indian city skyline representing Patna operations",
+    },
+    {
+      id: "gal-dealer-meet",
+      category: "Network",
+      mediaType: "image",
+      url: "https://images.unsplash.com/photo-1582510001155-0886fd67d7d4?auto=format&fit=crop&w=800&q=80",
+      caption: "On-ground market mapping and partner outreach in tier-2 Indian cities.",
+      alt: "Busy Indian marketplace",
+    },
+    {
+      id: "gal-digital-campaigns",
+      category: "Marketing",
+      mediaType: "image",
+      url: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+      caption: "Meta and Google Ads optimization with CRM-attributed ROI dashboards.",
+      alt: "Analytics dashboard on laptop",
+    },
+    {
+      id: "gal-automotive",
+      category: "Automotive",
+      mediaType: "image",
+      url: "https://images.unsplash.com/photo-1494976388531-105105bad957?auto=format&fit=crop&w=800&q=80",
+      caption: "Showroom-ready lead funnels for multi-brand dealerships in India.",
+      alt: "Cars at dealership",
+    },
+  ],
   productDemos: [],
   faqs: FAQ_ITEMS.map((f) => ({ ...f })),
   updatedAt: null,
