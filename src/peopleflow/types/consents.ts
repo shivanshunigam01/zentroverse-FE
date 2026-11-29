@@ -27,6 +27,7 @@ export type CandidateConsent = {
   mandate: ConsentMandateRef | null
   consentGiven: boolean
   consentStatement: string
+  consentVersion: string
   candidateConfirmed: boolean
   consentDate: string
   consentMethod: CandidateConsentMethod

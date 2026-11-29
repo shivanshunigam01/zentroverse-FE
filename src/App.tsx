@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Navigate, Route, Routes, useLocation, type Location } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams, type Location } from "react-router-dom";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -79,6 +79,11 @@ import ZentroFlowJobs from "./pages/zentroflow/ZentroFlowJobs.tsx";
 import ZentroFlowSettings, { ZentroFlowAutomations } from "./pages/zentroflow/ZentroFlowSettings.tsx";
 
 const PeopleflowRoot = lazy(() => import("./peopleflow/PeopleflowRoot.tsx"));
+
+function LegacyAiInterviewRedirect() {
+  const { token } = useParams<{ token: string }>();
+  return <Navigate to={`/hr/ai-interview/${encodeURIComponent(token ?? "")}`} replace />;
+}
 
 const queryClient = new QueryClient();
 
@@ -163,6 +168,7 @@ const AppRoutes = () => {
           <Route path="settings" element={<ZentroFlowSettings />} />
         </Route>
         <Route path="/hr" element={<Navigate to="/hr/dashboard" replace />} />
+        <Route path="/ai-interview/:token" element={<LegacyAiInterviewRedirect />} />
         <Route
           path="/hr/*"
           element={

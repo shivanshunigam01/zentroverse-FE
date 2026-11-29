@@ -228,6 +228,7 @@ export function InterviewList() {
                       <TableHead>Candidate</TableHead>
                       <TableHead>When</TableHead>
                       <TableHead>Status</TableHead>
+                      <TableHead>Client feedback deadline</TableHead>
                       <TableHead>Decision</TableHead>
                       <TableHead className="text-right">Actions</TableHead>
                     </TableRow>
@@ -253,6 +254,17 @@ export function InterviewList() {
                             label={interview.statusLabel}
                             tone={interviewStatusTone(interview.status)}
                           />
+                        </TableCell>
+                        <TableCell>
+                          {interview.feedbackDeadlineStatus === "OVERDUE" ? (
+                            <StatusBadge label={`Overdue · ${interview.nextActionDeadline}`} tone="danger" />
+                          ) : interview.feedbackDeadlineStatus === "DUE_TODAY" ? (
+                            <StatusBadge label="Due today" tone="warning" />
+                          ) : interview.feedbackDeadlineStatus === "UPCOMING" ? (
+                            <span className="text-sm text-muted-foreground">{interview.nextActionDeadline}</span>
+                          ) : (
+                            <span className="text-sm text-muted-foreground">—</span>
+                          )}
                         </TableCell>
                         <TableCell>
                           {interview.decision ? (

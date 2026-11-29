@@ -12,6 +12,13 @@ export const mandateFormSchema = z
   .object({
     clientId: z.string().min(1, "Select a client"),
     agreementId: z.string().min(1, "Select an agreement"),
+    clientApprovalName: z.string().trim().max(160).optional(),
+    clientApprovalTitle: z.string().trim().max(160).optional(),
+    clientApprovalEmail: z.union([z.string().email("Enter a valid email"), z.literal("")]).optional(),
+    clientApprovalDate: z.string().optional(),
+    clientApprovalEvidenceUrl: z.string().trim().max(500).optional().refine((value) => !value || /^https?:\/\//i.test(value), "Enter a signed approval or written authorization URL"),
+    clientApprovalTypedName: z.string().trim().max(160).optional(),
+    clientApprovalConfirmed: z.boolean(),
     position: z.string().trim().min(2, "Enter a position").max(160),
     department: z.string().trim().max(120).optional(),
     employmentType: z.enum(EMPLOYMENT_TYPES),
@@ -68,6 +75,14 @@ export const mandateFormSchema = z
         message: "Percentage fee cannot exceed 100",
         path: ["recruitmentFee"],
       })
+    }
+    if (value.status === "APPROVED" || value.status === "OPEN") {
+      if (!value.clientApprovalName?.trim()) ctx.addIssue({ code: "custom", message: "Enter the client approver's name", path: ["clientApprovalName"] })
+      if (!value.clientApprovalEmail?.trim()) ctx.addIssue({ code: "custom", message: "Enter the client approver's email", path: ["clientApprovalEmail"] })
+      if (!value.clientApprovalDate) ctx.addIssue({ code: "custom", message: "Record the approval date", path: ["clientApprovalDate"] })
+      if (!value.clientApprovalEvidenceUrl?.trim()) ctx.addIssue({ code: "custom", message: "Add the signed approval or written authorization link", path: ["clientApprovalEvidenceUrl"] })
+      if (value.clientApprovalName?.trim() !== value.clientApprovalTypedName?.trim()) ctx.addIssue({ code: "custom", message: "Type the client's full name to confirm the recorded sign-off", path: ["clientApprovalTypedName"] })
+      if (!value.clientApprovalConfirmed) ctx.addIssue({ code: "custom", message: "Confirm the client approved these role and commercial details", path: ["clientApprovalConfirmed"] })
     }
   })
 

@@ -20,6 +20,7 @@ import { Input } from "@hr/components/ui/input"
 import { Spinner } from "@hr/components/ui/spinner"
 import { Switch } from "@hr/components/ui/switch"
 import { Textarea } from "@hr/components/ui/textarea"
+import { useAuthStore } from "@hr/store/auth-store"
 import {
   REPLACEMENT_REASON_LABELS,
   REPLACEMENT_REASONS,
@@ -56,6 +57,8 @@ function compact(value?: string) {
 }
 
 export function ReplacementForm({ replacementId }: { replacementId?: string }) {
+  const currentRole = useAuthStore((state) => state.user?.role ?? "EMPLOYEE")
+  const canOverrideEligibility = currentRole === "SUPER_ADMIN" || currentRole === "HR_ADMIN"
   const router = useRouter()
   const searchParams = useSearchParams()
   const queryClient = useQueryClient()
@@ -89,6 +92,7 @@ export function ReplacementForm({ replacementId }: { replacementId?: string }) {
     restructuring: false,
     unsafeConditions: false,
     clientMisconduct: false,
+    otherClientCaused: false,
   }
 
   const form = useAppForm(replacementFormSchema, {
@@ -101,6 +105,8 @@ export function ReplacementForm({ replacementId }: { replacementId?: string }) {
       closedAt: "",
       exclusions: emptyExclusions,
       manualOverride: false,
+      eligibilityEvidenceUrl: "",
+      eligibilityReviewNotes: "",
       remarks: "",
     },
   })
@@ -117,6 +123,8 @@ export function ReplacementForm({ replacementId }: { replacementId?: string }) {
       closedAt: replacement.closedAt,
       exclusions: { ...emptyExclusions, ...(replacement.exclusions ?? {}) },
       manualOverride: Boolean(replacement.manualOverride),
+      eligibilityEvidenceUrl: replacement.eligibilityBasis?.evidenceUrl ?? "",
+      eligibilityReviewNotes: replacement.eligibilityBasis?.reviewNotes ?? "",
       remarks: replacement.remarks,
     })
   }, [form, replacementQuery.data])
@@ -132,6 +140,8 @@ export function ReplacementForm({ replacementId }: { replacementId?: string }) {
       closedAt: compact(values.closedAt),
       exclusions: values.exclusions,
       manualOverride: values.manualOverride,
+      eligibilityEvidenceUrl: compact(values.eligibilityEvidenceUrl),
+      eligibilityReviewNotes: compact(values.eligibilityReviewNotes),
       remarks: compact(values.remarks) ?? "",
     }
 
@@ -210,6 +220,17 @@ export function ReplacementForm({ replacementId }: { replacementId?: string }) {
                         <li key={reason}>{reason}</li>
                       ))}
                     </ul>
+                  ) : null}
+                  {replacementQuery.data.eligibilityBasis ? (
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      Agreement {replacementQuery.data.eligibilityBasis.agreementNumber || "not verified"} · {replacementQuery.data.eligibilityBasis.replacementPeriodDays ?? "—"} guarantee days · invoice status {replacementQuery.data.eligibilityBasis.invoicePaymentStatus.replaceAll("_", " ").toLowerCase()} · {replacementQuery.data.eligibilityBasis.priorFreeReplacements} prior free replacement(s)
+                    </p>
+                  ) : null}
+                  {replacementQuery.data.eligibilityBasis?.evidenceUrl ? (
+                    <a className="mt-2 inline-block text-sm underline" href={replacementQuery.data.eligibilityBasis.evidenceUrl} target="_blank" rel="noopener noreferrer">View eligibility evidence</a>
+                  ) : null}
+                  {replacementQuery.data.eligibilityBasis?.reviewNotes ? (
+                    <p className="mt-2 text-sm">Review notes: {replacementQuery.data.eligibilityBasis.reviewNotes}</p>
                   ) : null}
                 </AlertDescription>
               </Alert>
@@ -324,16 +345,30 @@ export function ReplacementForm({ replacementId }: { replacementId?: string }) {
                 </div>
               </div>
 
-              <Field orientation="horizontal">
-                <Controller
-                  control={form.control}
-                  name="manualOverride"
-                  render={({ field }) => (
-                    <Switch checked={field.value} onCheckedChange={field.onChange} />
-                  )}
-                />
-                <FieldLabel htmlFor="manualOverride">Manual override eligibility</FieldLabel>
+              <Field>
+                <FieldLabel htmlFor="eligibilityEvidenceUrl">Eligibility evidence URL</FieldLabel>
+                <Input id="eligibilityEvidenceUrl" type="url" placeholder="https://secure-document-link" {...form.register("eligibilityEvidenceUrl")} />
+                <p className="text-xs text-muted-foreground">Link to the signed terms, payment proof, or client evidence used to assess this request.</p>
               </Field>
+
+              {canOverrideEligibility ? (
+                <>
+                  <Field>
+                    <FieldLabel htmlFor="eligibilityReviewNotes">Eligibility review / override notes</FieldLabel>
+                    <Textarea id="eligibilityReviewNotes" rows={3} placeholder="Record the review decision and reason for any exception" {...form.register("eligibilityReviewNotes")} />
+                  </Field>
+                  <Field orientation="horizontal">
+                    <Controller
+                      control={form.control}
+                      name="manualOverride"
+                      render={({ field }) => (
+                        <Switch checked={field.value} onCheckedChange={field.onChange} />
+                      )}
+                    />
+                    <FieldLabel htmlFor="manualOverride">Approve an eligibility exception</FieldLabel>
+                  </Field>
+                </>
+              ) : null}
 
               <Field>
                 <FieldLabel htmlFor="remarks">Remarks</FieldLabel>

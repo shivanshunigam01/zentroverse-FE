@@ -76,6 +76,13 @@ export function MandateForm({ mandateId }: { mandateId?: string }) {
     defaultValues: {
       clientId: searchParams.get("clientId") ?? "",
       agreementId: searchParams.get("agreementId") ?? "",
+      clientApprovalName: "",
+      clientApprovalTitle: "",
+      clientApprovalEmail: "",
+      clientApprovalDate: "",
+      clientApprovalEvidenceUrl: "",
+      clientApprovalTypedName: "",
+      clientApprovalConfirmed: false,
       position: "",
       department: "",
       employmentType: "full_time",
@@ -147,6 +154,13 @@ export function MandateForm({ mandateId }: { mandateId?: string }) {
     form.reset({
       clientId: mandate.clientId,
       agreementId: mandate.agreementId,
+      clientApprovalName: mandate.clientApproval?.name ?? "",
+      clientApprovalTitle: mandate.clientApproval?.title ?? "",
+      clientApprovalEmail: mandate.clientApproval?.email ?? "",
+      clientApprovalDate: mandate.clientApproval?.approvedAt ?? "",
+      clientApprovalEvidenceUrl: mandate.clientApproval?.evidenceUrl ?? "",
+      clientApprovalTypedName: mandate.clientApproval?.typedName ?? "",
+      clientApprovalConfirmed: Boolean(mandate.clientApproval?.consentConfirmed),
       position: mandate.position,
       department: mandate.department,
       employmentType: EMPLOYMENT_TYPES.includes(mandate.employmentType as never)
@@ -214,6 +228,15 @@ export function MandateForm({ mandateId }: { mandateId?: string }) {
     const body: MandatePayload = {
       clientId: values.clientId,
       agreementId: values.agreementId,
+      clientApproval: {
+        name: compact(values.clientApprovalName),
+        title: compact(values.clientApprovalTitle),
+        email: compact(values.clientApprovalEmail),
+        approvedAt: compact(values.clientApprovalDate),
+        evidenceUrl: compact(values.clientApprovalEvidenceUrl),
+        typedName: compact(values.clientApprovalTypedName),
+        consentConfirmed: values.clientApprovalConfirmed,
+      },
       position: values.position,
       department: compact(values.department),
       employmentType: values.employmentType,
@@ -311,6 +334,25 @@ export function MandateForm({ mandateId }: { mandateId?: string }) {
             ) : null}
 
             <FieldGroup>
+              <section className="space-y-4 rounded-xl border p-4">
+                <div>
+                  <h3 className="text-sm font-semibold">Client mandate approval</h3>
+                  <p className="text-sm text-muted-foreground">Required before this mandate can be approved or opened for sourcing. Keep a link to the signed brief or written client authorization.</p>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Field data-invalid={!!errors.clientApprovalName || undefined}><FieldLabel htmlFor="clientApprovalName">Client approver name</FieldLabel><Input id="clientApprovalName" {...form.register("clientApprovalName")} /><FieldError errors={[errors.clientApprovalName]} /></Field>
+                  <Field><FieldLabel htmlFor="clientApprovalTitle">Client approver title</FieldLabel><Input id="clientApprovalTitle" {...form.register("clientApprovalTitle")} /></Field>
+                  <Field data-invalid={!!errors.clientApprovalEmail || undefined}><FieldLabel htmlFor="clientApprovalEmail">Client approver email</FieldLabel><Input id="clientApprovalEmail" type="email" {...form.register("clientApprovalEmail")} /><FieldError errors={[errors.clientApprovalEmail]} /></Field>
+                  <Field data-invalid={!!errors.clientApprovalDate || undefined}><FieldLabel htmlFor="clientApprovalDate">Client approval date</FieldLabel><Input id="clientApprovalDate" type="date" {...form.register("clientApprovalDate")} /><FieldError errors={[errors.clientApprovalDate]} /></Field>
+                  <Field data-invalid={!!errors.clientApprovalEvidenceUrl || undefined} className="sm:col-span-2"><FieldLabel htmlFor="clientApprovalEvidenceUrl">Signed approval / written authorization URL</FieldLabel><Input id="clientApprovalEvidenceUrl" type="url" placeholder="https://..." {...form.register("clientApprovalEvidenceUrl")} /><FieldError errors={[errors.clientApprovalEvidenceUrl]} /></Field>
+                  <Field data-invalid={!!errors.clientApprovalTypedName || undefined}><FieldLabel htmlFor="clientApprovalTypedName">Recorded client signature</FieldLabel><Input id="clientApprovalTypedName" placeholder="Type the approver's full name" {...form.register("clientApprovalTypedName")} /><FieldError errors={[errors.clientApprovalTypedName]} /></Field>
+                </div>
+                <Field data-invalid={!!errors.clientApprovalConfirmed || undefined}>
+                  <label className="flex items-start gap-2 text-sm"><Controller control={form.control} name="clientApprovalConfirmed" render={({ field }) => <Checkbox checked={field.value} onCheckedChange={(checked) => field.onChange(Boolean(checked))} />} /> I confirm the client approved this role and its stated compensation and working conditions.</label>
+                  <FieldError errors={[errors.clientApprovalConfirmed]} />
+                </Field>
+              </section>
+
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field data-invalid={!!errors.clientId || undefined}>
                   <FieldLabel htmlFor="clientId" required>

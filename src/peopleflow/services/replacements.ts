@@ -22,6 +22,8 @@ export type ReplacementPayload = {
   closedAt?: string
   exclusions?: Record<string, boolean>
   manualOverride?: boolean
+  eligibilityEvidenceUrl?: string
+  eligibilityReviewNotes?: string
   remarks?: string
 }
 

@@ -71,8 +71,19 @@ export const clientFormSchema = z.object({
   status: z.enum(CLIENT_STATUSES),
   onboardingStatus: z.enum(CLIENT_ONBOARDING_STATUSES),
   KYCStatus: z.enum(CLIENT_KYC_STATUSES),
+  kycEvidence: z.array(z.object({
+    id: z.string().optional(),
+    documentType: z.string().trim().max(100),
+    fileName: z.string().trim().max(200).optional(),
+    evidenceUrl: z.string().trim().max(500).refine((value) => !value || /^https?:\/\//i.test(value), {
+      message: "Evidence link must use HTTP or HTTPS",
+    }),
+    status: z.enum(["PENDING", "VERIFIED", "REJECTED"]),
+    reviewNotes: z.string().trim().max(1000).optional(),
+  })).max(20).optional(),
   invoiceSubmissionProcess: z.string().trim().max(1000).optional(),
   purchaseOrderRequired: z.boolean(),
+  purchaseOrderRequirements: z.string().trim().max(1000).optional(),
   vendorCode: z.string().trim().max(100).optional(),
   paymentCycleDays: z.coerce.number().int().min(0).max(365),
   authorizedSignatory: z.string().trim().max(160).optional(),
@@ -80,6 +91,29 @@ export const clientFormSchema = z.object({
   termsApproved: z.boolean(),
   termsApprovedAt: z.string().optional(),
   notes: z.string().trim().max(4000).optional(),
+}).superRefine((client, ctx) => {
+  if (client.onboardingStatus !== "COMPLETED") return
+
+  const required: Array<[keyof typeof client, string]> = [
+    ["invoiceSubmissionProcess", "Document the invoice submission process"],
+    ["authorizedSignatory", "Enter the authorized signatory"],
+    ["escalationContact", "Enter the escalation contact"],
+  ]
+  for (const [key, message] of required) {
+    if (!String(client[key] ?? "").trim()) ctx.addIssue({ code: "custom", path: [key], message })
+  }
+  if (client.purchaseOrderRequired && !client.purchaseOrderRequirements?.trim()) {
+    ctx.addIssue({ code: "custom", path: ["purchaseOrderRequirements"], message: "Describe the PO/vendor-code requirements" })
+  }
+  if (client.KYCStatus !== "VERIFIED") {
+    ctx.addIssue({ code: "custom", path: ["KYCStatus"], message: "Verify KYC before completing onboarding" })
+  }
+  if (!client.kycEvidence?.some((evidence) => evidence.status === "VERIFIED" && evidence.evidenceUrl.trim())) {
+    ctx.addIssue({ code: "custom", path: ["kycEvidence"], message: "Add at least one verified KYC evidence document" })
+  }
+  if (!client.termsApproved) {
+    ctx.addIssue({ code: "custom", path: ["termsApproved"], message: "Confirm KYC and commercial terms approval" })
+  }
 })
 
 export type ClientFormValues = z.infer<typeof clientFormSchema>

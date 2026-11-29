@@ -103,7 +103,7 @@ export function CareerJobPage({ mandateId }: { mandateId: string }) {
           <ListSection title="Critical requirements" items={job.criticalRequirements} />
           <ListSection title="Interview process" items={job.interviewProcess} />
         </div>
-        <CareerApplyForm mandateId={mandateId} companyName={job.companyName} />
+        <CareerApplyForm mandateId={mandateId} companyName={job.companyName} position={job.position} />
       </div>
     </div>
   )

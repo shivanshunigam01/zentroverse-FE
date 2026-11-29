@@ -370,6 +370,9 @@ export function InterviewForm({ interviewId }: { interviewId?: string }) {
               <Field>
                 <FieldLabel htmlFor="nextActionDeadline">Client feedback deadline</FieldLabel>
                 <Input id="nextActionDeadline" type="date" {...form.register("nextActionDeadline")} />
+                <p className="text-xs text-muted-foreground">
+                  Assigned recruiters and interviewers get reminders before the deadline. Overdue feedback is escalated to HR, managers, and admins.
+                </p>
               </Field>
             </FieldGroup>
 

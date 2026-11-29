@@ -26,6 +26,10 @@ export type AgreementPayload = {
   replacementPeriodDays?: number
   status?: ClientAgreement["status"]
   signedDocument?: string | { fileUrl: string; fileName?: string } | null
+  agreementText?: string
+  additionalTerms?: string
+  clientSignature?: { name: string; title?: string; email: string; typedName: string; consentConfirmed: true }
+  agencySignatureConfirmed?: true
 }
 
 export async function listAgreements(query: AgreementListQuery = {}) {

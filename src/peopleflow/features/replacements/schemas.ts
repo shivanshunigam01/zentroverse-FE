@@ -13,6 +13,7 @@ const exclusionsSchema = z.object({
   restructuring: z.boolean(),
   unsafeConditions: z.boolean(),
   clientMisconduct: z.boolean(),
+  otherClientCaused: z.boolean(),
 })
 
 export const replacementFormSchema = z
@@ -25,6 +26,8 @@ export const replacementFormSchema = z
     closedAt: z.string().optional(),
     exclusions: exclusionsSchema,
     manualOverride: z.boolean(),
+    eligibilityEvidenceUrl: z.string().trim().max(500).optional(),
+    eligibilityReviewNotes: z.string().trim().max(4000).optional(),
     remarks: z.string().max(4000).optional(),
   })
   .superRefine((value, ctx) => {
@@ -34,6 +37,12 @@ export const replacementFormSchema = z
         path: ["replacementCandidateId"],
         message: "Select the replacement candidate",
       })
+    }
+    if (value.manualOverride && !value.eligibilityEvidenceUrl?.trim()) {
+      ctx.addIssue({ code: "custom", path: ["eligibilityEvidenceUrl"], message: "Evidence is required for an eligibility exception" })
+    }
+    if (value.manualOverride && !value.eligibilityReviewNotes?.trim()) {
+      ctx.addIssue({ code: "custom", path: ["eligibilityReviewNotes"], message: "Explain the eligibility exception" })
     }
   })
 
@@ -50,4 +59,5 @@ export const REPLACEMENT_EXCLUSION_FIELDS = [
   ["restructuring", "Restructuring"],
   ["unsafeConditions", "Unsafe conditions"],
   ["clientMisconduct", "Client misconduct"],
+  ["otherClientCaused", "Other client-caused condition"],
 ] as const

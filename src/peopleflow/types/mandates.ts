@@ -25,6 +25,17 @@ export type MandateUserRef = {
   role: string
 }
 
+export type MandateClientApproval = {
+  name: string
+  title: string
+  email: string
+  typedName: string
+  approvedAt: string
+  evidenceUrl: string
+  consentConfirmed: boolean
+  recordedBy: MandateUserRef | null
+}
+
 export type RecruitmentMandate = {
   id: string
   organizationId: string
@@ -32,6 +43,7 @@ export type RecruitmentMandate = {
   client: MandateClientRef | null
   agreementId: string
   agreement: MandateAgreementRef | null
+  clientApproval: MandateClientApproval
   mandateNumber: string
   position: string
   department: string
