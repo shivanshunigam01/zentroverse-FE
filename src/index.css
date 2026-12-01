@@ -125,12 +125,25 @@
     width: 100%;
     max-width: none;
     height: auto;
-    min-height: 0;
+    min-height: min(56.25vw, 72vh);
+    aspect-ratio: 16 / 9;
     max-height: none;
     margin: 0;
     padding: 0;
-    overflow: visible;
+    overflow: hidden;
     background: #ffffff;
+  }
+
+  @media (max-width: 1023px) {
+    .cinematic-hero {
+      aspect-ratio: 9 / 16;
+      min-height: min(120vw, 78vh);
+    }
+  }
+
+  #root {
+    min-height: 100vh;
+    min-height: 100dvh;
   }
 
   .cinematic-hero video,
