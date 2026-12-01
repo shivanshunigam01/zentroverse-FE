@@ -14,6 +14,8 @@ import { trackLeadConversion } from "@/lib/leadConversion";
 import { AUDIT_TYPES, BUSINESS_TYPES } from "@/data/homeContent";
 import { SectionHeader } from "./SectionHeader";
 import { EnquirySuccessDialog } from "@/components/forms/EnquirySuccessDialog";
+import { siteFormCardClass, siteFormGridClass, siteFormSubmitClass } from "@/lib/formControlStyles";
+import { cn } from "@/lib/utils";
 
 const schema = z.object({
   name: z.string().trim().min(2).max(120),
@@ -72,7 +74,7 @@ export const FreeAuditSection = () => {
         description="Our team will contact you within 24 hours with next steps."
       />
     <section id="audit" className="py-16 md:py-24 bg-muted/30">
-      <div className="container max-w-4xl">
+      <div className="container min-w-0 max-w-4xl px-4 sm:px-6">
         <SectionHeader
           eyebrow="Free Audit"
           title="Get a Free Business Growth Audit"
@@ -83,9 +85,9 @@ export const FreeAuditSection = () => {
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="rounded-2xl border border-border bg-card p-6 md:p-8 shadow-card"
+          className={cn(siteFormCardClass, "p-4 sm:p-6 md:p-8")}
         >
-            <form onSubmit={onSubmit} className="grid sm:grid-cols-2 gap-4">
+            <form onSubmit={onSubmit} className={siteFormGridClass}>
               <div className="space-y-1.5">
                 <Label htmlFor="audit-name">Name *</Label>
                 <Input id="audit-name" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
@@ -125,7 +127,7 @@ export const FreeAuditSection = () => {
                 <Textarea id="audit-msg" rows={3} value={form.message} onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))} />
               </div>
               <div className="sm:col-span-2">
-                <Button type="submit" variant="hero" size="lg" className="w-full sm:w-auto" disabled={loading}>
+                <Button type="submit" variant="hero" size="lg" className={siteFormSubmitClass} disabled={loading}>
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                   Request Free Audit
                 </Button>

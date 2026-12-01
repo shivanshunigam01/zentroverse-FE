@@ -44,6 +44,8 @@
 
     --radius: 1rem;
 
+    --site-navbar-height: 4.25rem;
+
     /* Gradients */
     --gradient-brand: linear-gradient(135deg, hsl(268 75% 52%) 0%, hsl(218 100% 58%) 50%, hsl(320 75% 60%) 100%);
     --gradient-primary: linear-gradient(135deg, hsl(197 100% 56%) 0%, hsl(221 68% 48%) 45%, hsl(246 58% 38%) 100%);
@@ -86,6 +88,12 @@
     --warning-foreground: 43 77% 14%;
     --danger: 0 82% 65%;
   }
+
+  @media (min-width: 768px) {
+    :root {
+      --site-navbar-height: 4.75rem;
+    }
+  }
 }
 
 @layer base {
@@ -111,6 +119,40 @@
 }
 
 @layer components {
+  .cinematic-hero {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    background: #ffffff;
+  }
+
+  .cinematic-hero video,
+  .cinematic-hero img.cinematic-hero__media {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
+    opacity: 1;
+    filter: none;
+    transform: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    vertical-align: top;
+  }
+
   .gradient-text {
     background: var(--gradient-text);
     -webkit-background-clip: text;
@@ -302,6 +344,17 @@
     border: 1px solid hsl(var(--border));
     box-shadow: var(--shadow-card);
     backdrop-filter: blur(12px);
+  }
+
+  form.site-form,
+  .site-form {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .site-form-grid > * {
+    min-width: 0;
   }
 }
 

@@ -13,6 +13,8 @@ import { CANONICAL_SITE_URL } from "@/config/site";
 import { useSiteContact } from "@/hooks/useSiteContact";
 import { telHref, whatsAppHref } from "@/lib/siteContact";
 import { trackCallClick, trackWhatsAppClick } from "@/lib/leadConversion";
+import { siteFormCardClass } from "@/lib/formControlStyles";
+import { cn } from "@/lib/utils";
 
 const SERVICES = [
   { title: "SEO Services", desc: "On-page, technical SEO and content strategy for long-term organic leads." },
@@ -77,11 +79,11 @@ export default function DigitalMarketingLandingPage() {
     <>
       <SeoHead title={seo.title} description={seo.description} path="/lp/digital-marketing" />
       <JsonLd data={schemas} />
-      <main className="min-h-screen bg-background">
+      <main className="min-h-screen overflow-x-hidden bg-background">
         <Navbar />
         <section className="pt-24 pb-12 md:pt-28 hero-bg">
-          <div className="container max-w-5xl grid lg:grid-cols-2 gap-10 items-start">
-            <div>
+          <div className="container grid w-full min-w-0 max-w-5xl grid-cols-1 items-start gap-10 lg:grid-cols-2 [&>div]:min-w-0">
+            <div className="min-w-0">
               <p className="text-xs font-bold uppercase tracking-widest text-primary mb-3">Digital Marketing</p>
               <h1 className="text-3xl md:text-4xl font-extrabold leading-tight mb-4">{seo.h1}</h1>
               <p className="text-muted-foreground text-lg mb-6">
@@ -112,7 +114,7 @@ export default function DigitalMarketingLandingPage() {
                 <Link to="/privacy-policy" className="underline hover:text-primary">Privacy policy</Link> — we never share your details.
               </p>
             </div>
-            <div id="lp-form" className="rounded-2xl border bg-card p-6 shadow-card">
+            <div id="lp-form" className={cn(siteFormCardClass, "p-4 sm:p-6")}>
               <h2 className="text-lg font-bold mb-1">Book a free consultation</h2>
               <p className="text-sm text-muted-foreground mb-4">Short form — we respond within 24 hours.</p>
               <SolutionLeadForm

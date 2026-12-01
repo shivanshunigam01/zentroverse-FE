@@ -9,7 +9,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(({ classNa
   return (
     <textarea
       className={cn(
-        "flex min-h-[80px] w-full rounded-md px-3 py-2 text-sm placeholder:text-muted-foreground",
+        "flex min-h-[80px] w-full min-w-0 max-w-full rounded-md px-3 py-2 text-sm placeholder:text-muted-foreground",
         formControlRingClass,
         className,
       )}

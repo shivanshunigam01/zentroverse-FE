@@ -18,7 +18,7 @@ const SelectTrigger = React.forwardRef<
   <SelectPrimitive.Trigger
     ref={ref}
     className={cn(
-      "flex h-10 w-full items-center justify-between rounded-md px-3 py-2 text-sm placeholder:text-muted-foreground [&>span]:line-clamp-1",
+      "flex h-10 w-full min-w-0 max-w-full items-center justify-between rounded-md px-3 py-2 text-sm placeholder:text-muted-foreground [&>span]:line-clamp-1",
       formControlRingClass,
       className,
     )}

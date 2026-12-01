@@ -2,6 +2,13 @@
 
 export const CHANNEL_EXPANSION_CANONICAL = "/services/network-expansion";
 
+/** Homepage / marketing banners (Cloudinary, no transforms). */
+export const CHANNEL_EXPANSION_HERO_DESKTOP =
+  "https://res.cloudinary.com/pg8p34eu/image/upload/v1796116577/Zentroverse_Channel_Expansion_in_India.png";
+
+export const CHANNEL_EXPANSION_HERO_MOBILE =
+  "https://res.cloudinary.com/pg8p34eu/image/upload/v1796116701/8e5bab8f-7a5c-4ae5-b82d-5fc51dcde6d3.png";
+
 export const CHANNEL_EXPANSION_SEO = {
   title: "Channel Expansion & Dealer Network Development | Zentroverse Global",
   description:

@@ -11,6 +11,7 @@ import { PageHeroMedia } from "@/components/marketing/PageHeroMedia";
 import { BajajEngagementCallout } from "@/components/services/BajajEngagementCallout";
 import {
   CHANNEL_EXPANSION_CANONICAL,
+  CHANNEL_EXPANSION_HERO_DESKTOP,
   CHANNEL_EXPANSION_DELIVERABLES,
   CHANNEL_EXPANSION_INTRO,
   CHANNEL_EXPANSION_PILLARS,
@@ -68,10 +69,10 @@ export default function ChannelExpansionLandingPage() {
         ]}
       />
 
-      <main className="min-h-screen bg-background">
+      <main className="min-h-screen overflow-x-hidden bg-background">
         <Navbar />
         <PageHeroMedia
-          image="/images/channel-expansion/hero.jpg"
+          image={CHANNEL_EXPANSION_HERO_DESKTOP}
           imageAlt="Channel expansion and dealer network development across India"
         >
           <p className="text-xs font-bold uppercase tracking-widest text-primary mb-3">Services</p>
@@ -153,14 +154,27 @@ export default function ChannelExpansionLandingPage() {
           <BajajEngagementCallout />
         </section>
 
-        <section className="py-14 md:py-20 container">
-          <h2 className="text-2xl font-extrabold mb-8 text-center">Start your channel expansion journey</h2>
-          <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            <div id="brand-enquiry">
-              <ChannelExpansionBrandForm />
+        <section
+          id="channel-expansion-forms"
+          className="py-16 md:py-24 bg-gradient-to-b from-muted/25 via-background to-muted/20 border-y border-border/50"
+        >
+          <div className="container max-w-full px-4 sm:px-6">
+            <div className="mx-auto mb-10 max-w-2xl text-center md:mb-12">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary mb-2">Get started</p>
+              <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight">
+                Start your channel expansion journey
+              </h2>
+              <p className="text-sm md:text-base text-muted-foreground mt-3 leading-relaxed">
+                Share your expansion goals as a brand, or register your interest as a prospective channel partner.
+              </p>
             </div>
-            <div id="partner-register">
-              <ChannelExpansionPartnerForm />
+            <div className="mx-auto grid w-full min-w-0 max-w-6xl grid-cols-1 items-stretch gap-8 lg:grid-cols-2 lg:gap-10">
+              <div id="brand-enquiry" className="min-w-0 w-full scroll-mt-28">
+                <ChannelExpansionBrandForm />
+              </div>
+              <div id="partner-register" className="min-w-0 w-full scroll-mt-28">
+                <ChannelExpansionPartnerForm />
+              </div>
             </div>
           </div>
         </section>

@@ -9,6 +9,8 @@ import { toast } from "@/hooks/use-toast";
 import { submitLead } from "@/integrations/supabase/client";
 import { trackLeadConversion } from "@/lib/leadConversion";
 import { EnquirySuccessDialog } from "@/components/forms/EnquirySuccessDialog";
+import { siteFormClass, siteFormGridClass, siteFormSubmitClass } from "@/lib/formControlStyles";
+import { cn } from "@/lib/utils";
 
 const schema = z.object({
   name: z.string().trim().min(2),
@@ -66,7 +68,10 @@ export const SolutionLeadForm = ({ productInterest, source = "solution-page", co
         onOpenChange={setSuccessOpen}
         description="We've received your request. Our team will contact you within 24 hours."
       />
-    <form onSubmit={onSubmit} className={`grid gap-3 ${compact ? "sm:grid-cols-2" : ""}`}>
+    <form
+      onSubmit={onSubmit}
+      className={cn(siteFormClass, compact ? siteFormGridClass : "grid grid-cols-1 gap-3")}
+    >
       <div className="space-y-1.5">
         <Label>Name *</Label>
         <Input value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} required />
@@ -86,7 +91,7 @@ export const SolutionLeadForm = ({ productInterest, source = "solution-page", co
         </div>
       )}
       <div className={compact ? "sm:col-span-2" : ""}>
-        <Button type="submit" variant="hero" className="w-full" disabled={loading}>
+        <Button type="submit" variant="hero" className={siteFormSubmitClass} disabled={loading}>
           {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
           Request Consultation
         </Button>

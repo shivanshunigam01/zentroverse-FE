@@ -14,6 +14,7 @@ import {
   type NavLinkItem,
 } from "@/data/navConfig";
 import { HeaderContactButtons } from "@/components/HeaderContactButtons";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/utils";
 
 const COL_CLASS = {
@@ -72,6 +73,7 @@ export const Navbar = () => {
   const location = useLocation();
   const onAutomation = location.pathname.startsWith("/automation");
   const isHome = location.pathname === "/";
+  const isTouchLayout = useMediaQuery("(max-width: 1023px), (pointer: coarse)");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [dropdown, setDropdown] = useState<NavDropdown | null>(null);
@@ -99,7 +101,30 @@ export const Navbar = () => {
 
   const scheduleDropdownClose = () => {
     cancelScheduledDropdownClose();
-    closeDropdownTimerRef.current = setTimeout(() => closeDropdown(), 100);
+    closeDropdownTimerRef.current = setTimeout(() => closeDropdown(), 80);
+  };
+
+  const isPointerInsideNavChrome = (x: number, y: number) => {
+    const root = navShellRef.current;
+    if (!root) return false;
+    const bar = root.querySelector<HTMLElement>("[data-nav-bar-row]")?.getBoundingClientRect() ?? root.getBoundingClientRect();
+    const panel = dropdownPanelRef.current?.getBoundingClientRect();
+
+    const inBar = x >= bar.left && x <= bar.right && y >= bar.top && y <= bar.bottom;
+    if (inBar) return true;
+    if (!panel) return false;
+
+    const inPanel = x >= panel.left && x <= panel.right && y >= panel.top && y <= panel.bottom;
+    if (inPanel) return true;
+
+    // Allow moving from a nav trigger down into the panel across the small gap
+    if (panel.top > bar.bottom) {
+      const bridgeLeft = Math.min(bar.left, panel.left);
+      const bridgeRight = Math.max(bar.right, panel.right);
+      if (y >= bar.bottom && y <= panel.top && x >= bridgeLeft && x <= bridgeRight) return true;
+    }
+
+    return false;
   };
 
   const isDesktopNav = () =>
@@ -120,7 +145,15 @@ export const Navbar = () => {
   };
 
   const handleNavPointerLeave = (e: React.PointerEvent<HTMLElement>) => {
-    if (!isDesktopNav()) return;
+    if (!isDesktopNav() || !dropdown) return;
+    const next = e.relatedTarget as Node | null;
+    if (next && navShellRef.current?.contains(next)) return;
+    if (next && dropdownPanelRef.current?.contains(next)) return;
+    closeDropdown();
+  };
+
+  const handleHeaderPointerLeave = (e: React.PointerEvent<HTMLElement>) => {
+    if (!isDesktopNav() || !dropdown) return;
     const next = e.relatedTarget as Node | null;
     if (next && e.currentTarget.contains(next)) return;
     closeDropdown();
@@ -143,10 +176,19 @@ export const Navbar = () => {
   };
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 12);
+      });
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -189,6 +231,18 @@ export const Navbar = () => {
   }, []);
 
   useEffect(() => {
+    if (!dropdown || !isDesktopNav()) return;
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (isPointerInsideNavChrome(e.clientX, e.clientY)) return;
+      closeDropdown();
+    };
+
+    document.addEventListener("pointermove", onPointerMove, { passive: true });
+    return () => document.removeEventListener("pointermove", onPointerMove);
+  }, [dropdown]);
+
+  useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -197,10 +251,14 @@ export const Navbar = () => {
     };
   }, [open]);
 
-  useEffect(() => () => cancelScheduledDropdownClose(), []);
+  useEffect(
+    () => () => {
+      cancelScheduledDropdownClose();
+    },
+    [],
+  );
 
-  /** Home alone may use a transparent bar at scroll top; inner pages always need a readable bar over hero media. */
-  const solidNav = scrolled || open || !isHome;
+  const solidNav = isHome || scrolled || open || isTouchLayout;
 
   const renderDropdown = (kind: NavDropdown) => {
     const menu = DROPDOWN_MENUS[kind];
@@ -210,61 +268,66 @@ export const Navbar = () => {
         ref={dropdownPanelRef}
         onPointerEnter={cancelScheduledDropdownClose}
         onPointerLeave={handleDropdownPanelPointerLeave}
-        className="absolute inset-x-0 top-full z-50 hidden lg:block pointer-events-none"
+        className="absolute inset-x-0 top-full z-50 hidden lg:flex lg:justify-center px-4 pt-1.5 pointer-events-none"
       >
-        {/* Bridge gap between nav triggers and panel so pointer never "falls through" */}
-        <div className="flex justify-center px-4 pt-2 pointer-events-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 6 }}
-            transition={{ duration: 0.16, ease: "easeOut" }}
-            className={cn(
-              "rounded-2xl border border-border/80 bg-background/90 backdrop-blur-2xl shadow-elegant p-3 max-h-[70vh] overflow-y-auto pointer-events-auto",
-              menu.width,
-            )}
-          >
-            <div className={cn("grid gap-3", COL_CLASS[menu.columns])}>
-              {menu.groups.map((group) => (
-                <div key={group.heading} className="min-w-0">
-                  <div className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                    {group.heading}
-                  </div>
-                  <div className="space-y-0.5">
-                    {group.items.map((item) => (
-                      <DropdownLink
-                        key={`${item.href}-${item.label}`}
-                        item={item}
-                        onClick={() => closeDropdown()}
-                      />
-                    ))}
-                  </div>
+        <motion.div
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 6 }}
+          transition={{ duration: 0.16, ease: "easeOut" }}
+          className={cn(
+            "rounded-2xl border border-border/80 bg-background/90 backdrop-blur-2xl shadow-elegant p-3 max-h-[70vh] overflow-y-auto pointer-events-auto",
+            menu.width,
+          )}
+        >
+          <div className={cn("grid gap-3", COL_CLASS[menu.columns])}>
+            {menu.groups.map((group) => (
+              <div key={group.heading} className="min-w-0">
+                <div className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                  {group.heading}
                 </div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
+                <div className="space-y-0.5">
+                  {group.items.map((item) => (
+                    <DropdownLink
+                      key={`${item.href}-${item.label}`}
+                      item={item}
+                      onClick={() => closeDropdown()}
+                    />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     );
   };
 
   return (
-    <motion.header
-      initial={{ y: -16, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        solidNav
-          ? "bg-background/92 backdrop-blur-2xl border-b border-border/70 shadow-soft supports-[backdrop-filter]:bg-background/86"
-          : "bg-background/35 backdrop-blur-md border-b border-border/40 supports-[backdrop-filter]:bg-background/28",
-      )}
-    >
+      <motion.header
+        initial={{ y: -16, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        onPointerLeave={handleHeaderPointerLeave}
+        className={cn(
+          isHome ? "sticky site-navbar" : "fixed",
+          "top-0 left-0 right-0 z-[100] w-full transition-[background,border,box-shadow] duration-[400ms]",
+          isHome
+            ? "bg-[rgba(255,255,255,0.96)] backdrop-blur-[12px] supports-[backdrop-filter]:bg-[rgba(255,255,255,0.96)] border-b border-slate-400/12"
+            : solidNav
+              ? "bg-background/92 backdrop-blur-2xl border-b border-border/70 shadow-soft supports-[backdrop-filter]:bg-background/86"
+              : "bg-background/35 backdrop-blur-md border-b border-border/40 supports-[backdrop-filter]:bg-background/28",
+        )}
+      >
       <nav
         ref={navShellRef}
         className="relative"
         onPointerLeave={handleNavPointerLeave}
       >
-        <div className="container grid grid-cols-[auto_1fr_auto] h-[4.25rem] md:h-[4.75rem] items-center gap-3 md:gap-5">
+        <div
+          data-nav-bar-row
+          className="container grid grid-cols-[auto_1fr_auto] h-[4.25rem] md:h-[4.75rem] items-center gap-3 md:gap-5"
+        >
         <Link
           to="/"
           className="flex items-center gap-2.5 shrink-0 group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
@@ -276,7 +339,7 @@ export const Navbar = () => {
               className="h-9 w-9 md:h-10 md:w-10 rounded-xl object-cover ring-1 ring-border/70 shadow-soft transition-transform duration-300 group-hover:scale-[1.04]"
             />
           </span>
-          <span className="brand-wordmark text-[0.62rem] sm:text-[0.7rem] tracking-[0.16em] text-foreground font-semibold hidden sm:inline">
+          <span className="brand-wordmark text-[0.7rem] sm:text-[0.78rem] tracking-[0.18em] text-foreground font-bold hidden sm:inline">
             Zentroverse
           </span>
         </Link>
@@ -285,12 +348,10 @@ export const Navbar = () => {
           {MAIN_NAV.map((item) => {
             const active = isNavActive(item.href, location.pathname, location.hash);
             const linkClass = cn(
-              "relative inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[13px] font-semibold tracking-tight transition-all duration-200",
+              "relative inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-sm font-bold tracking-tight text-foreground transition-all duration-200",
               active
-                ? "text-foreground bg-primary/10 shadow-[inset_0_0_0_1px_hsl(var(--primary)/0.12)]"
-                : solidNav
-                  ? "text-foreground/90 hover:text-foreground hover:bg-muted/80"
-                  : "text-foreground/85 hover:text-foreground hover:bg-muted/70",
+                ? "bg-primary/12 shadow-[inset_0_0_0_1px_hsl(var(--primary)/0.14)]"
+                : "hover:bg-muted/80 hover:text-foreground",
             );
 
             if (item.dropdown) {
@@ -311,7 +372,7 @@ export const Navbar = () => {
                     {item.label}
                     <ChevronDown
                       className={cn(
-                        "h-3.5 w-3.5 opacity-70 transition-transform duration-200",
+                        "h-3.5 w-3.5 opacity-90 transition-transform duration-200",
                         dropdown === kind && "rotate-180 opacity-100",
                       )}
                     />

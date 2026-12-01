@@ -473,8 +473,8 @@ const BajajAsdLandingPage = () => {
                   ) : null}
                 </div>
 
-                <form onSubmit={onSubmit}>
-                  <div ref={stepPanelRef} className="px-6 sm:px-7 py-6">
+                <form onSubmit={onSubmit} className="site-form w-full min-w-0 max-w-full">
+                  <div ref={stepPanelRef} className="w-full min-w-0 px-4 py-6 sm:px-7">
                     <AnimatePresence mode="wait">
                       <motion.div key={step} {...stepMotion} className="space-y-4">
                         {step === 0 && (
@@ -526,7 +526,7 @@ const BajajAsdLandingPage = () => {
                             <Field label="Full name *">
                               <Input value={form.applicant_name} onChange={(e) => patch("applicant_name", e.target.value)} placeholder="Full name" className={inputClass} maxLength={80} autoFocus />
                             </Field>
-                            <div className="grid sm:grid-cols-2 gap-3.5 items-start">
+                            <div className="site-form-grid grid w-full min-w-0 grid-cols-1 gap-3.5 items-start sm:grid-cols-2 [&>div]:min-w-0">
                               <Field label="Mobile / WhatsApp *">
                                 <Input inputMode="numeric" value={form.mobile} onChange={(e) => patch("mobile", e.target.value)} placeholder="9876543210" className={inputClass} maxLength={14} />
                               </Field>
@@ -534,7 +534,7 @@ const BajajAsdLandingPage = () => {
                                 <Input inputMode="numeric" value={form.alternate_mobile} onChange={(e) => patch("alternate_mobile", e.target.value)} placeholder="Alternate" className={inputClass} maxLength={14} />
                               </Field>
                             </div>
-                            <div className="grid sm:grid-cols-2 gap-3.5 items-start">
+                            <div className="site-form-grid grid w-full min-w-0 grid-cols-1 gap-3.5 items-start sm:grid-cols-2 [&>div]:min-w-0">
                               <Field label="Email" hint="Optional">
                                 <Input type="email" value={form.email} onChange={(e) => patch("email", e.target.value)} placeholder="you@email.com" className={inputClass} />
                               </Field>
@@ -598,7 +598,7 @@ const BajajAsdLandingPage = () => {
                                 <Input value={form.oem_brand} onChange={(e) => patch("oem_brand", e.target.value)} placeholder="Brand name" className={inputClass} maxLength={100} />
                               </Field>
                             ) : null}
-                            <div className="grid sm:grid-cols-2 gap-3.5 items-start">
+                            <div className="site-form-grid grid w-full min-w-0 grid-cols-1 gap-3.5 items-start sm:grid-cols-2 [&>div]:min-w-0">
                               <Field label="PAN" hint="Optional · e.g. ABCDE1234F">
                                 <Input
                                   value={form.pan}
@@ -639,7 +639,7 @@ const BajajAsdLandingPage = () => {
                                 </SelectContent>
                               </Select>
                             </Field>
-                            <div className="grid sm:grid-cols-2 gap-3.5 items-start">
+                            <div className="site-form-grid grid w-full min-w-0 grid-cols-1 gap-3.5 items-start sm:grid-cols-2 [&>div]:min-w-0">
                               <Field label="Showroom space *">
                                 <Select modal={false} value={form.showroom_space} onValueChange={(v) => patch("showroom_space", v)}>
                                   <SelectTrigger className={inputClass}><SelectValue placeholder="Select showroom space" /></SelectTrigger>

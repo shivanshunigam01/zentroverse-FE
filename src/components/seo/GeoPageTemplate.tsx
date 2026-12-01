@@ -11,6 +11,8 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { SeoHead } from "@/components/seo/SeoHead";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SolutionLeadForm } from "@/components/forms/SolutionLeadForm";
+import { siteFormCardClass } from "@/lib/formControlStyles";
+import { cn } from "@/lib/utils";
 import { geoPageSchemas } from "@/lib/schemaBuilders";
 import { resolvePageSeo } from "@/data/pageSeo";
 import { LOCATION_UNSPLASH, PRODUCT_UNSPLASH, SERVICE_UNSPLASH, UNSPLASH } from "@/data/unsplashImages";
@@ -279,7 +281,7 @@ export const GeoPageTemplate = ({ page, breadcrumbs, basePath }: Props) => {
           <div className="container max-w-xl">
             <h2 className="text-2xl md:text-3xl font-extrabold mb-2 text-center">Get Started with {page.title}</h2>
             <p className="text-center text-muted-foreground mb-6">Request a free consultation or demo — we'll respond within 24 hours.</p>
-            <div className="rounded-2xl border border-border bg-card p-6 shadow-card">
+            <div className={cn(siteFormCardClass, "p-4 sm:p-6")}>
               <SolutionLeadForm productInterest={page.title} source={`geo-${page.slug}`} />
             </div>
           </div>

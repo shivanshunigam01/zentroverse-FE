@@ -11,6 +11,8 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { SeoHead } from "@/components/seo/SeoHead";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SolutionLeadForm } from "@/components/forms/SolutionLeadForm";
+import { siteFormCardClass } from "@/lib/formControlStyles";
+import { cn } from "@/lib/utils";
 import type { SeoLandingPage } from "@/data/seoLandingPages";
 import { SITE_URL } from "@/data/seoContent";
 import { resolvePageSeo } from "@/data/pageSeo";
@@ -143,7 +145,7 @@ export const SeoLandingTemplate = ({ page }: Props) => {
           <div className="container max-w-xl">
             <h2 className="text-2xl font-extrabold mb-2 text-center">{page.ctaLabel}</h2>
             <p className="text-center text-muted-foreground mb-6">Fill in your details and our team will reach out within 24 hours.</p>
-            <div className="rounded-2xl border bg-card p-6 shadow-card">
+            <div className={cn(siteFormCardClass, "p-4 sm:p-6")}>
               <SolutionLeadForm productInterest={page.h1} source={`seo-${page.slug}`} />
             </div>
           </div>

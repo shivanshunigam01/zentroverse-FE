@@ -8,6 +8,8 @@ import { toast } from "sonner";
 import { useCompanySection } from "@/hooks/useCmsSections";
 import { useSiteContact } from "@/hooks/useSiteContact";
 import { telHref } from "@/lib/siteContact";
+import { siteFormClass, siteFormGridClass, siteFormSubmitClass } from "@/lib/formControlStyles";
+import { cn } from "@/lib/utils";
 
 export const CTA = () => {
   const { company } = useCompanySection();
@@ -31,7 +33,7 @@ export const CTA = () => {
       <div className="absolute inset-0 grid-pattern opacity-20" />
 
       <div className="container relative">
-        <div className="grid lg:grid-cols-2 gap-12 items-center text-white">
+        <div className="grid w-full min-w-0 grid-cols-1 items-center gap-12 text-white lg:grid-cols-2 [&>div]:min-w-0">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -69,7 +71,10 @@ export const CTA = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.15 }}
-            className="bg-background text-foreground rounded-3xl p-7 md:p-9 shadow-elegant"
+            className={cn(
+              siteFormClass,
+              "rounded-3xl bg-background p-5 text-foreground shadow-elegant sm:p-7 md:p-9",
+            )}
           >
             <div className="mb-5">
               <h3 className="text-2xl font-bold mb-1">Get a Free Consultation</h3>
@@ -77,13 +82,13 @@ export const CTA = () => {
             </div>
             <div className="space-y-3">
               <Input required name="name" placeholder="Full name" className="h-12 rounded-xl" />
-              <div className="grid sm:grid-cols-2 gap-3">
+              <div className={cn(siteFormGridClass, "gap-3")}>
                 <Input required type="email" name="email" placeholder="Work email" className="h-12 rounded-xl" />
                 <Input required name="phone" placeholder="Phone (WhatsApp)" className="h-12 rounded-xl" />
               </div>
               <Input name="company" placeholder="Company name" className="h-12 rounded-xl" />
               <Textarea name="message" placeholder="Tell us what you're trying to grow..." className="min-h-24 rounded-xl" />
-              <Button type="submit" variant="hero" size="xl" className="w-full" disabled={submitting}>
+              <Button type="submit" variant="hero" size="xl" className={siteFormSubmitClass} disabled={submitting}>
                 {submitting ? "Sending..." : (<>Talk to an Expert <ArrowRight /></>)}
               </Button>
               <p className="text-xs text-center text-muted-foreground">We respond within 24 hours, Mon–Sat.</p>

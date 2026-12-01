@@ -20,12 +20,12 @@ export function EnquiryServicesField({ selected, onChange, required, className }
   };
 
   return (
-    <div className={cn("space-y-2", className)}>
+    <div className={cn("w-full min-w-0 space-y-2", className)}>
       <Label>
         Service{selected.length > 1 ? "s" : ""} of interest
         {required ? <span className="text-destructive"> *</span> : null}
       </Label>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 rounded-xl border border-input bg-background shadow-sm p-3 max-h-52 overflow-y-auto">
+      <div className="grid w-full min-w-0 max-w-full grid-cols-1 gap-2 overflow-y-auto rounded-xl border border-input bg-background p-3 shadow-sm max-h-52 sm:grid-cols-2 [&_label]:min-w-0 [&_label]:break-words">
         {ENQUIRY_SERVICES.map((service) => {
           const id = `svc-${service.replace(/\s+/g, "-").toLowerCase()}`;
           const checked = selected.includes(service);

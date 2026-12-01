@@ -3,10 +3,20 @@ import { MessageCircle } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { useSiteContact } from "@/hooks/useSiteContact";
 import { whatsAppHref } from "@/lib/siteContact";
+import { useHomeCinematic } from "@/contexts/HomeCinematicContext";
 
-export const WhatsAppButton = () => {
+type WhatsAppButtonProps = {
+  hideUntilPastCinematic?: boolean;
+};
+
+export const WhatsAppButton = ({ hideUntilPastCinematic = false }: WhatsAppButtonProps) => {
   const contact = useSiteContact();
   const href = whatsAppHref(contact);
+  const { isHome, pastCinematicViewport } = useHomeCinematic();
+
+  if (hideUntilPastCinematic && isHome && !pastCinematicViewport) {
+    return null;
+  }
 
   return (
     <motion.a

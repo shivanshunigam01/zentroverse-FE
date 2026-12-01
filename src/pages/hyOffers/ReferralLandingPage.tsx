@@ -394,7 +394,7 @@ const ReferralLandingPage = () => {
               </span>
             </div>
 
-            <form onSubmit={onSubmit} className="space-y-3.5">
+            <form onSubmit={onSubmit} className="site-form w-full min-w-0 max-w-full space-y-3.5">
               <div className="space-y-1.5">
                 <Label htmlFor="friend-name" className="text-slate-700">
                   Your name

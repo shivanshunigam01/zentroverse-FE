@@ -18,6 +18,8 @@ import { SectionHeader } from "./SectionHeader";
 import { EnquiryServicesField } from "@/components/forms/EnquiryServicesField";
 import { EnquirySuccessDialog } from "@/components/forms/EnquirySuccessDialog";
 import { formatEnquiryServices } from "@/data/enquiryServices";
+import { siteFormCardClass, siteFormGridClass, siteFormSubmitClass } from "@/lib/formControlStyles";
+import { cn } from "@/lib/utils";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Name is too short").max(120),
@@ -98,15 +100,15 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
   return (
     <>
       <EnquirySuccessDialog open={successOpen} onOpenChange={setSuccessOpen} />
-    <section id="contact" className="py-16 md:py-24 lg:py-28 bg-gradient-mesh">
-      <div className="container">
+    <section id="contact" className="overflow-x-hidden py-16 md:py-24 lg:py-28 bg-gradient-mesh">
+      <div className="container min-w-0 px-4 sm:px-6">
         <SectionHeader
           eyebrow="Get Started"
           title="Contact Us"
           subtitle="Tell us what you need — we'll respond within 24 hours."
         />
 
-        <div className="grid lg:grid-cols-5 gap-8 max-w-5xl mx-auto">
+        <div className="mx-auto grid w-full min-w-0 max-w-5xl grid-cols-1 gap-8 lg:grid-cols-5 [&>div]:min-w-0">
           <div className="lg:col-span-2 space-y-4">
             <Button variant="hero" size="lg" className="w-full" asChild>
               <a href="#contact-form"><Calendar /> Book Consultation</a>
@@ -150,9 +152,9 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="lg:col-span-3 rounded-2xl border border-border bg-card p-6 md:p-8 shadow-card space-y-4"
+            className={cn(siteFormCardClass, "lg:col-span-3 space-y-4 p-4 sm:p-6 md:p-8")}
           >
-                <div className="grid sm:grid-cols-2 gap-4">
+                <div className={siteFormGridClass}>
                   <div className="space-y-1.5">
                     <Label htmlFor="name">Name *</Label>
                     <Input id="name" required value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="Your name" />
@@ -181,7 +183,7 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
                     placeholder="Tell us about your business needs…"
                   />
                 </div>
-                <Button type="submit" variant="hero" size="lg" disabled={loading} className="w-full">
+                <Button type="submit" variant="hero" size="lg" disabled={loading} className={siteFormSubmitClass}>
                   {loading ? <Loader2 className="animate-spin" /> : <Send />}
                   {loading ? "Submitting…" : "Submit Enquiry"}
                 </Button>

@@ -215,7 +215,7 @@ const ResourcesPage = () => {
       </main>
 
       <Dialog open={!!downloadTarget} onOpenChange={(o) => !o && setDownloadTarget(null)}>
-        <DialogContent className="max-w-md">
+        <DialogContent className="w-[calc(100vw-2rem)] max-w-md min-w-0 overflow-x-hidden">
           <DialogHeader>
             <DialogTitle>Request: {downloadTarget?.title}</DialogTitle>
           </DialogHeader>

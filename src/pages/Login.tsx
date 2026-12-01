@@ -16,6 +16,8 @@ import { parseGoogleJwtPayload } from "@/lib/googleJwt";
 import { getAisensyBusiness } from "@/lib/aisensyApi";
 import { getAisensyBusinessId } from "@/lib/aisensyStore";
 import { toast } from "sonner";
+import { siteFormClass } from "@/lib/formControlStyles";
+import { cn } from "@/lib/utils";
 
 type GoogleUser = {
   name?: string;
@@ -96,7 +98,7 @@ const Login = ({ isPopup = false }: LoginProps) => {
         receive access after an admin assigns a password.
       </p>
 
-      <form onSubmit={onEmailLogin} className="mt-6 space-y-4">
+      <form onSubmit={onEmailLogin} className={cn(siteFormClass, "mt-6 space-y-4")}>
         <div className="space-y-2">
           <Label htmlFor="login-email" className="text-foreground">
             Email

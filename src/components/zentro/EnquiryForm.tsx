@@ -14,6 +14,8 @@ import { submitLead } from "@/integrations/supabase/client";
 import { EnquiryServicesField } from "@/components/forms/EnquiryServicesField";
 import { EnquirySuccessDialog } from "@/components/forms/EnquirySuccessDialog";
 import { formatEnquiryServices } from "@/data/enquiryServices";
+import { siteFormCardClass, siteFormGridClass, siteFormSubmitClass } from "@/lib/formControlStyles";
+import { cn } from "@/lib/utils";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Name is too short").max(120),
@@ -87,8 +89,8 @@ export const EnquiryForm = () => {
       <EnquirySuccessDialog open={successOpen} onOpenChange={setSuccessOpen} />
     <section id="enquiry" className="py-16 md:py-24 lg:py-32 bg-gradient-mesh">
       <div className="container">
-        <div className="grid md:grid-cols-2 gap-10 md:gap-12 items-start max-w-6xl mx-auto">
-          <div>
+        <div className="mx-auto grid w-full min-w-0 max-w-6xl grid-cols-1 items-start gap-10 md:grid-cols-2 md:gap-12 [&>div]:min-w-0">
+          <div className="min-w-0">
             <div className="text-xs uppercase tracking-widest text-primary font-bold mb-3">Get in touch</div>
             <h2 className="text-3xl md:text-5xl font-extrabold mb-4">
               Tell us about your <span className="gradient-brand-text">business</span>
@@ -111,9 +113,9 @@ export const EnquiryForm = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="rounded-2xl border border-border bg-card p-6 md:p-8 shadow-card space-y-4"
+            className={cn(siteFormCardClass, "space-y-4 p-4 sm:p-6 md:p-8")}
           >
-                <div className="grid sm:grid-cols-2 gap-4">
+                <div className={siteFormGridClass}>
                   <div className="space-y-1.5">
                     <Label htmlFor="name">Full Name *</Label>
                     <Input id="name" required value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="Rajesh Kumar" />
@@ -127,7 +129,7 @@ export const EnquiryForm = () => {
                   <Label htmlFor="email">Email *</Label>
                   <Input id="email" type="email" required value={form.email} onChange={(e) => update("email", e.target.value)} placeholder="you@company.com" />
                 </div>
-                <div className="grid sm:grid-cols-2 gap-4">
+                <div className={siteFormGridClass}>
                   <div className="space-y-1.5">
                     <Label htmlFor="city">City</Label>
                     <Input id="city" value={form.city} onChange={(e) => update("city", e.target.value)} placeholder="Mumbai" />
@@ -147,7 +149,7 @@ export const EnquiryForm = () => {
                   <Label htmlFor="message">Message</Label>
                   <Textarea id="message" rows={4} value={form.message} onChange={(e) => update("message", e.target.value)} placeholder="Tell us a bit about your business and what you're looking for…" />
                 </div>
-                <Button type="submit" variant="hero" size="lg" disabled={loading} className="w-full">
+                <Button type="submit" variant="hero" size="lg" disabled={loading} className={siteFormSubmitClass}>
                   {loading ? <Loader2 className="animate-spin" /> : <Send />}
                   {loading ? "Submitting…" : "Submit Enquiry"}
                 </Button>

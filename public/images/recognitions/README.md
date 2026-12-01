@@ -1,13 +1,13 @@
-# Recognition logos
+# Recognition logos (homepage)
 
-Official recognition PNGs for the homepage cards. Replace only when issuing authorities supply updated brand assets.
+Official brand assets used in **Recognitions & Registrations**:
 
-| File | Organization |
-|------|----------------|
-| `startup-bihar.png` | Startup Bihar (Govt. of Bihar) |
-| `startup-india-dpiit.png` | Startup India / DPIIT |
-| `b-hub-bihar.png` | B-Hub (Bihar startup ecosystem) |
-| `ic-iit-patna.png` | Incubation Centre, IIT Patna |
-| `msme-udyam.png` | MSME / Udyam registration |
+| File | Program |
+|------|---------|
+| `startup-bihar.jpg` | Startup Bihar |
+| `startup-india-dpiit.jpg` | DPIIT Startup India |
+| `b-hub-bihar.jpg` | B-Hub |
+| `ic-iit-patna.jpg` | IC–IIT Patna |
+| `msme-udyam.jpg` | MSME (Udyam) |
 
-Do not stretch or recolor logos. Prefer SVG or WebP from official media kits.
+Referenced from `src/data/recognitionsContent.ts`.

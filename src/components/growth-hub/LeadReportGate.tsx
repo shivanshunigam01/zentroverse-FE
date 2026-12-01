@@ -9,6 +9,8 @@ import { trackEvent } from "@/lib/analytics";
 import type { ToolResult } from "@/lib/growthHub/engine";
 import { downloadPdfReport, downloadTextReport } from "@/lib/growthHub/reportDownload";
 import { submitGrowthLead } from "@/lib/growthHub/submitToolLead";
+import { siteFormGrid3Class, siteFormCardClass, siteFormSubmitClass } from "@/lib/formControlStyles";
+import { cn } from "@/lib/utils";
 
 const schema = z.object({
   name: z.string().trim().min(2),
@@ -64,7 +66,7 @@ export const LeadReportGate = ({ toolId, toolTitle, cta, result, recommendedProd
   const contact = unlocked ? form : undefined;
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 shadow-card">
+    <div className={cn(siteFormCardClass, "p-4 sm:p-6")}>
       <h3 className="text-lg font-extrabold mb-1">{unlocked ? "Your Report is Ready" : cta}</h3>
       <p className="text-sm text-muted-foreground mb-4">
         {unlocked
@@ -73,7 +75,7 @@ export const LeadReportGate = ({ toolId, toolTitle, cta, result, recommendedProd
       </p>
 
       {!unlocked ? (
-        <form onSubmit={submit} className="grid sm:grid-cols-3 gap-3">
+        <form onSubmit={submit} className={siteFormGrid3Class}>
           <div className="space-y-1.5">
             <Label>Name *</Label>
             <Input value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} required />
@@ -87,7 +89,7 @@ export const LeadReportGate = ({ toolId, toolTitle, cta, result, recommendedProd
             <Input type="email" value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} required />
           </div>
           <div className="sm:col-span-3">
-            <Button type="submit" variant="hero" className="w-full sm:w-auto" disabled={loading}>
+            <Button type="submit" variant="hero" className={siteFormSubmitClass} disabled={loading}>
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
               {cta}
             </Button>

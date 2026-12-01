@@ -22,7 +22,7 @@ export const BusinessOutcomeCards = () => (
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute top-[2.9rem] left-[7%] right-[7%] h-px origin-left bg-gradient-to-r from-primary/20 via-primary/55 to-primary/20"
+          className="absolute top-[3.15rem] left-[7%] right-[7%] h-px origin-left bg-gradient-to-r from-primary/20 via-primary/55 to-primary/20"
         />
 
         <div className="grid grid-cols-5 gap-4 xl:gap-6">
@@ -44,7 +44,7 @@ export const BusinessOutcomeCards = () => (
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.45 + i * 0.1 }}
-                    className="absolute top-[1.85rem] -right-3 xl:-right-4 z-0 text-primary/50"
+                    className="absolute top-[2.05rem] -right-3 xl:-right-4 z-0 text-primary/50"
                   >
                     <ChevronRight className="h-5 w-5" />
                   </motion.span>
@@ -53,12 +53,12 @@ export const BusinessOutcomeCards = () => (
                 <Link to={card.href} className="group flex flex-col items-center w-full">
                   <span
                     className={cn(
-                      "relative z-10 mb-5 flex h-[4.7rem] w-[4.7rem] items-center justify-center rounded-full bg-gradient-to-br shadow-soft ring-4 ring-background transition-all duration-300",
+                      "relative z-10 mb-5 flex h-[5.25rem] w-[5.25rem] items-center justify-center rounded-full bg-gradient-to-br shadow-soft ring-4 ring-background transition-all duration-300",
                       "group-hover:scale-110 group-hover:shadow-elegant group-hover:ring-primary/15",
                       card.color,
                     )}
                   >
-                    <Icon className="h-6 w-6 text-white" />
+                    <Icon className="h-9 w-9 text-white" strokeWidth={1.75} />
                     <span className="absolute -top-1 -right-1 flex h-6 min-w-6 items-center justify-center rounded-full bg-background px-1 text-[10px] font-extrabold tabular-nums text-primary ring-1 ring-border">
                       {card.step}
                     </span>
@@ -110,11 +110,11 @@ export const BusinessOutcomeCards = () => (
                 <Link to={card.href} className="group flex gap-4 min-w-0 w-full">
                   <span
                     className={cn(
-                      "relative z-10 mt-0.5 flex h-[2.9rem] w-[2.9rem] shrink-0 items-center justify-center rounded-full bg-gradient-to-br shadow-soft ring-4 ring-background transition-transform duration-300 group-hover:scale-105",
+                      "relative z-10 mt-0.5 flex h-[3.25rem] w-[3.25rem] shrink-0 items-center justify-center rounded-full bg-gradient-to-br shadow-soft ring-4 ring-background transition-transform duration-300 group-hover:scale-105",
                       card.color,
                     )}
                   >
-                    <Icon className="h-4 w-4 text-white" />
+                    <Icon className="h-6 w-6 text-white" strokeWidth={1.75} />
                   </span>
 
                   <div className="min-w-0 pt-0.5">

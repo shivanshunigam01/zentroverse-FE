@@ -23,6 +23,8 @@ import { toast } from "@/hooks/use-toast";
 import { submitLead } from "@/lib/leadsApi";
 import { trackEvent } from "@/lib/analytics";
 import { CALCULATORS } from "@/data/homeContent";
+import { siteFormClass, siteFormSubmitClass } from "@/lib/formControlStyles";
+import { cn } from "@/lib/utils";
 import { SectionHeader } from "./SectionHeader";
 import { cn } from "@/lib/utils";
 
@@ -385,11 +387,11 @@ export const CalculatorsSection = () => {
             <div className="space-y-4">
               <p className="text-sm font-semibold text-primary bg-primary/10 p-3 rounded-lg">{result?.summary}</p>
               <p className="text-sm text-muted-foreground">Submit your details to receive the full report.</p>
-              <form onSubmit={submitReport} className="space-y-3">
+              <form onSubmit={submitReport} className={cn(siteFormClass, "space-y-3")}>
                 <Input placeholder="Name *" value={lead.name} onChange={(e) => setLead((l) => ({ ...l, name: e.target.value }))} />
                 <Input placeholder="Mobile *" value={lead.mobile} onChange={(e) => setLead((l) => ({ ...l, mobile: e.target.value }))} />
                 <Input placeholder="Email *" type="email" value={lead.email} onChange={(e) => setLead((l) => ({ ...l, email: e.target.value }))} />
-                <Button type="submit" variant="hero" className="w-full" disabled={loading}>
+                <Button type="submit" variant="hero" className={siteFormSubmitClass} disabled={loading}>
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Get Full Report"}
                 </Button>
               </form>

@@ -18,6 +18,7 @@ import { usePricingPlans } from "@/hooks/usePricingPlans";
 import { startFreeTrial } from "@/lib/plans/plansApi";
 import { toast } from "sonner";
 import { createAisensyBusiness } from "@/lib/aisensyApi";
+import { siteFormClass } from "@/lib/formControlStyles";
 import { rememberAisensyBusinessId } from "@/lib/aisensyStore";
 import {
   COUNTRIES,
@@ -407,7 +408,7 @@ const Register = ({ isPopup = false }: RegisterProps) => {
               </div>
             </>
           ) : (
-            <form onSubmit={onFinish}>
+            <form onSubmit={onFinish} className={siteFormClass}>
               <p className="text-xs font-semibold uppercase tracking-wide text-primary">Step 2 of 2</p>
               <h1 className="mt-1 text-2xl font-bold tracking-tight text-foreground">Tell us a bit about yourself</h1>
               <p className="mt-2 text-sm text-muted-foreground">
