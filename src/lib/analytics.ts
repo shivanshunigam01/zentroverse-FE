@@ -1,5 +1,7 @@
 /** Conversion & analytics tracking — wire IDs via .env (VITE_GA4_ID, VITE_GTM_ID, VITE_META_PIXEL_ID) */
 
+import { getMetaPixelId } from "@/config/analytics";
+
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
@@ -59,7 +61,7 @@ export const trackEvent = (name: TrackEvent, payload: EventPayload = {}) => {
 export const initAnalytics = () => {
   const gtm = import.meta.env.VITE_GTM_ID as string | undefined;
   const ga4 = import.meta.env.VITE_GA4_ID as string | undefined;
-  const pixel = import.meta.env.VITE_META_PIXEL_ID as string | undefined;
+  const pixel = getMetaPixelId();
   const clarity = import.meta.env.VITE_CLARITY_ID as string | undefined;
 
   if (
@@ -107,6 +109,11 @@ export const initAnalytics = () => {
     s.id = "meta-pixel";
     s.async = true;
     s.src = "https://connect.facebook.net/en_US/fbevents.js";
+    s.onerror = () => {
+      if (import.meta.env.DEV) {
+        console.debug("[analytics] Meta Pixel script blocked or unavailable (often an ad blocker).");
+      }
+    };
     document.head.appendChild(s);
   }
 

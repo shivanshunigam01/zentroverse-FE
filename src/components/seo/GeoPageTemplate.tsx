@@ -17,7 +17,6 @@ import { geoPageSchemas } from "@/lib/schemaBuilders";
 import { resolvePageSeo } from "@/data/pageSeo";
 import { LOCATION_UNSPLASH, PRODUCT_UNSPLASH, SERVICE_UNSPLASH, UNSPLASH } from "@/data/unsplashImages";
 import type { GeoPageContent } from "@/types/geoPage";
-import { cn } from "@/lib/utils";
 import { BajajEngagementCallout } from "@/components/services/BajajEngagementCallout";
 
 type Props = {
