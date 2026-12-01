@@ -125,7 +125,7 @@ export const RESOURCE_GROUPS: readonly NavLinkGroup[] = [
     items: [
       { label: "Growth Hub", href: "/growth-hub", desc: "Audits, calculators and assessments" },
       { label: "Ask ZentroAI", href: "/growth-hub/ask-ai" },
-      { label: "Business Calculators", href: "/#calculators" },
+      { label: "Business Calculators", href: "/growth-hub" },
       { label: "AI Business Growth Audit", href: "/growth-hub/tools/business-growth-audit" },
       { label: "Digital Maturity Assessment", href: "/growth-hub/tools/digital-maturity" },
       { label: "Dealer Network Potential", href: "/growth-hub/tools/dealer-network-potential" },
@@ -186,6 +186,7 @@ export const FOOTER_QUICK_LINKS: readonly NavLinkItem[] = [
   { label: "Industries", href: "/industries" },
   { label: "Resources", href: "/resources" },
   { label: "About Us", href: "/about" },
+  { label: "Growth Hub", href: "/growth-hub" },
   { label: "Contact Us", href: "/contact" },
   { label: PRIMARY_CTA.label, href: PRIMARY_CTA.href },
 ];

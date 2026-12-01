@@ -5,7 +5,7 @@ export const CANONICAL_SITE_URL = "https://www.zentroverse.com";
 export const SITE_EMAIL = "digital@zentroverse.com";
 
 /** Display format shown on the website */
-export const SITE_PHONE_DISPLAY = "+91-9771495587";
+export const SITE_PHONE_DISPLAY = "+91 97714 95587";
 
 /** E.164 for tel: links and schema.org */
 export const SITE_PHONE_E164 = "+919771495587";
