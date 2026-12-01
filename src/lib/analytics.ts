@@ -25,6 +25,38 @@ export type TrackEvent =
 
 type EventPayload = Record<string, string | number | boolean | undefined>;
 
+type FbqStub = ((...args: unknown[]) => void) & {
+  callMethod?: (...args: unknown[]) => void;
+  queue: unknown[][];
+  loaded: boolean;
+  version: string;
+  push: FbqStub;
+};
+
+/** Official Meta Pixel queue stub — safe before fbevents.js loads or when blocked. */
+function ensureFbqStub(): FbqStub {
+  const existing = window.fbq as FbqStub | undefined;
+  if (typeof existing === "function" && Array.isArray(existing.queue)) {
+    return existing;
+  }
+
+  const queue: unknown[][] = [];
+  const fbq = function fbqFn(...args: unknown[]) {
+    if (fbqFn.callMethod) {
+      fbqFn.callMethod(...args);
+    } else {
+      queue.push(args);
+    }
+  } as FbqStub;
+
+  fbq.queue = queue;
+  fbq.loaded = true;
+  fbq.version = "2.0";
+  fbq.push = fbq;
+  window.fbq = fbq;
+  return fbq;
+}
+
 export const trackEvent = (name: TrackEvent, payload: EventPayload = {}) => {
   const params = { event_category: "conversion", ...payload };
 
@@ -36,17 +68,21 @@ export const trackEvent = (name: TrackEvent, payload: EventPayload = {}) => {
     window.dataLayer.push({ event: name, ...params });
   }
 
-  if (typeof window.fbq === "function") {
-    const map: Partial<Record<TrackEvent, string>> = {
-      "Lead Form Submitted": "Lead",
-      "Demo Requested": "Schedule",
-      "Audit Requested": "Lead",
-      "Calculator Completed": "Lead",
-      "WhatsApp Click": "Contact",
-      "Call Button Click": "Contact",
-    };
-    const fbEvent = map[name];
-    if (fbEvent) window.fbq("track", fbEvent, params);
+  try {
+    if (typeof window.fbq === "function") {
+      const map: Partial<Record<TrackEvent, string>> = {
+        "Lead Form Submitted": "Lead",
+        "Demo Requested": "Schedule",
+        "Audit Requested": "Lead",
+        "Calculator Completed": "Lead",
+        "WhatsApp Click": "Contact",
+        "Call Button Click": "Contact",
+      };
+      const fbEvent = map[name];
+      if (fbEvent) window.fbq("track", fbEvent, params);
+    }
+  } catch {
+    /* pixel blocked or stub not ready */
   }
 
   if (typeof window.lintrk === "function") {
@@ -59,6 +95,16 @@ export const trackEvent = (name: TrackEvent, payload: EventPayload = {}) => {
 };
 
 export const initAnalytics = () => {
+  try {
+    initAnalyticsImpl();
+  } catch (err) {
+    if (import.meta.env.DEV) {
+      console.debug("[analytics] init skipped", err);
+    }
+  }
+};
+
+function initAnalyticsImpl() {
   const gtm = import.meta.env.VITE_GTM_ID as string | undefined;
   const ga4 = import.meta.env.VITE_GA4_ID as string | undefined;
   const pixel = getMetaPixelId();
@@ -93,18 +139,9 @@ export const initAnalytics = () => {
   }
 
   if (pixel && !document.querySelector('script[src*="fbevents.js"]') && !document.getElementById("meta-pixel")) {
-    const n = window.fbq as ((...a: unknown[]) => void) & { callMethod?: (...a: unknown[]) => void; queue?: unknown[]; loaded?: boolean; version?: string; push?: (...a: unknown[]) => void };
-    if (!window.fbq) {
-      const q: unknown[] = [];
-      n.callMethod = n.callMethod ?? function (...a: unknown[]) { q.push(a); };
-      n.queue = q;
-      n.loaded = true;
-      n.version = "2.0";
-      n.push = n.push ?? n.callMethod;
-      window.fbq = n as Window["fbq"];
-    }
-    window.fbq!("init", pixel);
-    window.fbq!("track", "PageView");
+    const fbq = ensureFbqStub();
+    fbq("init", pixel);
+    fbq("track", "PageView");
     const s = document.createElement("script");
     s.id = "meta-pixel";
     s.async = true;
@@ -138,4 +175,4 @@ export const initAnalytics = () => {
     document.head.appendChild(s);
     window.lintrk!("init", { partner_id: linkedIn });
   }
-};
+}

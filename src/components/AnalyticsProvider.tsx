@@ -25,12 +25,16 @@ export const AnalyticsProvider = ({ children }: { children: React.ReactNode }) =
     if (window.dataLayer) {
       window.dataLayer.push({ event: "page_view", page_path: pathname });
     }
-    if (typeof window.fbq === "function") {
-      if (isFirstPageView.current) {
-        isFirstPageView.current = false;
-      } else {
-        window.fbq("track", "PageView");
+    try {
+      if (typeof window.fbq === "function") {
+        if (isFirstPageView.current) {
+          isFirstPageView.current = false;
+        } else {
+          window.fbq("track", "PageView");
+        }
       }
+    } catch {
+      /* pixel unavailable */
     }
   }, [pathname]);
 
