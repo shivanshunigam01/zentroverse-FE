@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { z } from "zod";
 import { motion } from "framer-motion";
 import { Calendar, Loader2, MessageCircle, Phone, Send, CheckCircle2, MapPin } from "lucide-react";
@@ -35,6 +36,7 @@ type ContactLeadCaptureProps = {
 };
 
 export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureProps) => {
+  const location = useLocation();
   const contact = useSiteContact();
   const { company } = useCompanySection();
   const mapsUrl = getGoogleMapsPlaceUrl(company.googleBusinessUrl);
@@ -46,6 +48,17 @@ export const ContactLeadCapture = ({ showMapEmbed = false }: ContactLeadCaptureP
   });
 
   const update = (k: string, v: string) => setForm((f) => ({ ...f, [k]: v }));
+
+  useEffect(() => {
+    const interest = new URLSearchParams(location.search).get("interest");
+    if (!interest) return;
+    setForm((f) => ({
+      ...f,
+      requirement: f.requirement.trim()
+        ? f.requirement
+        : `I'm interested in ${interest}. Please share pricing and next steps.`,
+    }));
+  }, [location.search]);
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
