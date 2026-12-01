@@ -72,7 +72,7 @@ export const RESOURCE_SECTIONS = [
   { title: "Templates", desc: "Ready-to-use sheets, checklists and trackers.", href: "/resources#downloads" },
   { title: "Case Studies", desc: "Real outcomes from automotive, EV and MSME clients.", href: "/#portfolio" },
   { title: "FAQs", desc: "Answers on services, pricing approach and implementation.", href: "/#faq" },
-  { title: "Business Calculators", desc: "ROI and growth estimation tools.", href: "/#calculators" },
+  { title: "Business Calculators", desc: "ROI and growth estimation tools.", href: "/growth-hub" },
   { title: "Audit Tools", desc: "Free business, digital and CRM readiness assessments.", href: "/growth-hub" },
 ] as const;
 
