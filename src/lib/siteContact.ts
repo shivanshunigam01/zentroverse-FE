@@ -3,7 +3,7 @@
 import { SITE_PHONE_DISPLAY, SITE_WHATSAPP_DIGITS } from "@/config/site";
 import { getCachedCms } from "@/contexts/CmsContext";
 import { CMS_UPDATED_EVENT } from "@/contexts/CmsContext";
-import { normalizeCompanyProfile } from "@/lib/cms/normalizeCompany";
+import { isPlaceholderPhone, normalizeCompanyProfile } from "@/lib/cms/normalizeCompany";
 
 const ADMIN_SETTINGS_KEY = "zv_admin_settings";
 
@@ -54,7 +54,11 @@ export function getSiteContact(): SiteContact {
   const whatsappNumber = company.whatsappNumber?.trim()
     ? toWhatsAppDigits(company.whatsappNumber)
     : DEFAULT_WA;
-  const contactPhone = company.phone?.trim() || adminPhone?.trim() || DEFAULT_PHONE;
+  let contactPhone = company.phone?.trim() || adminPhone?.trim() || DEFAULT_PHONE;
+  const contactDigits = digitsOnly(contactPhone);
+  if (isPlaceholderPhone(contactDigits)) {
+    contactPhone = SITE_PHONE_DISPLAY;
+  }
   const whatsappMessage = company.whatsappMessage?.trim() || DEFAULT_WA_MSG;
 
   return {

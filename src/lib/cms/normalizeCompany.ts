@@ -8,10 +8,20 @@ import {
 } from "@/config/site";
 import type { CompanyProfile, SocialLink } from "./types";
 
-const LEGACY_PHONE_DIGITS = new Set(["919973045587", "9973045587"]);
+const LEGACY_PHONE_DIGITS = new Set(["919973045587", "9973045587", "919999999999", "9999999999"]);
 
 function digitsOnly(value: string): string {
   return value.replace(/\D/g, "");
+}
+
+/** Demo / CMS typos that must never show on the live site. */
+export function isPlaceholderPhone(digits: string): boolean {
+  if (!digits) return true;
+  if (LEGACY_PHONE_DIGITS.has(digits)) return true;
+  const national = digits.startsWith("91") && digits.length >= 12 ? digits.slice(2) : digits;
+  if (national.length === 10 && /^9{10}$/.test(national)) return true;
+  if (national.length >= 10 && /^(\d)\1+$/.test(national)) return true;
+  return false;
 }
 
 const CANONICAL_SOCIAL: Record<string, string> = {
@@ -36,15 +46,11 @@ function mergeSocial(links: SocialLink[] | undefined): SocialLink[] {
 export function normalizeCompanyProfile(company: CompanyProfile): CompanyProfile {
   const phoneDigits = digitsOnly(company.phone ?? "");
   const phone =
-    !company.phone?.trim() || LEGACY_PHONE_DIGITS.has(phoneDigits)
-      ? SITE_PHONE_DISPLAY
-      : company.phone;
+    !company.phone?.trim() || isPlaceholderPhone(phoneDigits) ? SITE_PHONE_DISPLAY : company.phone;
 
   const waDigits = digitsOnly(company.whatsappNumber ?? "");
   const whatsappNumber =
-    !company.whatsappNumber?.trim() || LEGACY_PHONE_DIGITS.has(waDigits)
-      ? SITE_WHATSAPP_DIGITS
-      : company.whatsappNumber;
+    !company.whatsappNumber?.trim() || isPlaceholderPhone(waDigits) ? SITE_WHATSAPP_DIGITS : company.whatsappNumber;
 
   return {
     ...company,

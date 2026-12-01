@@ -179,7 +179,7 @@ export const DEFAULT_CMS: CmsContent = {
 
 export function mergeCms(partial?: Partial<CmsContent> | null): CmsContent {
   if (!partial) return structuredClone(DEFAULT_CMS);
-  return {
+  const merged: CmsContent = {
     ...DEFAULT_CMS,
     ...partial,
     hero: { ...DEFAULT_CMS.hero, ...partial.hero },
@@ -193,6 +193,8 @@ export function mergeCms(partial?: Partial<CmsContent> | null): CmsContent {
     galleryCategories: Array.isArray(partial.galleryCategories) ? partial.galleryCategories : DEFAULT_CMS.galleryCategories,
     faqs: Array.isArray(partial.faqs) ? partial.faqs : DEFAULT_CMS.faqs,
   };
+  merged.company = normalizeCompanyProfile(merged.company);
+  return merged;
 }
 
 export function readCmsCache(): CmsContent | null {
