@@ -10,17 +10,8 @@ import { BajajServiceProviderSection } from "@/components/home/BajajServiceProvi
 import { ChannelExpansionHomeSection } from "@/components/home/ChannelExpansionHomeSection";
 import { RecognitionsSection } from "@/components/home/RecognitionsSection";
 import { SolutionEcosystem } from "@/components/home/SolutionEcosystem";
-import { FreeAuditSection } from "@/components/home/FreeAuditSection";
-import { OurWork } from "@/components/home/OurWork";
 import { ClientSuccessStories } from "@/components/home/ClientSuccessStories";
 import { Gallery } from "@/components/home/Gallery";
-import { KnowledgeCenter } from "@/components/home/KnowledgeCenter";
-import { WhyChooseUs } from "@/components/home/WhyChooseUs";
-import { LocalSeoStrip } from "@/components/home/LocalSeoStrip";
-import { FaqSection } from "@/components/home/FaqSection";
-import { FinalCTA } from "@/components/home/FinalCTA";
-import { ContactLeadCapture } from "@/components/home/ContactLeadCapture";
-import { ProductDemosSection } from "@/components/home/ProductDemosSection";
 import { useHeroSeoSection } from "@/hooks/useCmsSections";
 import { resolvePageSeo } from "@/data/pageSeo";
 
@@ -32,7 +23,7 @@ const Index = () => {
     <>
       <SeoHead title={seo.title} description={seo.description} path="/" keywords={[]} />
       <HomepageSchema />
-      <main className="min-h-screen bg-background">
+      <main className="min-h-screen overflow-x-hidden bg-background">
         <Navbar />
         <HeroBanner />
         <CredibilityStrip />
@@ -41,17 +32,8 @@ const Index = () => {
         <ChannelExpansionHomeSection />
         <BusinessOutcomeCards />
         <SolutionEcosystem />
-        <FreeAuditSection />
-        <OurWork />
-        <ClientSuccessStories />
-        <ProductDemosSection />
         <Gallery />
-        <KnowledgeCenter />
-        <WhyChooseUs />
-        <LocalSeoStrip />
-        <FaqSection />
-        <FinalCTA />
-        <ContactLeadCapture />
+        <ClientSuccessStories />
         <Footer />
         <WhatsAppButton />
       </main>

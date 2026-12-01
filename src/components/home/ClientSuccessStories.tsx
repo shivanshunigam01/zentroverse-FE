@@ -7,11 +7,15 @@ export const ClientSuccessStories = () => {
   const { items: testimonials } = useTestimonialsSection();
 
   return (
-    <section className="py-16 md:py-24 lg:py-28 bg-gradient-mesh">
-      <div className="container">
-        <SectionHeader eyebrow="Testimonials" title="Customer Success Stories" />
+    <section id="testimonials" className="overflow-x-hidden py-14 md:py-20 lg:py-24 bg-gradient-mesh border-t border-border/50">
+      <div className="container min-w-0 px-4 sm:px-6">
+        <SectionHeader
+          eyebrow="Testimonials"
+          title="What Our Clients Say"
+          subtitle="Real stories from businesses that grew with Zentroverse — your trust is our metric."
+        />
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 [&>*]:min-w-0">
           {testimonials.map((t, i) => {
             const mediaUrl = t.videoUrl || t.thumbnailUrl;
             const isVideo = t.mediaType === "video" || mediaUrl?.includes("/video/");
@@ -23,7 +27,7 @@ export const ClientSuccessStories = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="rounded-2xl bg-card border border-border p-6 shadow-card group overflow-hidden"
+                className="h-full w-full min-w-0 rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-card group overflow-hidden"
               >
                 {mediaUrl ? (
                   isVideo ? (

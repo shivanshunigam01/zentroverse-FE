@@ -19,9 +19,13 @@ export const Gallery = () => {
   const displayItems = items.length ? items : [];
 
   return (
-    <section id="gallery" className="py-16 md:py-24 lg:py-28 bg-background">
-      <div className="container">
-        <SectionHeader eyebrow="Gallery" title="Moments That Define Our Journey" />
+    <section id="gallery" className="overflow-x-hidden py-14 md:py-20 lg:py-24 border-t border-border/60 bg-muted/20">
+      <div className="container min-w-0 px-4 sm:px-6">
+        <SectionHeader
+          eyebrow="Gallery"
+          title="Moments That Define Our Journey"
+          subtitle="Events, launches and on-ground work — proof of how we partner with brands across India."
+        />
 
         <div className="flex flex-wrap justify-center gap-2 mb-10">
           {categories.map((cat) => (
@@ -41,7 +45,7 @@ export const Gallery = () => {
         </div>
 
         {displayItems.length === 0 ? (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
             {Array.from({ length: 4 }).map((_, i) => (
               <div
                 key={i}
@@ -58,7 +62,7 @@ export const Gallery = () => {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
             {displayItems.map((item, i) => (
               <motion.div
                 key={item.id}
