@@ -3,7 +3,8 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { HomepageSchema } from "@/components/seo/HomepageSchema";
-import { HeroBanner } from "@/components/home/HeroBanner";
+import { CinematicVideoHero } from "@/components/home/CinematicVideoHero";
+import { HomeCinematicProvider } from "@/contexts/HomeCinematicContext";
 import { BusinessOutcomeCards } from "@/components/home/BusinessOutcomeCards";
 import { CredibilityStrip } from "@/components/home/CredibilityStrip";
 import { BajajServiceProviderSection } from "@/components/home/BajajServiceProviderSection";
@@ -23,9 +24,10 @@ const Index = () => {
     <>
       <SeoHead title={seo.title} description={seo.description} path="/" keywords={[]} />
       <HomepageSchema />
+      <HomeCinematicProvider>
       <main className="min-h-screen overflow-x-hidden bg-background">
         <Navbar />
-        <HeroBanner />
+        <CinematicVideoHero />
         <CredibilityStrip />
         <BajajServiceProviderSection />
         <RecognitionsSection />
@@ -35,8 +37,9 @@ const Index = () => {
         <Gallery />
         <ClientSuccessStories />
         <Footer />
-        <WhatsAppButton />
+        <WhatsAppButton hideUntilPastCinematic />
       </main>
+      </HomeCinematicProvider>
     </>
   );
 };
