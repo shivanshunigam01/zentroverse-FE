@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { MapPin, Calendar, User, Building } from "lucide-react";
 import logo from "@/assets/zentroverse-logo.jpg";
+import { SITE_ADDRESS_MULTILINE, SITE_HOURS_DISPLAY } from "@/config/site";
 
 const facts = [
   { icon: Building, label: "Company", val: "Zentroverse Global Pvt Ltd" },
@@ -63,10 +64,10 @@ export const About = () => {
               <img src={logo} alt="Zentroverse logo" className="h-32 w-32 rounded-2xl object-cover mb-6 shadow-brand" />
               <div className="brand-wordmark text-lg text-foreground mb-2">Zentroverse</div>
               <div className="text-sm text-muted-foreground mb-6">AI-Powered Growth Systems</div>
-              <div className="text-xs text-muted-foreground border-t border-border pt-4 w-full">
-                2nd Floor, Bihar State Financial Corporation,<br />
-                Fraser Rd, Old Jakkanpur, Indira Nagar,<br />
-                Patna, Bihar 800001, India
+              <div className="text-xs text-muted-foreground border-t border-border pt-4 w-full whitespace-pre-line leading-relaxed">
+                {SITE_ADDRESS_MULTILINE}
+                {"\n\n"}
+                {SITE_HOURS_DISPLAY}
               </div>
             </div>
           </motion.div>

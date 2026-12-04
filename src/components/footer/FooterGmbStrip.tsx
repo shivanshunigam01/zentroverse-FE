@@ -34,6 +34,9 @@ export const FooterGmbStrip = () => {
               <MapPin className="h-4 w-4 shrink-0 mt-0.5 text-primary" />
               <span className="whitespace-pre-line">{company.address}</span>
             </li>
+            {company.hours ? (
+              <li className="text-secondary-foreground/65 pl-6 text-xs leading-relaxed">{company.hours}</li>
+            ) : null}
             <li>
               <a href={telHref(contact)} className="inline-flex items-center gap-2.5 hover:text-primary transition-colors">
                 <Phone className="h-4 w-4 shrink-0 text-primary" />

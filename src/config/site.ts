@@ -16,9 +16,16 @@ export const SITE_WHATSAPP_DIGITS = "919771495587";
 export const SITE_ADDRESS_SINGLE_LINE =
   "2nd Floor, Bihar State Financial Corporation, Fraser Rd, Old Jakkanpur, Indira Nagar, Patna, Bihar 800001";
 
-export const SITE_ADDRESS_MULTILINE = `2nd Floor, Bihar State Financial Corporation, Fraser Rd,
-Old Jakkanpur, Indira Nagar,
+/** Footer / contact block (line breaks). */
+export const SITE_ADDRESS_MULTILINE = `2nd Floor, Bihar State Financial Corporation
+Fraser Rd, Old Jakkanpur, Indira Nagar
 Patna, Bihar 800001, India`;
+
+/** Long-form copy for maps, FAQs, and schema descriptions. */
+export const SITE_ADDRESS_LONG =
+  "Located on the 2nd floor of the Bihar State Financial Corporation building on Fraser Rd, Old Jakkanpur, Indira Nagar, Patna, Bihar 800001.";
+
+export const SITE_HOURS_DISPLAY = "Monday through Saturday, 10:00 AM to 7:00 PM IST";
 
 export const SITE_SOCIAL = {
   linkedin: "https://www.linkedin.com/company/zentroverseglobal/",

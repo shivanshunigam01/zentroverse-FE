@@ -1,6 +1,7 @@
 import {
   SITE_ADDRESS_MULTILINE,
   SITE_EMAIL,
+  SITE_HOURS_DISPLAY,
   SITE_PHONE_DISPLAY,
   SITE_SOCIAL,
   SITE_SOCIAL_CMS,
@@ -30,6 +31,16 @@ const CANONICAL_SOCIAL: Record<string, string> = {
   facebook: SITE_SOCIAL.facebook,
 };
 
+/** Old CMS seed / admin typos — must not show on the live site. */
+export function isLegacyAddress(address: string): boolean {
+  const a = address.toLowerCase();
+  if (!a.trim()) return true;
+  if (a.includes("shyam yash") || a.includes("sheikhpura") || a.includes("phulwari")) return true;
+  if (a.includes("b-block") || a.includes("b block")) return true;
+  if (a.includes("800014") || /\b405\b/.test(a)) return true;
+  return false;
+}
+
 function mergeSocial(links: SocialLink[] | undefined): SocialLink[] {
   const base = SITE_SOCIAL_CMS.map((s) => ({ ...s }));
   if (!links?.length) return base;
@@ -57,7 +68,11 @@ export function normalizeCompanyProfile(company: CompanyProfile): CompanyProfile
     email: company.email?.trim() || SITE_EMAIL,
     phone,
     whatsappNumber,
-    address: company.address?.trim() ? company.address : SITE_ADDRESS_MULTILINE,
+    address:
+      !company.address?.trim() || isLegacyAddress(company.address)
+        ? SITE_ADDRESS_MULTILINE
+        : company.address,
+    hours: company.hours?.trim() || SITE_HOURS_DISPLAY,
     website: company.website?.trim() || "https://www.zentroverse.com",
     social: mergeSocial(company.social),
   };

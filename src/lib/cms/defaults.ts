@@ -5,6 +5,7 @@ import {
   SITE_PHONE_DISPLAY,
   SITE_SOCIAL_CMS,
   SITE_WHATSAPP_DIGITS,
+  SITE_HOURS_DISPLAY,
 } from "@/config/site";
 import { DEFAULT_WORKS } from "@/data/defaultWorks";
 import { HERO } from "@/data/homeContent";
@@ -35,7 +36,7 @@ export const DEFAULT_CMS: CmsContent = {
     phone: import.meta.env.VITE_CONTACT_PHONE?.trim() || SITE_PHONE_DISPLAY,
     whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER?.trim() || SITE_WHATSAPP_DIGITS,
     whatsappMessage: "Hi Zentroverse, I'd like to learn more about your business growth solutions.",
-    hours: "Mon–Sat, 10am–7pm IST",
+    hours: SITE_HOURS_DISPLAY,
     bankName: "",
     accountName: "Zentroverse Global Pvt. Ltd.",
     accountNumber: "",
