@@ -12,11 +12,11 @@ export const CredibilityStrip = () => (
         |
       </span>
       <Link
-        to="/#bajaj-service-partner"
-        className="inline-flex items-center gap-1.5 font-semibold text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+        to="/#automotive-oem-partnerships"
+        className="inline-flex items-center gap-1.5 font-semibold text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm text-center sm:text-left"
       >
         <Handshake className="h-3.5 w-3.5 text-primary" aria-hidden />
-        Service provider to Bajaj Auto Limited
+        OEM partnerships · Bajaj, Force & Tata
       </Link>
       <span className="hidden md:inline text-border" aria-hidden>
         |
