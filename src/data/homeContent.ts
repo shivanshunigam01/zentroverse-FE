@@ -14,7 +14,7 @@ export const HERO = {
   ctas: [
     { label: "Book Free Consultation", href: "/contact", variant: "hero" as const, event: "Demo Requested" as const },
     { label: "Request Demo", href: "/contact", variant: "outline-brand" as const, event: "Demo Requested" as const },
-    { label: "Get Free Business Audit", href: "/contact", variant: "outline" as const, event: "Audit Requested" as const },
+    { label: "Enquire Now", href: "/contact#contact-form", variant: "outline" as const, event: "Enquiry Requested" as const },
     { label: "Free Trial", href: "https://www.automation.zentroverse.com/signup", variant: "brand" as const },
   ],
 };

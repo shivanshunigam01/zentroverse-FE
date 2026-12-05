@@ -101,7 +101,7 @@ export function HeroIntroSection() {
                 <Calendar className="h-4 w-4" />
               ) : cta.label === "Request Demo" ? (
                 <ArrowRight className="h-4 w-4" />
-              ) : cta.label === "Get Free Business Audit" ? (
+              ) : cta.label === "Enquire Now" ? (
                 <ClipboardCheck className="h-4 w-4" />
               ) : cta.label === "Free Trial" ? (
                 <Sparkles className="h-4 w-4" />

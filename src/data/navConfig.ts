@@ -14,8 +14,8 @@ export type NavLinkGroup = {
 };
 
 export const PRIMARY_CTA = {
-  label: "Get Free Business Audit",
-  href: "/growth-hub/tools/business-growth-audit",
+  label: "Enquire Now",
+  href: "/contact#contact-form",
 } as const;
 
 export const SOLUTION_GROUPS: readonly NavLinkGroup[] = [
